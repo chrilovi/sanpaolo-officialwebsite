@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/* Colori e font del brand. Le classi Tailwind sono mobile-first:
+   gli stili senza prefisso valgono per il telefono, md: e lg: solo per schermi più larghi. */
+@theme inline {
+  --color-navy: #04123a;
+  --color-notte: #020b26;
+  --color-royal: #0047d9;
+  --color-oro: #ffc400;
+  --color-carta: #0a2460;
+  --color-promo: #3ddc84;
+  --color-playoff: #5bc8f5;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-vanguard), "Arial Narrow", sans-serif;
+  --font-num: var(--font-josefin), sans-serif;
+}
+
+html {
+  background: var(--color-notte);
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  /* Sfondo dei post: macchie di blu royal alternate a destra e sinistra, grana sopra */
+  background:
+    url(/img/grana.png),
+    radial-gradient(90% 900px at 100% 900px, rgb(0 71 217 / 0.55), transparent 70%),
+    radial-gradient(80% 800px at 0% 1900px, rgb(0 71 217 / 0.4), transparent 70%),
+    radial-gradient(100% 900px at 90% 3000px, rgb(0 71 217 / 0.45), transparent 70%),
+    linear-gradient(180deg, #04123a 0%, #03103a 40%, #020b26 100%);
+  background-color: var(--color-notte);
+}
+
+@layer components {
+  /* Titoli in Vanguard: il font demo non ha le maiuscole accentate né la barra "/" */
+  .titolo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-style: italic;
+    text-transform: uppercase;
+    line-height: 0.9;
+  }
+  .num {
+    font-family: var(--font-num);
+    font-weight: 300;
+    line-height: 1;
+  }
+  .occhiello {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-oro);
+  }
+  .occhiello::before {
+    content: "";
+    width: 5px;
+    height: 14px;
+    background: var(--color-oro);
+    box-shadow: 8px 0 0 var(--color-royal);
+  }
+  .etichetta {
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.62);
+  }
+  .link-oro {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--color-oro);
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+  .link-oro:hover {
+    color: #ffd84d;
+  }
+  .contorno {
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(255 196 0 / 0.55);
+  }
+  .puntini {
+    background-image: radial-gradient(rgb(255 255 255 / 0.09) 1.2px, transparent 1.6px);
+    background-size: 11px 11px;
+    mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
+  }
+  .velo {
+    background: linear-gradient(180deg, rgb(2 11 38 / 0.6) 0%, rgb(2 11 38 / 0.08) 30%, rgb(4 18 58 / 0.85) 70%, #04123a 100%);
+  }
+  .scorrevole {
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+  }
+  .scorrevole::-webkit-scrollbar {
+    display: none;
+  }
+  .scorrevole > * {
+    scroll-snap-align: start;
+  }
+}
+
+/* Foto dell'hero che si alternano */
+@keyframes dissolvi {
+  0% { opacity: 0; transform: scale(1.1); }
+  5% { opacity: 1; }
+  25% { opacity: 1; }
+  31% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; }
+}
+.diapositiva {
+  opacity: 0;
+  animation: dissolvi 24s ease-in-out infinite;
+}
+
+/* Loghi dei partner che scorrono */
+@keyframes scorri {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.nastro {
+  animation: scorri 45s linear infinite;
+}
+.nastro:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diapositiva { animation: none; }
+  .diapositiva:first-child { opacity: 1; }
+  .nastro { animation: none; }
+}

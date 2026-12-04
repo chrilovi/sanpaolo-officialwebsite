@@ -1,0 +1,91 @@
+import squadreJson from "@/data/squadre.json";
+import partiteJson from "@/data/partite.json";
+import classificaJson from "@/data/classifica.json";
+import rosaJson from "@/data/rosa.json";
+import partnerJson from "@/data/partner.json";
+import clubJson from "@/data/club.json";
+
+export const NOI = "atletico-san-paolo";
+
+export type Squadra = { id: string; nome: string; breve: string; stemma: string | null };
+export type Foto = { src: string; alt: string; grande?: boolean; largo?: boolean };
+export type Partita = {
+  slug: string;
+  giornata: number;
+  data: string;
+  casa: string;
+  ospite: string;
+  gol: [number, number] | null;
+  campo: { nome: string; citta: string };
+  marcatori?: { nome: string; minuto: string }[];
+  racconto?: { titolo: string[]; paragrafi: string[] };
+  copertina?: string;
+  fotografo?: string;
+  galleria?: Foto[];
+};
+
+const squadre = squadreJson as Record<string, Omit<Squadra, "id">>;
+
+export function squadra(id: string): Squadra {
+  const s = squadre[id];
+  if (!s) throw new Error(`Squadra sconosciuta: ${id}`);
+  return { id, ...s };
+}
+
+export function iniziali(nome: string) {
+  return nome.replace(/[^A-Za-zÀ-ÿ ]/g, "").slice(0, 2).toUpperCase();
+}
+
+export const partite = (partiteJson as Partita[]).slice().sort((a, b) => a.data.localeCompare(b.data));
+export const giocate = partite.filter((p) => p.gol !== null);
+export const prossima = partite.find((p) => p.gol === null) ?? null;
+/** Prossima partita in testa, poi i risultati dal più recente */
+export const perCalendario = [...(prossima ? [prossima] : []), ...giocate.slice().reverse()];
+export const ultimaConFoto = giocate.slice().reverse().find((p) => p.galleria?.length) ?? null;
+
+export function partita(slug: string) {
+  return partite.find((p) => p.slug === slug) ?? null;
+}
+
+/** Partita precedente e successiva, per la navigazione nella scheda */
+export function vicine(slug: string) {
+  const i = giocate.findIndex((p) => p.slug === slug);
+  return { prima: i > 0 ? giocate[i - 1] : null, dopo: i >= 0 && i < giocate.length - 1 ? giocate[i + 1] : null };
+}
+
+const TZ = "Europe/Rome";
+const d = (iso: string) => new Date(iso);
+export const fmt = {
+  giornoLungo: (iso: string) => d(iso).toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long", timeZone: TZ }).toUpperCase(),
+  ora: (iso: string) => d(iso).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: TZ }),
+  breve: (iso: string) => d(iso).toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", timeZone: TZ }).replace("/", "."),
+  giorno: (iso: string) => d(iso).toLocaleDateString("it-IT", { day: "2-digit", timeZone: TZ }),
+  mese: (iso: string) => d(iso).toLocaleDateString("it-IT", { month: "short", timeZone: TZ }).replace(".", "").toUpperCase(),
+  settimana: (iso: string) => d(iso).toLocaleDateString("it-IT", { weekday: "short", timeZone: TZ }).replace(".", "").toUpperCase(),
+};
+
+export function mappa(nome: string, citta: string) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${nome.replace(/[“”"]/g, "")} ${citta}`)}`;
+}
+
+export type Riga = { squadra: string; pt: number; g: number; v: number; n: number; p: number; dr: number };
+export const classifica = classificaJson as { girone: string; dopoGiornata: number; zone: { promozione: number[]; playoff: number[] }; righe: Riga[] };
+export function zona(pos: number) {
+  if (classifica.zone.promozione.includes(pos)) return "promozione" as const;
+  if (classifica.zone.playoff.includes(pos)) return "playoff" as const;
+  return null;
+}
+
+export type Ruolo = "portiere" | "difensore" | "centrocampista" | "attaccante";
+export type Giocatore = { numero: number | null; cognome: string; ruolo: Ruolo; foto: string | null };
+export const rosa = rosaJson as { allenatore: string; giocatori: Giocatore[]; staff: { nome: string; ruolo: string }[] };
+export const RUOLI: { id: Ruolo; titolo: string }[] = [
+  { id: "portiere", titolo: "Portieri" },
+  { id: "difensore", titolo: "Difensori" },
+  { id: "centrocampista", titolo: "Centrocampisti" },
+  { id: "attaccante", titolo: "Attaccanti" },
+];
+
+export type Partner = { nome: string; logo: string; sfondo: string; url: string | null };
+export const partner = partnerJson as Partner[];
+export const club = clubJson;

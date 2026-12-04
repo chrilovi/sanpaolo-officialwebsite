@@ -1,0 +1,23 @@
+{
+  "allenatore": "Antonino Cannamela",
+  "giocatori": [
+    { "numero": 12, "cognome": "Romano", "ruolo": "portiere", "foto": "/img/rosa/p1.jpg" },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "portiere", "foto": null },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "difensore", "foto": "/img/rosa/p2.jpg" },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "difensore", "foto": null },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "difensore", "foto": null },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "difensore", "foto": null },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "centrocampista", "foto": "/img/rosa/p3.jpg" },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "centrocampista", "foto": null },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "centrocampista", "foto": null },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "centrocampista", "foto": null },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "attaccante", "foto": "/img/rosa/p4.jpg" },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "attaccante", "foto": null },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "attaccante", "foto": null }
+  ],
+  "staff": [
+    { "nome": "Antonino Cannamela", "ruolo": "Allenatore" },
+    { "nome": "[Nome Cognome]", "ruolo": "[Ruolo]" },
+    { "nome": "[Nome Cognome]", "ruolo": "[Ruolo]" }
+  ]
+}

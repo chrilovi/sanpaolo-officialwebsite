@@ -1,0 +1,31 @@
+export function IconaPin({ className = "" }: { className?: string }) {
+  return (
+    <svg width="9" height="12" viewBox="0 0 9 12" aria-hidden="true" className={className}>
+      <path d="M4.5 0A4.5 4.5 0 0 0 0 4.5C0 8 4.5 12 4.5 12S9 8 9 4.5A4.5 4.5 0 0 0 4.5 0Zm0 6.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Z" fill="#FFC400" />
+    </svg>
+  );
+}
+
+export function IconaMenu() {
+  return (
+    <svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true">
+      <path d="M0 1h20M6 6h14M0 11h20" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+export function IconaChiudi() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+export function IconaFreccia({ verso = "destra" }: { verso?: "destra" | "sinistra" }) {
+  return (
+    <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true" className={verso === "sinistra" ? "rotate-180" : ""}>
+      <path d="M11 1l6 6-6 6M17 7H1" stroke="currentColor" strokeWidth="1.6" fill="none" />
+    </svg>
+  );
+}

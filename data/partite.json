@@ -1,0 +1,81 @@
+[
+  {
+    "slug": "2026-11-01-san-paolo-marzamemi",
+    "giornata": 1,
+    "data": "2026-11-01T14:30:00+01:00",
+    "casa": "atletico-san-paolo",
+    "ospite": "marzamemi",
+    "gol": [4, 0],
+    "campo": { "nome": "Stadio “Pippo Scatà”", "citta": "Solarino" }
+  },
+  {
+    "slug": "2026-11-07-sportland-san-paolo",
+    "giornata": 2,
+    "data": "2026-11-07T14:30:00+01:00",
+    "casa": "sportland",
+    "ospite": "atletico-san-paolo",
+    "gol": [1, 7],
+    "campo": { "nome": "[Campo Sportland]", "citta": "Augusta" }
+  },
+  {
+    "slug": "2026-11-15-san-paolo-priolo",
+    "giornata": 3,
+    "data": "2026-11-15T14:30:00+01:00",
+    "casa": "atletico-san-paolo",
+    "ospite": "priolo",
+    "gol": [4, 0],
+    "campo": { "nome": "Stadio “Pippo Scatà”", "citta": "Solarino" }
+  },
+  {
+    "slug": "2026-11-22-floridia-san-paolo",
+    "giornata": 4,
+    "data": "2026-11-22T14:30:00+01:00",
+    "casa": "floridia",
+    "ospite": "atletico-san-paolo",
+    "gol": [0, 2],
+    "campo": { "nome": "Campo Comunale di Sortino", "citta": "Sortino" },
+    "marcatori": [
+      { "nome": "[Marcatore]", "minuto": "[min]" },
+      { "nome": "[Marcatore]", "minuto": "[min]" }
+    ],
+    "racconto": {
+      "titolo": ["Vittoria", "nel derby"],
+      "paragrafi": [
+        "Contro l’US Floridia Calcio arriva una vittoria per 2-0 che vale molto più di tre punti. Le reti portano la firma di [marcatore] e [marcatore]: una prestazione di cuore e di squadra, dal primo all’ultimo minuto.",
+        "Grazie a tutti i tifosi che ci hanno seguito fino a Sortino: ci avete fatto sentire a casa. Un ringraziamento anche all’US Floridia Calcio per la sfida."
+      ]
+    },
+    "copertina": "/img/foto/mister.jpg",
+    "fotografo": "[Nome fotografo]",
+    "galleria": [
+      { "src": "/img/foto/mister.jpg", "alt": "Il mister lanciato in aria dai giocatori", "grande": true },
+      { "src": "/img/foto/dirigenza.jpg", "alt": "La festa della dirigenza" },
+      { "src": "/img/foto/g1.jpg", "alt": "L’applauso a fine partita" },
+      { "src": "/img/foto/punizione.jpg", "alt": "Punizione davanti ai tifosi", "largo": true },
+      { "src": "/img/foto/g2.jpg", "alt": "Abbraccio in campo" },
+      { "src": "/img/foto/g3.jpg", "alt": "Il segno del 2-0" },
+      { "src": "/img/foto/g4.jpg", "alt": "Nello spogliatoio prima della partita", "grande": true },
+      { "src": "/img/foto/focus.jpg", "alt": "Il mister dà indicazioni" },
+      { "src": "/img/foto/g5.jpg", "alt": "Lo staff a bordo campo" },
+      { "src": "/img/foto/g6.jpg", "alt": "Il saluto ai tifosi", "largo": true }
+    ]
+  },
+  {
+    "slug": "2026-11-29-san-paolo-carlentini",
+    "giornata": 5,
+    "data": "2026-11-29T14:30:00+01:00",
+    "casa": "atletico-san-paolo",
+    "ospite": "carlentini",
+    "gol": [0, 0],
+    "campo": { "nome": "Stadio “Pippo Scatà”", "citta": "Solarino" }
+  },
+  {
+    "slug": "2026-12-05-belvedere-san-paolo",
+    "giornata": 6,
+    "data": "2026-12-05T14:30:00+01:00",
+    "casa": "belvedere",
+    "ospite": "atletico-san-paolo",
+    "gol": null,
+    "campo": { "nome": "Stadio “Simoncini”", "citta": "Belvedere" }
+  }
+]

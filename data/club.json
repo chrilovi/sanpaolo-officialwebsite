@@ -1,0 +1,24 @@
+{
+  "fondazione": 2026,
+  "sede": "Solarino (SR)",
+  "motto": ["Rispetto per il passato,", "passione per il futuro"],
+  "intro": "Dal glorioso San Paolo degli anni ’90 alla rinascita del 2026: la storia di un paese che non ha mai smesso di tifare.",
+  "tappe": [
+    { "quando": "Anni ’90", "titolo": "Il San Paolo storico", "testo": "[Breve racconto della squadra di allora]" },
+    { "quando": "2026", "titolo": "La rinascita", "testo": "Nasce l’ASD Atletico San Paolo, con lo stesso spirito e un nuovo stemma." },
+    { "quando": "2026/2027", "titolo": "La prima stagione", "testo": "Il debutto in Terza Categoria, Girone A, allo Stadio “Pippo Scatà” di Solarino." }
+  ],
+  "organigramma": [
+    { "ruolo": "Presidente", "nome": "[Nome Cognome]" },
+    { "ruolo": "Vicepresidente", "nome": "[Nome Cognome]" },
+    { "ruolo": "Direttore sportivo", "nome": "[Nome Cognome]" },
+    { "ruolo": "Segretario", "nome": "[Nome Cognome]" }
+  ],
+  "campo": { "nome": "Stadio “Pippo Scatà”", "indirizzo": "[Indirizzo]", "citta": "Solarino (SR)" },
+  "contatti": {
+    "email": "[email del club]",
+    "instagram": { "nome": "[@account]", "url": "#" },
+    "facebook": { "nome": "ASD Atletico San Paolo", "url": "#" }
+  },
+  "credito": { "nome": "[Il tuo nome]", "url": "#" }
+}

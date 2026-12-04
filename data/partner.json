@@ -1,0 +1,18 @@
+[
+  { "nome": "Angelo Guardo", "logo": "/img/partner/angeloguardo.jpg", "sfondo": "#FCCA18", "url": null },
+  { "nome": "Arrusti e Mancia da Sebastian", "logo": "/img/partner/arrusti.jpg", "sfondo": "#FFFFFF", "url": null },
+  { "nome": "Soste Brevi", "logo": "/img/partner/sostebrevi.jpg", "sfondo": "#EFEEF3", "url": null },
+  { "nome": "Giuffrida Rifiuti", "logo": "/img/partner/giuffrida.jpg", "sfondo": "#F0EFF4", "url": null },
+  { "nome": "Point Way", "logo": "/img/partner/pointway.jpg", "sfondo": "#FFFFFF", "url": null },
+  { "nome": "Romano Gomme", "logo": "/img/partner/romano.jpg", "sfondo": "#FFFFFF", "url": null },
+  { "nome": "Sapone & Saponi", "logo": "/img/partner/sapone.jpg", "sfondo": "#FFFFFF", "url": null },
+  { "nome": "Boero", "logo": "/img/partner/boero.jpg", "sfondo": "#000000", "url": null },
+  { "nome": "Edil Giorgia", "logo": "/img/partner/edilgiorgia.jpg", "sfondo": "#FFFFFF", "url": null },
+  { "nome": "S.C. Decorazioni", "logo": "/img/partner/scdecorazioni.jpg", "sfondo": "#004D91", "url": null },
+  { "nome": "Acqua World", "logo": "/img/partner/acquaworld.jpg", "sfondo": "#FDFEFF", "url": null },
+  { "nome": "Top Paint", "logo": "/img/partner/toppaint.jpg", "sfondo": "#F7F7F7", "url": null },
+  { "nome": "Studio Tecnico Di Caro", "logo": "/img/partner/dicaro.jpg", "sfondo": "#C1C2C4", "url": null },
+  { "nome": "Salumeria F.lli Pavano", "logo": "/img/partner/pavano.jpg", "sfondo": "#FFFFFF", "url": null },
+  { "nome": "Ficostation", "logo": "/img/partner/ficostation.jpg", "sfondo": "#FFFFFF", "url": null },
+  { "nome": "Russo Meccanica", "logo": "/img/partner/russo.jpg", "sfondo": "#FFFFFF", "url": null }
+]

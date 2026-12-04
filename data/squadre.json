@@ -1,0 +1,11 @@
+{
+  "atletico-san-paolo": { "nome": "ASD Atletico San Paolo", "breve": "San Paolo", "stemma": "/img/stemmi/san-paolo.svg" },
+  "belvedere": { "nome": "Belvedere Città Giardino", "breve": "Belvedere", "stemma": null },
+  "carlentini": { "nome": "Club Atlético Carlentini", "breve": "Carlentini", "stemma": null },
+  "floridia": { "nome": "US Floridia Calcio", "breve": "Floridia", "stemma": "/img/stemmi/floridia.png" },
+  "marzamemi": { "nome": "ASD Marzamemi", "breve": "Marzamemi", "stemma": null },
+  "priolo": { "nome": "Priolo FC 2026", "breve": "Priolo", "stemma": null },
+  "rinascitanetina": { "nome": "Rinascitanetina 2008", "breve": "Rinascitanetina", "stemma": null },
+  "sortino": { "nome": "Sortino", "breve": "Sortino", "stemma": null },
+  "sportland": { "nome": "Sportland 2000", "breve": "Sportland", "stemma": null }
+}

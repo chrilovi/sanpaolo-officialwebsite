@@ -1,0 +1,51 @@
+import Link from "next/link";
+import { club, mappa } from "@/lib/dati";
+import { VOCI } from "@/lib/navigazione";
+
+export function PiePagina() {
+  const { contatti, campo, credito } = club;
+  return (
+    <footer className="border-t border-white/12">
+      <div className="mx-auto flex max-w-[1240px] flex-col gap-9 px-5 pb-9 pt-12 text-sm leading-relaxed text-white/82 md:gap-12 md:px-8 md:pt-16">
+        <div className="flex flex-wrap items-start justify-between gap-10">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/img/stemmi/san-paolo.svg" alt="Stemma ASD Atletico San Paolo" className="h-[72px] w-auto md:h-24" />
+          <div className="grid w-full grid-cols-2 gap-x-5 gap-y-7 md:flex md:w-auto md:gap-16">
+            <nav aria-label="Menu del sito" className="flex flex-col gap-2.5 text-xs font-bold tracking-[.16em]">
+              <p className="etichetta mb-1">Sito</p>
+              {VOCI.map((v) => (
+                <Link key={v.href} href={v.href} className="text-white hover:text-oro">
+                  {v.nome.toUpperCase()}
+                </Link>
+              ))}
+            </nav>
+            <div className="flex flex-col gap-2.5">
+              <p className="etichetta mb-1">Il campo</p>
+              <span>
+                {campo.nome}
+                <br />
+                {campo.citta}
+              </span>
+              <a href={mappa(campo.nome, campo.citta)} target="_blank" rel="noreferrer" className="link-oro">
+                Indicazioni →
+              </a>
+            </div>
+            <div className="flex flex-col gap-2.5">
+              <p className="etichetta mb-1">Seguici</p>
+              <a href={contatti.instagram.url} className="text-white hover:text-oro">Instagram</a>
+              <a href={contatti.facebook.url} className="text-white hover:text-oro">Facebook</a>
+            </div>
+            <div className="flex flex-col gap-2.5">
+              <p className="etichetta mb-1">Contatti</p>
+              <a href={`mailto:${contatti.email}`} className="break-all text-white hover:text-oro">{contatti.email}</a>
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-wrap justify-between gap-3 border-t border-white/10 pt-5 text-[11px] text-white/55 md:text-xs">
+          <span>© {new Date().getFullYear()} ASD Atletico San Paolo</span>
+          <a href={credito.url} className="text-white/80 hover:text-oro">Sito di {credito.nome}</a>
+        </div>
+      </div>
+    </footer>
+  );
+}

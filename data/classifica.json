@@ -1,0 +1,16 @@
+{
+  "girone": "Terza Categoria, Girone A",
+  "dopoGiornata": 4,
+  "zone": { "promozione": [1], "playoff": [2, 3, 4, 5] },
+  "righe": [
+    { "squadra": "atletico-san-paolo", "pt": 12, "g": 4, "v": 4, "n": 0, "p": 0, "dr": 16 },
+    { "squadra": "sportland", "pt": 9, "g": 4, "v": 3, "n": 0, "p": 1, "dr": -1 },
+    { "squadra": "sortino", "pt": 7, "g": 4, "v": 2, "n": 1, "p": 1, "dr": 6 },
+    { "squadra": "belvedere", "pt": 5, "g": 3, "v": 1, "n": 2, "p": 0, "dr": 1 },
+    { "squadra": "floridia", "pt": 4, "g": 3, "v": 1, "n": 1, "p": 1, "dr": 1 },
+    { "squadra": "rinascitanetina", "pt": 3, "g": 4, "v": 1, "n": 0, "p": 3, "dr": -4 },
+    { "squadra": "priolo", "pt": 3, "g": 4, "v": 1, "n": 0, "p": 3, "dr": -8 },
+    { "squadra": "carlentini", "pt": 1, "g": 3, "v": 0, "n": 1, "p": 2, "dr": -5 },
+    { "squadra": "marzamemi", "pt": 1, "g": 3, "v": 0, "n": 1, "p": 2, "dr": -6 }
+  ]
+}
