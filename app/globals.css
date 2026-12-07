@@ -16,6 +16,7 @@
   --color-carta: #0a2460;
   --color-promo: #3ddc84;
   --color-playoff: #5bc8f5;
+  --color-cielo: #8fb3ff;
 
   --font-sans: var(--font-montserrat), system-ui, sans-serif;
   --font-display: var(--font-vanguard), "Arial Narrow", sans-serif;
@@ -76,23 +77,23 @@ body {
     letter-spacing: 0.03em;
     line-height: 1.15;
   }
+  /* Occhiello sopra i titoli: azzurro, con una linea sottile */
   .occhiello {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.3em;
     text-transform: uppercase;
-    color: var(--color-oro);
+    color: var(--color-cielo);
   }
   .occhiello::before {
     content: "";
-    width: 5px;
-    height: 14px;
-    background: var(--color-oro);
-    box-shadow: 8px 0 0 var(--color-royal);
+    width: 28px;
+    height: 1px;
+    background: currentColor;
   }
   .etichetta {
     font-size: 10px;
@@ -176,4 +177,63 @@ body {
   .diapositiva:first-child { opacity: 1; }
   .nastro { animation: none; }
   .freccia-giu { animation: none; }
+}
+
+/* Entrata degli elementi allo scroll: nasconde solo se JavaScript è attivo (classe js-anim su <html>) */
+.js-anim [data-rivela] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--r, 0) * 70ms);
+}
+.js-anim [data-rivela].visibile {
+  opacity: 1;
+  transform: none;
+}
+
+/* Entrata dei testi dell'hero al caricamento */
+@keyframes sali {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+.entra {
+  animation: sali 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--r, 0) * 120ms + 150ms);
+}
+
+/* Menu da telefono che si apre */
+@keyframes appare {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.menu-aperto {
+  animation: appare 0.25s ease-out both;
+}
+
+/* Voci della navbar: linea gialla sotto la pagina attiva, che si apre al passaggio del mouse sulle altre */
+.voce-nav {
+  position: relative;
+  padding: 6px 0;
+}
+.voce-nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-oro);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.voce-nav:hover::after,
+.voce-nav[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-anim [data-rivela] { opacity: 1; transform: none; transition: none; }
+  .entra, .menu-aperto { animation: none; }
+  .voce-nav::after { transition: none; }
 }

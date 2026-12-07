@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Animazioni } from "@/components/Animazioni";
 import { Intestazione } from "@/components/Intestazione";
 import { PiePagina } from "@/components/PiePagina";
 import "./globals.css";
@@ -21,11 +22,16 @@ export const viewport: Viewport = { themeColor: "#04123A", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="it" className={`${montserrat.variable} ${zolina.variable} ${vanguard.variable}`}>
+    <html lang="it" suppressHydrationWarning className={`${montserrat.variable} ${zolina.variable} ${vanguard.variable}`}>
+      <head>
+        {/* Attiva le animazioni allo scroll solo se JavaScript funziona: senza, tutto resta visibile */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js-anim')" }} />
+      </head>
       <body className="relative overflow-x-hidden font-sans">
         <Intestazione />
         <main>{children}</main>
         <PiePagina />
+        <Animazioni />
       </body>
     </html>
   );

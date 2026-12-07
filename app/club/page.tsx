@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Banner, Contenitore } from "@/components/blocchi";
+import { Banner, Contenitore, Sottotitolo } from "@/components/blocchi";
 import { club, mappa } from "@/lib/dati";
 
 export const metadata: Metadata = { title: "Il club", description: "Storia, organigramma, campo e contatti dell’ASD Atletico San Paolo di Solarino." };
 
-const Titolo = ({ children }: { children: React.ReactNode }) => <h2 className="titolo sfumato text-[34px] md:text-[52px]">{children}</h2>;
+const Titolo = ({ children }: { children: React.ReactNode }) => <h2 data-rivela className="titolo sfumato text-[40px] md:text-[64px]">{children}</h2>;
 
 export default function PaginaClub() {
   const { contatti, campo } = club;
@@ -17,35 +17,33 @@ export default function PaginaClub() {
   return (
     <>
       <Banner foto="/img/foto/dirigenza.jpg" occhiello="Il club" titolo={<>Atletico<br />San Paolo</>}>
-        <p className="text-[13px] font-semibold tracking-[.1em] text-white/85 md:text-[15px]">
-          {club.sede.toUpperCase()} | DAL {club.fondazione}
-        </p>
+        <Sottotitolo>{club.sede} | dal {club.fondazione}</Sottotitolo>
       </Banner>
 
-      <Contenitore className="flex flex-col gap-14 pb-14 pt-11 md:grid md:grid-cols-2 md:gap-x-20 md:gap-y-24 md:pb-24 md:pt-20">
+      <Contenitore className="flex flex-col gap-16 pb-20 pt-14 md:grid md:grid-cols-2 md:gap-x-20 md:gap-y-28 md:pb-32 md:pt-24">
         <section aria-label="La storia" className="flex flex-col gap-[18px] md:col-span-2 md:grid md:grid-cols-2 md:gap-20">
           <div className="flex flex-col gap-[18px]">
-            <h2 className="titolo sfumato text-[40px] md:text-[64px]">
+            <h2 data-rivela className="titolo sfumato text-[40px] md:text-[64px]">
               {club.motto[0]} {club.motto[1]}
             </h2>
-            <p className="text-base leading-[1.7] text-white/88 md:text-lg">{club.intro}</p>
+            <p data-rivela className="text-base font-light leading-[1.8] text-white/90 md:text-lg">{club.intro}</p>
           </div>
-          <div className="mt-2 border-b border-white/10 md:mt-0">
+          <div data-rivela className="mt-2 border-b border-white/10 md:mt-0">
             {club.tappe.map((t) => (
               <div key={t.quando} className="grid grid-cols-[92px_1fr] gap-4 border-t border-white/10 py-5 md:grid-cols-[120px_1fr]">
                 <span className="pt-0.5 text-sm font-semibold tracking-[.06em] text-oro md:text-base">{t.quando}</span>
                 <span className="flex flex-col gap-1.5">
                   <span className="text-[15px] font-bold">{t.titolo}</span>
-                  <span className="text-sm leading-relaxed text-white/78">{t.testo}</span>
+                  <span className="text-sm font-light leading-relaxed text-white/80">{t.testo}</span>
                 </span>
               </div>
             ))}
           </div>
         </section>
 
-        <section aria-label="Organigramma" className="flex flex-col gap-4">
+        <section aria-label="Organigramma" className="flex flex-col gap-6 md:gap-8">
           <Titolo>Organigramma</Titolo>
-          <div>
+          <div data-rivela>
             {club.organigramma.map((o) => (
               <div key={o.ruolo} className="flex items-baseline justify-between gap-3 border-t border-white/10 py-4 last:border-b">
                 <span className="text-[15px] font-semibold">{o.nome}</span>
@@ -55,9 +53,9 @@ export default function PaginaClub() {
           </div>
         </section>
 
-        <section aria-label="Il campo" className="flex flex-col gap-4">
+        <section aria-label="Il campo" className="flex flex-col gap-6 md:gap-8">
           <Titolo>Il campo</Titolo>
-          <a href={mappa(campo.nome, campo.citta)} target="_blank" rel="noreferrer" className="relative isolate flex h-[220px] flex-col justify-end gap-1.5 p-[18px] md:h-[260px]">
+          <a href={mappa(campo.nome, campo.citta)} target="_blank" rel="noreferrer" data-rivela className="relative isolate flex h-[220px] flex-col justify-end gap-1.5 p-5 md:h-[280px] md:p-6">
             <Image src="/img/foto/hero.jpg" alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="-z-20 object-cover" />
             <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(4_18_58/.1),rgb(4_18_58/.8))]" />
             <span className="text-lg font-bold">{campo.nome}</span>
@@ -68,9 +66,9 @@ export default function PaginaClub() {
           </a>
         </section>
 
-        <section aria-label="Contatti" className="flex flex-col gap-4 md:col-span-2 md:max-w-[620px]">
+        <section aria-label="Contatti" className="flex flex-col gap-6 md:col-span-2 md:max-w-[620px] md:gap-8">
           <Titolo>Contatti</Titolo>
-          <div>
+          <div data-rivela>
             {righeContatti.map((c) => (
               <a key={c.tipo} href={c.href} className="flex justify-between gap-3 border-t border-white/10 py-4 text-[15px] last:border-b hover:text-oro">
                 <span>{c.valore}</span>

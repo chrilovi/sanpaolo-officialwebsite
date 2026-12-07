@@ -6,16 +6,16 @@ export function PiePagina() {
   const { contatti, campo, credito } = club;
   return (
     <footer className="border-t border-white/12">
-      <div className="mx-auto flex max-w-[1240px] flex-col gap-9 px-5 pb-9 pt-12 text-sm leading-relaxed text-white/82 md:gap-12 md:px-8 md:pt-16">
+      <div className="mx-auto flex max-w-[1240px] flex-col gap-9 px-5 pb-9 pt-12 text-sm font-light leading-relaxed text-white/85 md:gap-12 md:px-8 md:pt-16">
         <div className="flex flex-wrap items-start justify-between gap-10">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/img/stemmi/san-paolo.svg" alt="Stemma ASD Atletico San Paolo" className="h-[72px] w-auto md:h-24" />
           <div className="grid w-full grid-cols-2 gap-x-5 gap-y-7 md:flex md:w-auto md:gap-16">
-            <nav aria-label="Menu del sito" className="flex flex-col gap-2.5 text-xs font-bold tracking-[.16em]">
+            <nav aria-label="Menu del sito" className="flex flex-col gap-2.5">
               <p className="etichetta mb-1">Sito</p>
               {VOCI.map((v) => (
-                <Link key={v.href} href={v.href} className="text-white hover:text-oro">
-                  {v.nome.toUpperCase()}
+                <Link key={v.href} href={v.href} className="squadra text-sm tracking-[.1em] text-white hover:text-oro">
+                  {v.nome}
                 </Link>
               ))}
             </nav>

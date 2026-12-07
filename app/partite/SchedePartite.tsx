@@ -3,7 +3,9 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import type { ReactNode } from "react";
 
-/** Tab Calendario / Classifica del telefono; la scelta resta nell'indirizzo (?vista=classifica) */
+const VISTE = ["calendario", "classifica"] as const;
+
+/** Tab Calendario / Classifica; la scelta resta nell'indirizzo (?vista=classifica) */
 export function SchedePartite({ calendario, classifica }: { calendario: ReactNode; classifica: ReactNode }) {
   const parametri = useSearchParams();
   const router = useRouter();
@@ -12,21 +14,22 @@ export function SchedePartite({ calendario, classifica }: { calendario: ReactNod
 
   return (
     <>
-      <div role="tablist" aria-label="Partite e classifica" className="sticky top-0 z-20 grid grid-cols-2 border-b border-white/14 bg-navy/90 backdrop-blur">
-        {(["calendario", "classifica"] as const).map((v) => (
+      <div role="tablist" aria-label="Partite e classifica" className="sticky top-0 z-20 -mx-5 mb-10 flex gap-8 border-b border-white/12 bg-notte/85 px-5 backdrop-blur md:mx-0 md:mb-14 md:gap-12 md:bg-transparent md:px-0 md:backdrop-blur-none">
+        {VISTE.map((v) => (
           <button
             key={v}
             type="button"
             role="tab"
             aria-selected={vista === v}
+            aria-current={vista === v ? "page" : undefined}
             onClick={() => scegli(v)}
-            className={`h-[52px] text-xs font-bold tracking-[.18em] uppercase ${vista === v ? "text-oro shadow-[inset_0_-2px_0_#FFC400]" : "text-white/70"}`}
+            className={`voce-nav squadra h-[56px] text-[15px] tracking-[.12em] md:text-lg ${vista === v ? "text-oro" : "text-white/70 hover:text-white"}`}
           >
             {v}
           </button>
         ))}
       </div>
-      <div className="pt-7">{vista === "calendario" ? calendario : classifica}</div>
+      <div key={vista}>{vista === "calendario" ? calendario : classifica}</div>
     </>
   );
 }

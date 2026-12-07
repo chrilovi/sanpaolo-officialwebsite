@@ -1,55 +1,58 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Banner, Contenitore } from "@/components/blocchi";
+import { Banner, Contenitore, Sottotitolo } from "@/components/blocchi";
 import { Classifica } from "@/components/Classifica";
-import { RigaPartita } from "@/components/partite";
-import { classifica, daGiocare, giocate } from "@/lib/dati";
+import { RigaPartita, SchedaPartita } from "@/components/partite";
+import { classifica, daGiocare, giocate, type Partita } from "@/lib/dati";
 import { SchedePartite } from "./SchedePartite";
 
 export const metadata: Metadata = { title: "Partite", description: "Calendario, risultati e classifica dell’ASD Atletico San Paolo." };
 
-export default function PaginaPartite() {
-  const calendario = (
-    <section aria-label="Calendario" className="flex flex-col">
-      {daGiocare.length > 0 && <p className="etichetta pb-1">Da giocare</p>}
-      {daGiocare.map((p) => (
-        <RigaPartita key={p.slug} p={p} />
-      ))}
-      <p className="etichetta pb-1 pt-10">Risultati</p>
-      {giocate.slice().reverse().map((p) => (
-        <RigaPartita key={p.slug} p={p} />
-      ))}
+/** Telefono: elenco con la data grande. PC: griglia di schede, tre per riga */
+function Gruppo({ titolo, partite }: { titolo: string; partite: Partita[] }) {
+  if (!partite.length) return null;
+  return (
+    <section aria-label={titolo} className="flex flex-col gap-4 md:gap-6">
+      <h2 data-rivela className="etichetta">{titolo}</h2>
+      <div className="flex flex-col md:hidden">
+        {partite.map((p) => (
+          <RigaPartita key={p.slug} p={p} />
+        ))}
+      </div>
+      <div className="hidden gap-4 md:grid md:grid-cols-2 lg:grid-cols-3">
+        {partite.map((p, i) => (
+          <SchedaPartita key={p.slug} p={p} ordine={i % 3} />
+        ))}
+      </div>
     </section>
   );
+}
+
+export default function PaginaPartite() {
+  const calendario = (
+    <div className="flex flex-col gap-12 md:gap-16">
+      <Gruppo titolo="Da giocare" partite={daGiocare} />
+      <Gruppo titolo="Risultati" partite={giocate.slice().reverse()} />
+    </div>
+  );
   const tabella = (
-    <section aria-label="Classifica" className="flex flex-col gap-4">
-      <p className="etichetta">Dopo la {classifica.dopoGiornata}ª giornata</p>
-      <Classifica completa />
+    <section aria-label="Classifica" className="flex flex-col gap-4 md:gap-6">
+      <h2 data-rivela className="etichetta">Dopo la {classifica.dopoGiornata}ª giornata</h2>
+      <div data-rivela>
+        <Classifica completa />
+      </div>
     </section>
   );
 
   return (
     <>
       <Banner foto="/img/foto/g2.jpg" occhiello="Stagione 2026/2027" titolo="Partite">
-        <p className="text-[13px] font-semibold tracking-[.1em] text-white/85 md:text-[15px]">TERZA CATEGORIA | GIRONE A</p>
+        <Sottotitolo>Terza Categoria | {classifica.girone.replace("Terza Categoria ", "")}</Sottotitolo>
       </Banner>
-      <Contenitore className="pb-14 md:pb-24">
-        {/* Telefono: due tab. Desktop: calendario e classifica affiancati */}
-        <div className="lg:hidden">
-          <Suspense fallback={calendario}>
-            <SchedePartite calendario={calendario} classifica={tabella} />
-          </Suspense>
-        </div>
-        <div className="hidden gap-16 pt-14 lg:grid lg:grid-cols-[1fr_1fr]">
-          <div className="flex flex-col gap-6">
-            <h2 className="titolo sfumato text-[64px]">Calendario</h2>
-            {calendario}
-          </div>
-          <div className="flex flex-col gap-6">
-            <h2 className="titolo sfumato text-[64px]">Classifica</h2>
-            {tabella}
-          </div>
-        </div>
+      <Contenitore className="pb-20 md:pb-32">
+        <Suspense fallback={calendario}>
+          <SchedePartite calendario={calendario} classifica={tabella} />
+        </Suspense>
       </Contenitore>
     </>
   );
