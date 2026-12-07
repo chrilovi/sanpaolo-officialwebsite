@@ -4,9 +4,9 @@ import { Intestazione } from "@/components/Intestazione";
 import { PiePagina } from "@/components/PiePagina";
 import "./globals.css";
 
-// Font ospitati nel sito (niente richieste a Google): Inter Tight per i testi
-const inter = localFont({ src: "./fonts/inter-tight-latin-wght-normal.woff2", weight: "100 900", variable: "--font-inter" });
-// Zolina: il font dei nomi squadra e dei numeri nei Next Match
+// Font ospitati nel sito (niente richieste a Google): Montserrat per i testi, come nei post
+const montserrat = localFont({ src: "./fonts/montserrat-latin-wght-normal.woff2", weight: "100 900", variable: "--font-montserrat" });
+// Zolina: solo per i nomi delle squadre, come nei Next Match
 const zolina = localFont({ src: "./fonts/zolina-regular.ttf", weight: "400", variable: "--font-zolina" });
 // Vanguard CF è la versione demo: serve la licenza prima di andare online
 const vanguard = localFont({ src: "./fonts/vanguard-xbi.otf", weight: "800", style: "italic", variable: "--font-vanguard" });
@@ -21,7 +21,7 @@ export const viewport: Viewport = { themeColor: "#04123A", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="it" className={`${inter.variable} ${zolina.variable} ${vanguard.variable}`}>
+    <html lang="it" className={`${montserrat.variable} ${zolina.variable} ${vanguard.variable}`}>
       <body className="relative overflow-x-hidden font-sans">
         <Intestazione />
         <main>{children}</main>

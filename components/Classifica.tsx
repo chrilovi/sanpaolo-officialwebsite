@@ -1,4 +1,5 @@
 import { classifica, NOI, squadra, zona } from "@/lib/dati";
+import { Stemma } from "./Stemma";
 
 const coloreZona = { promozione: "bg-promo", playoff: "bg-playoff" } as const;
 const segno = (n: number) => (n > 0 ? `+${n}` : `${n}`);
@@ -41,17 +42,17 @@ export function Classifica({ completa = false }: { completa?: boolean }) {
             <div
               role="row"
               key={r.squadra}
-              className={`grid ${colonne} items-center gap-2 border-t border-white/9 py-3 pr-2.5 md:py-3.5 ${noi ? "bg-oro/12 font-bold text-white" : "font-medium text-white/86"}`}
+              className={`grid ${colonne} items-center gap-2 border-t border-white/9 py-3 pr-2.5 md:py-3.5 ${noi ? "bg-oro/12 font-semibold text-white" : "font-normal text-white/86"}`}
             >
               <span className={`self-stretch ${z ? coloreZona[z] : ""}`} />
               <span role="cell">{pos}</span>
-              <span role="cell" className="truncate">
-                <span className="md:hidden">{s.breve}</span>
-                <span className="hidden md:inline">{s.nome}</span>
+              <span role="cell" className="flex min-w-0 items-center gap-2 md:gap-3">
+                <Stemma squadra={s} size={22} />
+                <span className="line-clamp-2 leading-tight">{s.nome}</span>
               </span>
               {completa ? (
                 <>
-                  <span role="cell" className="num text-center text-[19px] font-normal text-oro md:text-2xl">{r.pt}</span>
+                  <span role="cell" className="text-center font-bold text-oro">{r.pt}</span>
                   <span role="cell" className="text-center">{r.v}</span>
                   <span role="cell" className="text-center">{r.n}</span>
                   <span role="cell" className="text-center">{r.p}</span>
@@ -62,7 +63,7 @@ export function Classifica({ completa = false }: { completa?: boolean }) {
                 <>
                   <span role="cell" className="text-center">{r.g}</span>
                   <span role="cell" className="text-center">{segno(r.dr)}</span>
-                  <span role="cell" className="num text-right text-xl font-normal text-oro md:text-2xl">{r.pt}</span>
+                  <span role="cell" className="text-right font-bold text-oro">{r.pt}</span>
                 </>
               )}
             </div>

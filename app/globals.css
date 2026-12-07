@@ -1,7 +1,13 @@
 @import "tailwindcss";
 
 /* Colori e font del brand. Le classi Tailwind sono mobile-first:
-   gli stili senza prefisso valgono per il telefono, md: e lg: solo per schermi più larghi. */
+   gli stili senza prefisso valgono per il telefono, md: e lg: solo per schermi più larghi.
+
+   Gerarchia (come nei post):
+   - .titolo + .sfumato  Vanguard con la sfumatura gialla di Figma: titoli di pagina e di sezione
+   - .cifra              Montserrat Bold: punteggi, numeri di maglia, date grandi
+   - .squadra            Zolina: solo i nomi delle squadre
+   - testo               Montserrat Light; etichette e link in Montserrat SemiBold maiuscolo */
 @theme inline {
   --color-navy: #04123a;
   --color-notte: #020b26;
@@ -11,14 +17,15 @@
   --color-promo: #3ddc84;
   --color-playoff: #5bc8f5;
 
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-montserrat), system-ui, sans-serif;
   --font-display: var(--font-vanguard), "Arial Narrow", sans-serif;
-  --font-num: var(--font-zolina), sans-serif;
+  --font-squadra: var(--font-zolina), sans-serif;
 }
 
 html {
   background: var(--color-notte);
   color: #fff;
+  font-weight: 300;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -43,10 +50,31 @@ body {
     text-transform: uppercase;
     line-height: 0.9;
   }
-  .num {
-    font-family: var(--font-num);
+  /* Sfumatura gialla dei titoli in Figma: #FFC400 → #C1AF74 dall'alto in basso */
+  .sfumato {
+    background: linear-gradient(180deg, #ffc400 0%, #c1af74 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    /* spazio per la pendenza del corsivo e per le lettere alte, così non vengono tagliate */
+    padding: 0.06em 0.14em 0.06em 0;
+    margin: -0.06em -0.14em -0.06em 0;
+  }
+  /* Numeri in Montserrat Bold: la versione demo di Vanguard ha il "4" sostituito da un segno,
+     con la licenza si può tornare a var(--font-display) */
+  .cifra {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .squadra {
+    font-family: var(--font-squadra);
     font-weight: 400;
-    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.15;
   }
   .occhiello {
     display: flex;
@@ -68,7 +96,7 @@ body {
   }
   .etichetta {
     font-size: 10px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.4;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -130,6 +158,15 @@ body {
 .nastro {
   animation: scorri 45s linear infinite;
 }
+
+/* Freccia in fondo all'hero che invita a scorrere */
+@keyframes rimbalza {
+  0%, 100% { transform: translateY(0); opacity: 0.7; }
+  50% { transform: translateY(8px); opacity: 1; }
+}
+.freccia-giu {
+  animation: rimbalza 2.2s ease-in-out infinite;
+}
 .nastro:hover {
   animation-play-state: paused;
 }
@@ -138,4 +175,5 @@ body {
   .diapositiva { animation: none; }
   .diapositiva:first-child { opacity: 1; }
   .nastro { animation: none; }
+  .freccia-giu { animation: none; }
 }

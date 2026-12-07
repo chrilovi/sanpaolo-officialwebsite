@@ -28,8 +28,8 @@ export default function PaginaPartner() {
           })}
         </section>
         <section aria-label="Sostieni il San Paolo" className="flex flex-col gap-3.5 py-14 md:max-w-[620px] md:py-24">
-          <h2 className="titolo text-[34px] md:text-[52px]">
-            Sostieni il <span className="text-oro">San Paolo</span>
+          <h2 className="titolo sfumato text-[34px] md:text-[52px]">
+            Sostieni il San Paolo
           </h2>
           <p className="text-[15px] leading-[1.7] text-white/85 md:text-lg">Il tuo marchio sulla maglia, nei post della settimana e allo Scatà. Scrivici e ti raccontiamo come.</p>
           <a href={`mailto:${club.contatti.email}`} className="link-oro">{club.contatti.email} →</a>

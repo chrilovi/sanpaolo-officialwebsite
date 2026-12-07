@@ -12,8 +12,8 @@ function RigaSquadra({ id, gol, grande = false }: { id: string; gol: number | nu
   return (
     <span className="flex items-center gap-2.5">
       <Stemma squadra={s} />
-      <span className={`num flex-1 pt-0.5 font-normal tracking-[.04em] uppercase ${grande ? "text-sm md:text-base" : "text-[13px] md:text-[15px]"}`}>{s.breve}</span>
-      <span className={`num font-normal text-oro ${grande ? "text-[26px] md:text-[30px]" : "text-2xl md:text-[30px]"}`}>{gol ?? ""}</span>
+      <span className={`squadra flex-1 pt-0.5 ${grande ? "text-sm md:text-base" : "text-[13px] md:text-[15px]"}`}>{s.nome}</span>
+      <span className={`cifra text-oro ${grande ? "text-[26px] md:text-[30px]" : "text-2xl md:text-[28px]"}`}>{gol ?? ""}</span>
     </span>
   );
 }
@@ -61,7 +61,7 @@ export function RigaPartita({ p }: { p: Partita }) {
   return (
     <Link href={href(p)} {...esterno(p)} className="grid grid-cols-[48px_1fr] gap-4 border-b border-white/10 py-5 md:grid-cols-[72px_1fr] md:gap-8 md:py-6">
       <span className="flex flex-col items-center gap-1.5 pt-0.5">
-        <span className={`num text-[32px] md:text-[44px] ${ePross ? "text-oro" : ""}`}>{fmt.giorno(p.data)}</span>
+        <span className={`cifra text-[32px] md:text-[44px] ${ePross ? "text-oro" : ""}`}>{fmt.giorno(p.data)}</span>
         <span className="etichetta">{fmt.mese(p.data)}</span>
       </span>
       <span className="flex min-w-0 flex-col gap-3">

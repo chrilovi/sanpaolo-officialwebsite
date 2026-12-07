@@ -42,11 +42,11 @@ export default function PaginaPartite() {
         </div>
         <div className="hidden gap-16 pt-14 lg:grid lg:grid-cols-[1fr_1fr]">
           <div className="flex flex-col gap-6">
-            <h2 className="titolo text-[64px]">Calendario</h2>
+            <h2 className="titolo sfumato text-[64px]">Calendario</h2>
             {calendario}
           </div>
           <div className="flex flex-col gap-6">
-            <h2 className="titolo text-[64px]">Classifica</h2>
+            <h2 className="titolo sfumato text-[64px]">Classifica</h2>
             {tabella}
           </div>
         </div>

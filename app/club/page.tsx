@@ -5,7 +5,7 @@ import { club, mappa } from "@/lib/dati";
 
 export const metadata: Metadata = { title: "Il club", description: "Storia, organigramma, campo e contatti dell’ASD Atletico San Paolo di Solarino." };
 
-const Titolo = ({ children }: { children: React.ReactNode }) => <h2 className="titolo text-[34px] md:text-[52px]">{children}</h2>;
+const Titolo = ({ children }: { children: React.ReactNode }) => <h2 className="titolo sfumato text-[34px] md:text-[52px]">{children}</h2>;
 
 export default function PaginaClub() {
   const { contatti, campo } = club;
@@ -25,15 +25,15 @@ export default function PaginaClub() {
       <Contenitore className="flex flex-col gap-14 pb-14 pt-11 md:grid md:grid-cols-2 md:gap-x-20 md:gap-y-24 md:pb-24 md:pt-20">
         <section aria-label="La storia" className="flex flex-col gap-[18px] md:col-span-2 md:grid md:grid-cols-2 md:gap-20">
           <div className="flex flex-col gap-[18px]">
-            <h2 className="titolo text-[40px] md:text-[64px]">
-              {club.motto[0]} <span className="text-oro">{club.motto[1]}</span>
+            <h2 className="titolo sfumato text-[40px] md:text-[64px]">
+              {club.motto[0]} {club.motto[1]}
             </h2>
             <p className="text-base leading-[1.7] text-white/88 md:text-lg">{club.intro}</p>
           </div>
           <div className="mt-2 border-b border-white/10 md:mt-0">
             {club.tappe.map((t) => (
               <div key={t.quando} className="grid grid-cols-[92px_1fr] gap-4 border-t border-white/10 py-5 md:grid-cols-[120px_1fr]">
-                <span className="num pt-0.5 text-xl font-normal text-oro md:text-2xl">{t.quando}</span>
+                <span className="pt-0.5 text-sm font-semibold tracking-[.06em] text-oro md:text-base">{t.quando}</span>
                 <span className="flex flex-col gap-1.5">
                   <span className="text-[15px] font-bold">{t.titolo}</span>
                   <span className="text-sm leading-relaxed text-white/78">{t.testo}</span>

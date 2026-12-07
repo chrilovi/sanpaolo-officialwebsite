@@ -10,7 +10,7 @@ export function Banner({ foto, occhiello, titolo, children }: { foto: string; oc
       <span aria-hidden="true" className="velo absolute inset-0 -z-10" />
       <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-3.5 md:gap-5">
         <p className="occhiello">{occhiello}</p>
-        <h1 className="titolo text-[58px] md:text-[96px]">{titolo}</h1>
+        <h1 className="titolo sfumato text-[58px] md:text-[96px]">{titolo}</h1>
         {children}
       </div>
     </section>
@@ -21,7 +21,7 @@ export function Banner({ foto, occhiello, titolo, children }: { foto: string; oc
 export function TitoloSezione({ titolo, link, href, className = "" }: { titolo: ReactNode; link?: string; href?: string; className?: string }) {
   return (
     <div className={`flex items-end justify-between gap-3 ${className}`}>
-      <h2 className="titolo text-[46px] md:text-[64px]">{titolo}</h2>
+      <h2 className="titolo sfumato text-[46px] md:text-[64px]">{titolo}</h2>
       {link && href && (
         <Link href={href} className="link-oro md:text-xs">
           {link} →

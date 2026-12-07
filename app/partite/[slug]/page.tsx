@@ -16,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = partita((await params).slug);
   if (!p?.gol) return {};
-  return { title: `${squadra(p.casa).breve}-${squadra(p.ospite).breve} ${p.gol.join("-")}` };
+  return { title: `${squadra(p.casa).nome}-${squadra(p.ospite).nome} ${p.gol.join("-")}` };
 }
 
 export default async function SchedaPartita({ params }: Props) {
@@ -43,9 +43,9 @@ export default async function SchedaPartita({ params }: Props) {
             {[casa, ospite].map((s, i) => (
               <div key={s.id} className={`flex flex-col items-center gap-3 md:gap-5 ${i === 1 ? "order-3" : ""}`}>
                 <Stemma squadra={s} size={78} className="md:!size-[130px]" />
-                <span className="num text-sm font-normal tracking-[.06em] uppercase md:text-[26px]">{s.breve}</span>
+                <span className="squadra max-w-[14ch] text-sm md:text-[22px]">{s.nome}</span>
                 {p.marcatori && (
-                  <ul className="flex flex-col gap-1 text-xs text-white/85 md:text-[15px]">
+                  <ul className="flex flex-col gap-1 whitespace-nowrap text-[11px] text-white/85 md:text-[15px]">
                     {p.marcatori
                       .filter((m) => m.squadra === (i === 0 ? "casa" : "ospite"))
                       .map((m, j) => (
@@ -56,9 +56,9 @@ export default async function SchedaPartita({ params }: Props) {
               </div>
             ))}
             <div className="order-2 flex items-center gap-3.5 pt-1.5 md:gap-7 md:pt-0">
-              <span className="num text-[76px] md:text-[150px]">{p.gol[0]}</span>
+              <span className="cifra text-[76px] md:text-[150px]">{p.gol[0]}</span>
               <span className="h-0.5 w-4 bg-oro md:w-8" />
-              <span className="num text-[76px] text-oro md:text-[150px]">{p.gol[1]}</span>
+              <span className="cifra text-[76px] text-oro md:text-[150px]">{p.gol[1]}</span>
             </div>
           </div>
           <p className="text-xs font-semibold leading-[1.7] tracking-[.1em] text-white/80 md:text-sm">
@@ -74,20 +74,20 @@ export default async function SchedaPartita({ params }: Props) {
         <section aria-label="Il racconto" className="flex flex-col gap-[18px] md:gap-6">
           {p.racconto ? (
             <>
-              <h1 className="titolo text-[50px] md:text-[72px]">
+              <h1 className="titolo sfumato text-[50px] md:text-[72px]">
                 {p.racconto.titolo[0]}
                 <br />
-                <span className="text-oro">{p.racconto.titolo[1]}</span>
+                {p.racconto.titolo[1]}
               </h1>
               {p.racconto.paragrafi.map((t, i) => (
-                <p key={i} className="max-w-[680px] text-base leading-[1.7] text-white/88 md:text-[19px]">{t}</p>
+                <p key={i} className="max-w-[680px] text-base leading-[1.75] text-white/88 md:text-lg">{t}</p>
               ))}
             </>
           ) : (
-            <h1 className="titolo text-[50px] md:text-[72px]">
-              {casa.breve}
-              <br />
-              <span className="text-oro">{ospite.breve}</span>
+            <h1 className="flex flex-col gap-1">
+              <span className="squadra text-[32px] md:text-[48px]">{casa.nome}</span>
+              <span className="titolo sfumato self-start text-[26px] normal-case md:text-[36px]">Vs</span>
+              <span className="squadra text-[32px] md:text-[48px]">{ospite.nome}</span>
             </h1>
           )}
         </section>
@@ -105,7 +105,7 @@ export default async function SchedaPartita({ params }: Props) {
         <section id="galleria" aria-label="Galleria fotografica" className="scroll-mt-6 pt-12 md:pt-20">
           <Contenitore>
             <div className="mb-5 flex items-end justify-between gap-3 md:mb-8">
-              <h2 className="titolo text-[46px] md:text-[64px]">Galleria</h2>
+              <h2 className="titolo sfumato text-[46px] md:text-[64px]">Galleria</h2>
               <span className="etichetta">{p.galleria.length} foto</span>
             </div>
             <Galleria foto={p.galleria} />
@@ -126,10 +126,10 @@ function PartitaVicina({ p, verso }: { p: NonNullable<ReturnType<typeof partita>
   return (
     <Link href={`/partite/${p.slug}`} className={`flex flex-col gap-2.5 border border-white/16 p-4 hover:border-white/40 md:p-6 ${destra ? "items-end text-right" : ""}`}>
       <span className="etichetta">{destra ? `${p.giornata}ª giornata →` : `← ${p.giornata}ª giornata`}</span>
-      <span className="num text-[15px] font-normal uppercase leading-snug md:text-xl">
-        {squadra(p.casa).breve} {p.gol?.[0]}
+      <span className="squadra text-[13px] leading-snug md:text-lg">
+        {squadra(p.casa).nome} {p.gol?.[0]}
         <br />
-        {squadra(p.ospite).breve} {p.gol?.[1]}
+        {squadra(p.ospite).nome} {p.gol?.[1]}
       </span>
     </Link>
   );

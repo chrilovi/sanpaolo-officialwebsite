@@ -17,7 +17,7 @@ export default function PaginaSquadra() {
         return (
           <section key={r.id} aria-label={r.titolo} className="pt-9 md:pt-16">
             <Contenitore className="flex flex-col gap-4 md:gap-7">
-              <h2 className="titolo text-[34px] md:text-[52px]">{r.titolo}</h2>
+              <h2 className="titolo sfumato text-[34px] md:text-[52px]">{r.titolo}</h2>
               <div className="grid grid-cols-2 gap-2.5 md:grid-cols-4 md:gap-4">
                 {giocatori.map((g, i) => (
                   <CartaGiocatore key={i} g={g} />
@@ -29,7 +29,7 @@ export default function PaginaSquadra() {
       })}
       <section aria-label="Lo staff" className="py-14 md:py-24">
         <Contenitore className="flex flex-col gap-4 md:max-w-[820px] md:gap-7">
-          <h2 className="titolo text-[34px] md:text-[52px]">Lo staff</h2>
+          <h2 className="titolo sfumato text-[34px] md:text-[52px]">Lo staff</h2>
           <div>
             {rosa.staff.map((s, i) => (
               <div key={i} className="flex items-baseline justify-between gap-3 border-t border-white/10 py-4 last:border-b">

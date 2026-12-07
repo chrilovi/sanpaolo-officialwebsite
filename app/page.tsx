@@ -17,8 +17,8 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero: prossima partita su foto che si alternano */}
-      <section aria-label="Prossima partita" className="relative isolate flex h-[720px] flex-col justify-end md:h-[820px]">
+      {/* Hero a tutto schermo: prossima partita su foto che si alternano */}
+      <section aria-label="Prossima partita" className="relative isolate flex h-[100svh] min-h-[600px] flex-col justify-end">
         <div aria-hidden="true" className="absolute inset-0 -z-20 overflow-hidden">
           {DIAPOSITIVE.map((src, i) => (
             <div key={src} className="diapositiva absolute inset-0" style={{ animationDelay: `${i * 6}s` }}>
@@ -28,24 +28,27 @@ export default function Home() {
         </div>
         <span aria-hidden="true" className="velo absolute inset-0 -z-10 md:bg-[linear-gradient(90deg,rgb(4_18_58/.92),rgb(4_18_58/.55)_55%,rgb(4_18_58/.2)),linear-gradient(180deg,rgb(4_18_58/.3),transparent_40%,#04123a)]" />
         {prossima && casa && ospite && (
-          <Contenitore className="flex flex-col gap-[18px] pb-11 md:gap-6 md:pb-20">
+          <Contenitore className="flex flex-col gap-5 pb-28 md:gap-7 md:pb-32">
             <p className="occhiello">Next match</p>
-            <h1 className="titolo text-[50px] leading-[.95] md:text-[72px]">
-              <span className="block">{casa.breve}</span>
-              <span className="my-1.5 block text-[30px] normal-case text-oro md:text-[44px]">Vs</span>
-              <span className="block max-w-[10ch] md:max-w-none">{ospite.id === "atletico-san-paolo" ? "Atletico San Paolo" : ospite.breve}</span>
+            <h1 className="flex flex-col gap-1 md:gap-2">
+              <span className="squadra text-[40px] md:text-[64px]">{casa.nome}</span>
+              <span className="titolo sfumato self-start text-[34px] normal-case md:text-[48px]">Vs</span>
+              <span className="squadra text-[40px] md:text-[64px]">{ospite.nome}</span>
             </h1>
-            <p className="text-[13px] font-semibold leading-[1.7] tracking-[.1em] text-white/88 md:text-[15px]">
+            <p className="text-[13px] font-medium leading-[1.7] tracking-[.1em] text-white/85 md:text-[15px]">
               {fmt.giornoLungo(prossima.data)} | {fmt.ora(prossima.data)}
               <br />
               {prossima.campo.nome.toUpperCase()}, {prossima.campo.citta.toUpperCase()}
             </p>
           </Contenitore>
         )}
+        <a href="#calendario" aria-label="Scorri ai contenuti" className="freccia-giu absolute bottom-7 left-1/2 flex size-11 -translate-x-1/2 items-center justify-center text-white md:bottom-9">
+          <svg width="22" height="28" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 1v24M2 17l9 9 9-9" stroke="currentColor" strokeWidth="1.6" fill="none" /></svg>
+        </a>
       </section>
 
       {/* Calendario */}
-      <section aria-label="Calendario" className="pt-10 md:pt-20">
+      <section id="calendario" aria-label="Calendario" className="scroll-mt-4 pt-10 md:pt-20">
         <Contenitore>
           <TitoloSezione titolo="Calendario" link="Partite" href="/partite" className="mb-5 md:mb-8" />
         </Contenitore>
@@ -96,7 +99,7 @@ export default function Home() {
             </Link>
             <p className="mt-3.5 flex justify-between text-xs text-white/70">
               <span>
-                {squadra(ultimaConFoto.casa).breve}-{squadra(ultimaConFoto.ospite).breve} {ultimaConFoto.gol?.join("-")}
+                {squadra(ultimaConFoto.casa).nome}-{squadra(ultimaConFoto.ospite).nome} {ultimaConFoto.gol?.join("-")}
               </span>
               <span>Foto di {ultimaConFoto.fotografo}</span>
             </p>
@@ -110,10 +113,10 @@ export default function Home() {
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(4_18_58/.2),#04123a_78%)] md:bg-[linear-gradient(90deg,#04123a,rgb(4_18_58/.85)_45%,rgb(4_18_58/.25))]" />
         <Contenitore className="flex flex-col gap-[18px] pb-12 pt-[280px] md:gap-7 md:py-28">
           <p className="occhiello">Il club</p>
-          <h2 className="titolo max-w-[760px] text-[42px] md:text-[76px]">
-            {club.motto[0]} <span className="text-oro">{club.motto[1]}</span>
+          <h2 className="titolo sfumato max-w-[760px] text-[42px] md:text-[76px]">
+            {club.motto[0]} {club.motto[1]}
           </h2>
-          <p className="max-w-[520px] text-[15px] leading-[1.65] text-white/85 md:text-[17px]">{club.intro}</p>
+          <p className="max-w-[520px] text-[15px] leading-[1.7] text-white/85 md:text-[17px]">{club.intro}</p>
           <Link href="/club" className="link-oro md:text-xs">La storia →</Link>
         </Contenitore>
       </section>

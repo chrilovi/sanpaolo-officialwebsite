@@ -69,7 +69,7 @@ export function Galleria({ foto }: { foto: Foto[] }) {
             <button type="button" onClick={() => vai(-1)} aria-label="Foto precedente" className="flex size-12 items-center justify-center border border-white/30">
               <IconaFreccia verso="sinistra" />
             </button>
-            <span className="num text-base">{aperta + 1} / {n}</span>
+            <span className="text-sm font-medium">{aperta + 1} / {n}</span>
             <button type="button" onClick={() => vai(1)} aria-label="Foto successiva" className="flex size-12 items-center justify-center border border-white/30">
               <IconaFreccia />
             </button>
