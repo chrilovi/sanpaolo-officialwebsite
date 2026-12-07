@@ -65,7 +65,7 @@ export function RigaPartita({ p }: { p: Partita }) {
         <span className="etichetta">{fmt.mese(p.data)}</span>
       </span>
       <span className="flex min-w-0 flex-col gap-3">
-        <span className={`etichetta ${ePross ? "text-oro" : ""}`}>{ePross ? `Prossima | ${fmt.settimana(p.data)} ${fmt.ora(p.data)}` : `${p.giornata}ª giornata`}</span>
+        <span className={`etichetta ${ePross ? "text-oro" : ""}`}>{ePross ? `Prossima | ${fmt.settimana(p.data)} ${fmt.ora(p.data)}` : p.gol ? `${p.giornata}ª giornata` : `${p.giornata}ª giornata | ${fmt.settimana(p.data)} ${fmt.ora(p.data)}`}</span>
         <RigaSquadra id={p.casa} gol={p.gol?.[0]} grande />
         <RigaSquadra id={p.ospite} gol={p.gol?.[1]} grande />
         <RigaCampo p={p} />

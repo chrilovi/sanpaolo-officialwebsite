@@ -27,7 +27,6 @@ export function SchedePartite({ calendario, classifica }: { calendario: ReactNod
         ))}
       </div>
       <div className="pt-7">{vista === "calendario" ? calendario : classifica}</div>
-      {vista === "calendario" && <p className="mt-6 text-[13px] leading-relaxed text-white/60">[Dalla 7ª giornata in poi: da inserire dal calendario ufficiale]</p>}
     </>
   );
 }

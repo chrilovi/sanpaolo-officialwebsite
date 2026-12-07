@@ -5,17 +5,71 @@
     "data": "2026-11-01T14:30:00+01:00",
     "casa": "atletico-san-paolo",
     "ospite": "marzamemi",
-    "gol": [4, 0],
-    "campo": { "nome": "Stadio “Pippo Scatà”", "citta": "Solarino" }
+    "gol": [
+      4,
+      0
+    ],
+    "campo": {
+      "nome": "Stadio “Pippo Scatà”",
+      "citta": "Solarino"
+    }
   },
   {
     "slug": "2026-11-07-sportland-san-paolo",
     "giornata": 2,
-    "data": "2026-11-07T14:30:00+01:00",
+    "data": "2026-11-07T18:30:00+01:00",
     "casa": "sportland",
     "ospite": "atletico-san-paolo",
-    "gol": [1, 7],
-    "campo": { "nome": "[Campo Sportland]", "citta": "Augusta" }
+    "gol": [
+      1,
+      7
+    ],
+    "campo": {
+      "nome": "[Campo Sportland]",
+      "citta": "Augusta"
+    },
+    "marcatori": [
+      {
+        "nome": "P. Serrantino",
+        "minuto": "3",
+        "squadra": "ospite"
+      },
+      {
+        "nome": "D. Marturana",
+        "minuto": "39",
+        "squadra": "casa"
+      },
+      {
+        "nome": "P. Serrantino",
+        "minuto": "38",
+        "squadra": "ospite"
+      },
+      {
+        "nome": "P. Serrantino",
+        "minuto": "40",
+        "squadra": "ospite"
+      },
+      {
+        "nome": "P. Serrantino",
+        "minuto": "43",
+        "squadra": "ospite"
+      },
+      {
+        "nome": "P. Serrantino",
+        "minuto": "45+2",
+        "squadra": "ospite"
+      },
+      {
+        "nome": "P. Serrantino",
+        "minuto": "45+5 rig.",
+        "squadra": "ospite"
+      },
+      {
+        "nome": "P. Serrantino",
+        "minuto": "70",
+        "squadra": "ospite"
+      }
+    ]
   },
   {
     "slug": "2026-11-15-san-paolo-priolo",
@@ -23,8 +77,14 @@
     "data": "2026-11-15T14:30:00+01:00",
     "casa": "atletico-san-paolo",
     "ospite": "priolo",
-    "gol": [4, 0],
-    "campo": { "nome": "Stadio “Pippo Scatà”", "citta": "Solarino" }
+    "gol": [
+      4,
+      0
+    ],
+    "campo": {
+      "nome": "Stadio “Pippo Scatà”",
+      "citta": "Solarino"
+    }
   },
   {
     "slug": "2026-11-22-floridia-san-paolo",
@@ -32,14 +92,19 @@
     "data": "2026-11-22T14:30:00+01:00",
     "casa": "floridia",
     "ospite": "atletico-san-paolo",
-    "gol": [0, 2],
-    "campo": { "nome": "Campo Comunale di Sortino", "citta": "Sortino" },
-    "marcatori": [
-      { "nome": "[Marcatore]", "minuto": "[min]" },
-      { "nome": "[Marcatore]", "minuto": "[min]" }
+    "gol": [
+      0,
+      2
     ],
+    "campo": {
+      "nome": "Stadio “Enzo Sgandurra”",
+      "citta": "Sortino"
+    },
     "racconto": {
-      "titolo": ["Vittoria", "nel derby"],
+      "titolo": [
+        "Vittoria",
+        "nel derby"
+      ],
       "paragrafi": [
         "Contro l’US Floridia Calcio arriva una vittoria per 2-0 che vale molto più di tre punti. Le reti portano la firma di [marcatore] e [marcatore]: una prestazione di cuore e di squadra, dal primo all’ultimo minuto.",
         "Grazie a tutti i tifosi che ci hanno seguito fino a Sortino: ci avete fatto sentire a casa. Un ringraziamento anche all’US Floridia Calcio per la sfida."
@@ -48,16 +113,50 @@
     "copertina": "/img/foto/mister.jpg",
     "fotografo": "[Nome fotografo]",
     "galleria": [
-      { "src": "/img/foto/mister.jpg", "alt": "Il mister lanciato in aria dai giocatori", "grande": true },
-      { "src": "/img/foto/dirigenza.jpg", "alt": "La festa della dirigenza" },
-      { "src": "/img/foto/g1.jpg", "alt": "L’applauso a fine partita" },
-      { "src": "/img/foto/punizione.jpg", "alt": "Punizione davanti ai tifosi", "largo": true },
-      { "src": "/img/foto/g2.jpg", "alt": "Abbraccio in campo" },
-      { "src": "/img/foto/g3.jpg", "alt": "Il segno del 2-0" },
-      { "src": "/img/foto/g4.jpg", "alt": "Nello spogliatoio prima della partita", "grande": true },
-      { "src": "/img/foto/focus.jpg", "alt": "Il mister dà indicazioni" },
-      { "src": "/img/foto/g5.jpg", "alt": "Lo staff a bordo campo" },
-      { "src": "/img/foto/g6.jpg", "alt": "Il saluto ai tifosi", "largo": true }
+      {
+        "src": "/img/foto/mister.jpg",
+        "alt": "Il mister lanciato in aria dai giocatori",
+        "grande": true
+      },
+      {
+        "src": "/img/foto/dirigenza.jpg",
+        "alt": "La festa della dirigenza"
+      },
+      {
+        "src": "/img/foto/g1.jpg",
+        "alt": "L’applauso a fine partita"
+      },
+      {
+        "src": "/img/foto/punizione.jpg",
+        "alt": "Punizione davanti ai tifosi",
+        "largo": true
+      },
+      {
+        "src": "/img/foto/g2.jpg",
+        "alt": "Abbraccio in campo"
+      },
+      {
+        "src": "/img/foto/g3.jpg",
+        "alt": "Il segno del 2-0"
+      },
+      {
+        "src": "/img/foto/g4.jpg",
+        "alt": "Nello spogliatoio prima della partita",
+        "grande": true
+      },
+      {
+        "src": "/img/foto/focus.jpg",
+        "alt": "Il mister dà indicazioni"
+      },
+      {
+        "src": "/img/foto/g5.jpg",
+        "alt": "Lo staff a bordo campo"
+      },
+      {
+        "src": "/img/foto/g6.jpg",
+        "alt": "Il saluto ai tifosi",
+        "largo": true
+      }
     ]
   },
   {
@@ -66,8 +165,14 @@
     "data": "2026-11-29T14:30:00+01:00",
     "casa": "atletico-san-paolo",
     "ospite": "carlentini",
-    "gol": [0, 0],
-    "campo": { "nome": "Stadio “Pippo Scatà”", "citta": "Solarino" }
+    "gol": [
+      0,
+      0
+    ],
+    "campo": {
+      "nome": "Stadio “Pippo Scatà”",
+      "citta": "Solarino"
+    }
   },
   {
     "slug": "2026-12-05-belvedere-san-paolo",
@@ -75,7 +180,165 @@
     "data": "2026-12-05T14:30:00+01:00",
     "casa": "belvedere",
     "ospite": "atletico-san-paolo",
+    "gol": [
+      5,
+      1
+    ],
+    "campo": {
+      "nome": "Comunale “Simoncini”",
+      "citta": "Belvedere"
+    },
+    "marcatori": [
+      {
+        "nome": "S. Ortisi",
+        "minuto": "2",
+        "squadra": "casa"
+      },
+      {
+        "nome": "A. Fichera",
+        "minuto": "4",
+        "squadra": "ospite"
+      },
+      {
+        "nome": "G. D’Ambrogio",
+        "minuto": "9",
+        "squadra": "casa"
+      },
+      {
+        "nome": "A. Maieli",
+        "minuto": "20",
+        "squadra": "casa"
+      },
+      {
+        "nome": "A. Brancato",
+        "minuto": "48",
+        "squadra": "casa"
+      },
+      {
+        "nome": "A. Maieli",
+        "minuto": "89",
+        "squadra": "casa"
+      }
+    ]
+  },
+  {
+    "slug": "2026-12-20-sortino-san-paolo",
+    "giornata": 8,
+    "data": "2026-12-20T14:30:00+01:00",
+    "casa": "sortino",
+    "ospite": "atletico-san-paolo",
     "gol": null,
-    "campo": { "nome": "Stadio “Simoncini”", "citta": "Belvedere" }
+    "campo": {
+      "nome": "Stadio “Enzo Sgandurra”",
+      "citta": "Sortino"
+    }
+  },
+  {
+    "slug": "2027-01-10-san-paolo-rinascitanetina",
+    "giornata": 9,
+    "data": "2027-01-10T14:30:00+01:00",
+    "casa": "atletico-san-paolo",
+    "ospite": "rinascitanetina",
+    "gol": null,
+    "campo": {
+      "nome": "Stadio “Pippo Scatà”",
+      "citta": "Solarino"
+    }
+  },
+  {
+    "slug": "2027-01-17-marzamemi-san-paolo",
+    "giornata": 10,
+    "data": "2027-01-17T10:30:00+01:00",
+    "casa": "marzamemi",
+    "ospite": "atletico-san-paolo",
+    "gol": null,
+    "campo": {
+      "nome": "Comunale di Portopalo",
+      "citta": "Portopalo di Capo Passero"
+    }
+  },
+  {
+    "slug": "2027-01-24-san-paolo-sportland",
+    "giornata": 11,
+    "data": "2027-01-24T15:00:00+01:00",
+    "casa": "atletico-san-paolo",
+    "ospite": "sportland",
+    "gol": null,
+    "campo": {
+      "nome": "Stadio “Pippo Scatà”",
+      "citta": "Solarino"
+    }
+  },
+  {
+    "slug": "2027-01-31-priolo-san-paolo",
+    "giornata": 12,
+    "data": "2027-01-31T15:00:00+01:00",
+    "casa": "priolo",
+    "ospite": "atletico-san-paolo",
+    "gol": null,
+    "campo": {
+      "nome": "Comunale “San Focà”",
+      "citta": "Priolo Gargallo"
+    }
+  },
+  {
+    "slug": "2027-02-14-san-paolo-floridia",
+    "giornata": 13,
+    "data": "2027-02-14T15:00:00+01:00",
+    "casa": "atletico-san-paolo",
+    "ospite": "floridia",
+    "gol": null,
+    "campo": {
+      "nome": "Stadio “Pippo Scatà”",
+      "citta": "Solarino"
+    }
+  },
+  {
+    "slug": "2027-02-21-carlentini-san-paolo",
+    "giornata": 14,
+    "data": "2027-02-21T15:00:00+01:00",
+    "casa": "carlentini",
+    "ospite": "atletico-san-paolo",
+    "gol": null,
+    "campo": {
+      "nome": "Stadio “Sebastiano Romano”",
+      "citta": "Carlentini"
+    }
+  },
+  {
+    "slug": "2027-02-28-san-paolo-belvedere",
+    "giornata": 15,
+    "data": "2027-02-28T15:00:00+01:00",
+    "casa": "atletico-san-paolo",
+    "ospite": "belvedere",
+    "gol": null,
+    "campo": {
+      "nome": "Stadio “Pippo Scatà”",
+      "citta": "Solarino"
+    }
+  },
+  {
+    "slug": "2027-03-14-san-paolo-sortino",
+    "giornata": 17,
+    "data": "2027-03-14T15:00:00+01:00",
+    "casa": "atletico-san-paolo",
+    "ospite": "sortino",
+    "gol": null,
+    "campo": {
+      "nome": "Stadio “Pippo Scatà”",
+      "citta": "Solarino"
+    }
+  },
+  {
+    "slug": "2027-03-20-rinascitanetina-san-paolo",
+    "giornata": 18,
+    "data": "2027-03-20T15:00:00+01:00",
+    "casa": "rinascitanetina",
+    "ospite": "atletico-san-paolo",
+    "gol": null,
+    "campo": {
+      "nome": "Comunale di Noto",
+      "citta": "Noto"
+    }
   }
 ]

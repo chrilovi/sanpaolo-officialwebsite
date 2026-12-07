@@ -1,16 +1,17 @@
 {
-  "girone": "Terza Categoria, Girone A",
-  "dopoGiornata": 4,
+  "girone": "Terza Categoria Siracusa, Girone A",
+  "dopoGiornata": 6,
+  "fonte": "tuttocampo.it",
   "zone": { "promozione": [1], "playoff": [2, 3, 4, 5] },
   "righe": [
-    { "squadra": "atletico-san-paolo", "pt": 12, "g": 4, "v": 4, "n": 0, "p": 0, "dr": 16 },
-    { "squadra": "sportland", "pt": 9, "g": 4, "v": 3, "n": 0, "p": 1, "dr": -1 },
-    { "squadra": "sortino", "pt": 7, "g": 4, "v": 2, "n": 1, "p": 1, "dr": 6 },
-    { "squadra": "belvedere", "pt": 5, "g": 3, "v": 1, "n": 2, "p": 0, "dr": 1 },
-    { "squadra": "floridia", "pt": 4, "g": 3, "v": 1, "n": 1, "p": 1, "dr": 1 },
-    { "squadra": "rinascitanetina", "pt": 3, "g": 4, "v": 1, "n": 0, "p": 3, "dr": -4 },
-    { "squadra": "priolo", "pt": 3, "g": 4, "v": 1, "n": 0, "p": 3, "dr": -8 },
-    { "squadra": "carlentini", "pt": 1, "g": 3, "v": 0, "n": 1, "p": 2, "dr": -5 },
-    { "squadra": "marzamemi", "pt": 1, "g": 3, "v": 0, "n": 1, "p": 2, "dr": -6 }
+    { "squadra": "atletico-san-paolo", "pt": 13, "g": 6, "v": 4, "n": 1, "p": 1, "gf": 18, "gs": 6, "dr": 12 },
+    { "squadra": "belvedere", "pt": 11, "g": 5, "v": 3, "n": 2, "p": 0, "gf": 15, "gs": 6, "dr": 9 },
+    { "squadra": "sortino", "pt": 10, "g": 5, "v": 3, "n": 1, "p": 1, "gf": 17, "gs": 8, "dr": 9 },
+    { "squadra": "sportland", "pt": 10, "g": 6, "v": 3, "n": 1, "p": 2, "gf": 10, "gs": 13, "dr": -3 },
+    { "squadra": "floridia", "pt": 8, "g": 5, "v": 2, "n": 2, "p": 1, "gf": 7, "gs": 5, "dr": 2 },
+    { "squadra": "priolo", "pt": 6, "g": 6, "v": 2, "n": 0, "p": 4, "gf": 9, "gs": 14, "dr": -5 },
+    { "squadra": "carlentini", "pt": 5, "g": 5, "v": 1, "n": 2, "p": 2, "gf": 4, "gs": 7, "dr": -3 },
+    { "squadra": "rinascitanetina", "pt": 3, "g": 5, "v": 1, "n": 0, "p": 4, "gf": 5, "gs": 13, "dr": -8 },
+    { "squadra": "marzamemi", "pt": 1, "g": 5, "v": 0, "n": 1, "p": 4, "gf": 3, "gs": 16, "dr": -13 }
   ]
 }

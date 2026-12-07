@@ -13,7 +13,7 @@
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-vanguard), "Arial Narrow", sans-serif;
-  --font-num: var(--font-josefin), sans-serif;
+  --font-num: var(--font-zolina), sans-serif;
 }
 
 html {
@@ -45,7 +45,7 @@ body {
   }
   .num {
     font-family: var(--font-num);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1;
   }
   .occhiello {

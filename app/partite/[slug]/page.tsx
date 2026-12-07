@@ -39,11 +39,20 @@ export default async function SchedaPartita({ params }: Props) {
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(4_18_58/.82),rgb(4_18_58/.7)_55%,#04123a)]" />
         <div className="mx-auto flex max-w-[1040px] flex-col items-center gap-6 md:gap-11">
           <p className="occhiello">{p.giornata}ª giornata</p>
-          <div className="grid w-full grid-cols-[1fr_auto_1fr] items-start gap-2 md:items-center md:gap-8">
+          <div className="grid w-full grid-cols-[1fr_auto_1fr] items-start gap-2 md:gap-8">
             {[casa, ospite].map((s, i) => (
               <div key={s.id} className={`flex flex-col items-center gap-3 md:gap-5 ${i === 1 ? "order-3" : ""}`}>
                 <Stemma squadra={s} size={78} className="md:!size-[130px]" />
                 <span className="num text-sm font-normal tracking-[.06em] uppercase md:text-[26px]">{s.breve}</span>
+                {p.marcatori && (
+                  <ul className="flex flex-col gap-1 text-xs text-white/85 md:text-[15px]">
+                    {p.marcatori
+                      .filter((m) => m.squadra === (i === 0 ? "casa" : "ospite"))
+                      .map((m, j) => (
+                        <li key={j}>{m.nome} {m.minuto}’</li>
+                      ))}
+                  </ul>
+                )}
               </div>
             ))}
             <div className="order-2 flex items-center gap-3.5 pt-1.5 md:gap-7 md:pt-0">
@@ -52,13 +61,6 @@ export default async function SchedaPartita({ params }: Props) {
               <span className="num text-[76px] text-oro md:text-[150px]">{p.gol[1]}</span>
             </div>
           </div>
-          {p.marcatori && (
-            <div className="flex flex-col gap-1.5 text-[13px] text-white/85 md:flex-row md:gap-7 md:text-[15px]">
-              {p.marcatori.map((m, i) => (
-                <span key={i}>{m.nome} {m.minuto}’</span>
-              ))}
-            </div>
-          )}
           <p className="text-xs font-semibold leading-[1.7] tracking-[.1em] text-white/80 md:text-sm">
             {fmt.giornoLungo(p.data)}
             <br className="md:hidden" />

@@ -7,7 +7,7 @@ import clubJson from "@/data/club.json";
 
 export const NOI = "atletico-san-paolo";
 
-export type Squadra = { id: string; nome: string; breve: string; stemma: string | null };
+export type Squadra = { id: string; nome: string; completo: string; breve: string; stemma: string | null };
 export type Foto = { src: string; alt: string; grande?: boolean; largo?: boolean };
 export type Partita = {
   slug: string;
@@ -17,7 +17,7 @@ export type Partita = {
   ospite: string;
   gol: [number, number] | null;
   campo: { nome: string; citta: string };
-  marcatori?: { nome: string; minuto: string }[];
+  marcatori?: { nome: string; minuto: string; squadra: "casa" | "ospite" }[];
   racconto?: { titolo: string[]; paragrafi: string[] };
   copertina?: string;
   fotografo?: string;
@@ -39,6 +39,7 @@ export function iniziali(nome: string) {
 export const partite = (partiteJson as Partita[]).slice().sort((a, b) => a.data.localeCompare(b.data));
 export const giocate = partite.filter((p) => p.gol !== null);
 export const prossima = partite.find((p) => p.gol === null) ?? null;
+export const daGiocare = partite.filter((p) => p.gol === null);
 /** Prossima partita in testa, poi i risultati dal più recente */
 export const perCalendario = [...(prossima ? [prossima] : []), ...giocate.slice().reverse()];
 export const ultimaConFoto = giocate.slice().reverse().find((p) => p.galleria?.length) ?? null;
@@ -68,8 +69,8 @@ export function mappa(nome: string, citta: string) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${nome.replace(/[“”"]/g, "")} ${citta}`)}`;
 }
 
-export type Riga = { squadra: string; pt: number; g: number; v: number; n: number; p: number; dr: number };
-export const classifica = classificaJson as { girone: string; dopoGiornata: number; zone: { promozione: number[]; playoff: number[] }; righe: Riga[] };
+export type Riga = { squadra: string; pt: number; g: number; v: number; n: number; p: number; gf?: number; gs?: number; dr: number };
+export const classifica = classificaJson as { girone: string; dopoGiornata: number; fonte?: string; zone: { promozione: number[]; playoff: number[] }; righe: Riga[] };
 export function zona(pos: number) {
   if (classifica.zone.promozione.includes(pos)) return "promozione" as const;
   if (classifica.zone.playoff.includes(pos)) return "playoff" as const;

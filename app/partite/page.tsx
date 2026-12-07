@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { Banner, Contenitore } from "@/components/blocchi";
 import { Classifica } from "@/components/Classifica";
 import { RigaPartita } from "@/components/partite";
-import { classifica, perCalendario } from "@/lib/dati";
+import { classifica, daGiocare, giocate } from "@/lib/dati";
 import { SchedePartite } from "./SchedePartite";
 
 export const metadata: Metadata = { title: "Partite", description: "Calendario, risultati e classifica dell’ASD Atletico San Paolo." };
@@ -11,7 +11,12 @@ export const metadata: Metadata = { title: "Partite", description: "Calendario, 
 export default function PaginaPartite() {
   const calendario = (
     <section aria-label="Calendario" className="flex flex-col">
-      {perCalendario.map((p) => (
+      {daGiocare.length > 0 && <p className="etichetta pb-1">Da giocare</p>}
+      {daGiocare.map((p) => (
+        <RigaPartita key={p.slug} p={p} />
+      ))}
+      <p className="etichetta pb-1 pt-10">Risultati</p>
+      {giocate.slice().reverse().map((p) => (
         <RigaPartita key={p.slug} p={p} />
       ))}
     </section>
