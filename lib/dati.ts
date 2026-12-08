@@ -69,6 +69,14 @@ export const partite = (partiteJson as Partita[])
   .sort((a, b) => a.data.localeCompare(b.data));
 /** Foto della hero della home (2560 px); fanno da riserva anche per le partite senza foto */
 export const FOTO_HERO = ["/img/foto/hero-1.jpg", "/img/foto/hero-2.jpg", "/img/foto/hero-3.jpg", "/img/foto/hero-4.jpg", "/img/foto/hero-5.jpg"];
+/** Da telefono la foto viene tagliata ai lati: per ognuna, il punto da tenere al centro (come object-position) */
+export const FUOCO_HERO: Record<string, string> = {
+  "/img/foto/hero-1.jpg": "48% center",
+  "/img/foto/hero-2.jpg": "46% center",
+  "/img/foto/hero-3.jpg": "34% center",
+  "/img/foto/hero-4.jpg": "58% center",
+  "/img/foto/hero-5.jpg": "50% center",
+};
 
 /** Etichetta breve della partita: "3ª giornata" per il campionato, il nome della coppa per le coppe */
 export const turno = (p: Partita) => (p.competizione ? p.competizione : `${p.giornata}ª giornata`);

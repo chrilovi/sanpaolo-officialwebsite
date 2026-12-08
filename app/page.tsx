@@ -11,7 +11,7 @@ import { ContoAllaRovescia } from "@/components/ContoAllaRovescia";
 import { VideoYouTube } from "@/components/VideoYouTube";
 import { IconaCalendario, IconaPin } from "@/components/icone";
 import { galleriaPartita } from "@/lib/drive";
-import { FOTO_HERO, classifica, fmt, mappa, giocate, partner, perCalendario, prossima, rosa, squadra, ultimaConFoto } from "@/lib/dati";
+import { FOTO_HERO, FUOCO_HERO, classifica, fmt, mappa, giocate, partner, perCalendario, prossima, rosa, squadra, turno, ultimaConFoto } from "@/lib/dati";
 
 
 export default async function Home() {
@@ -34,51 +34,52 @@ export default async function Home() {
 
   return (
     <>
-      {/* Hero a tutto schermo: prossima partita su foto che si alternano */}
-      <section aria-label="Prossima partita" className="relative isolate flex h-[100lvh] min-h-[560px] flex-col justify-end">
-        <div aria-hidden="true" className="absolute inset-0 -z-20 overflow-hidden">
+      {/* Hero a tutto schermo: prossima partita su foto che si alternano.
+          Da telefono la foto occupa la parte alta e sfuma nel blu: i soggetti restano sopra i testi, che stanno sul blu e non sulle maglie */}
+      <section aria-label="Prossima partita" className="relative isolate flex h-[100lvh] min-h-[600px] flex-col justify-end bg-navy">
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-20 h-[75%] overflow-hidden md:h-full">
           {FOTO_HERO.map((src, i) => (
             <div key={src} className="diapositiva absolute inset-0" style={{ animationDelay: `${i * 6}s` }}>
-              <Image src={src} alt="" fill priority={i === 0} quality={85} sizes="100vw" className="object-cover object-[center_35%]" />
+              <Image src={src} alt="" fill priority={i === 0} quality={85} sizes="(min-width: 768px) 100vw, 150vw" className="object-cover object-[var(--fuoco)] md:object-[center_35%]" style={{ "--fuoco": FUOCO_HERO[src] ?? "center" } as React.CSSProperties} />
             </div>
           ))}
         </div>
-        <span aria-hidden="true" className="velo absolute inset-0 -z-10 md:bg-[linear-gradient(180deg,rgb(2_11_38/.7),rgb(2_11_38/.2)_18%,transparent_32%),linear-gradient(90deg,rgb(4_18_58/.45),transparent_50%),linear-gradient(180deg,transparent_65%,#04123a)]" />
-        {/* da telefono il testo sta sulla metà bassa: un'ombra leggera lo stacca dalla foto */}
-        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgb(4_18_58/.6),rgb(4_18_58/.3)_45%,transparent_65%)] md:hidden" />
+        <span aria-hidden="true" className="velo-hero absolute inset-0 -z-10" />
         {prossima && casa && ospite && (
-          <Contenitore className="ombra-testo flex flex-col gap-5 pb-[calc(5.5rem+100lvh-100svh)] md:gap-7 md:pb-32">
-            <p className="occhiello entra">Next match</p>
-            <h1 className="flex flex-col gap-3 md:gap-4">
+          <Contenitore className="ombra-testo flex flex-col gap-4 pb-[calc(4.5rem+100lvh-100svh)] md:gap-7 md:pb-32">
+            <p className="occhiello entra font-semibold tracking-[.22em] md:tracking-[.3em]">Next match | {turno(prossima)}</p>
+            <h1 className="flex flex-col gap-2.5 md:gap-4">
               {[casa, ospite].map((s, i) => (
-                <span key={s.id} className="entra flex items-center gap-4 md:gap-6" style={{ "--r": i + 1 } as React.CSSProperties}>
-                  <Stemma squadra={s} size={52} className="md:!size-[84px]" />
-                  <span className="squadra text-[clamp(26px,7.6vw,38px)] leading-[1.05] md:text-[64px]">{s.nome}</span>
+                <span key={s.id} className="entra flex items-center gap-3.5 md:gap-6" style={{ "--r": i + 1 } as React.CSSProperties}>
+                  <Stemma squadra={s} size={48} className="md:!size-[84px]" />
+                  <span className="squadra text-balance text-[clamp(26px,7.7vw,34px)] leading-none md:text-[64px] md:leading-[1.05]">{s.nome}</span>
                 </span>
               ))}
             </h1>
-            <p className="entra text-[12px] font-normal leading-[1.8] tracking-[.1em] text-white md:text-[15px] md:font-light md:tracking-[.14em] md:text-white/90" style={{ "--r": 3 } as React.CSSProperties}>
-              {fmt.giornoLungo(prossima.data)} | {fmt.ora(prossima.data)}
-              <br />
-              {prossima.campo.nome.toUpperCase()}
-              <span className="hidden md:inline">, {prossima.campo.citta.toUpperCase()}</span>
+            <p className="entra flex flex-col gap-1 uppercase md:gap-1.5" style={{ "--r": 3 } as React.CSSProperties}>
+              <span className="text-[14px] font-semibold leading-snug tracking-[.08em] text-white md:text-[17px] md:tracking-[.1em]">
+                {fmt.giornoLungo(prossima.data)} | {fmt.ora(prossima.data)}
+              </span>
+              <span className="text-[12px] font-normal leading-snug tracking-[.08em] text-white/85 md:text-[14px] md:tracking-[.12em]">
+                {prossima.campo.nome}, {prossima.campo.citta}
+              </span>
             </p>
             <div className="entra flex flex-col gap-5 md:gap-7" style={{ "--r": 4 } as React.CSSProperties}>
               <ContoAllaRovescia data={prossima.data} />
-              <div className="flex gap-2 min-[380px]:gap-2.5 md:gap-3">
-                <a href={`/ics/${prossima.slug}`} className="flex h-11 items-center gap-2 whitespace-nowrap bg-oro px-3.5 text-[10.5px] font-bold uppercase tracking-[.1em] text-navy min-[380px]:px-4 min-[380px]:text-[11px] min-[380px]:tracking-[.14em] transition-colors hover:bg-[#ffd23d] md:h-12 md:px-5">
-                  <IconaCalendario className="max-[379px]:hidden" />
+              <div className="flex gap-2 [text-shadow:none] min-[380px]:gap-2.5 md:gap-3">
+                <a href={`/ics/${prossima.slug}`} className="flex h-12 items-center gap-2 whitespace-nowrap bg-oro px-3.5 text-[11px] font-bold uppercase tracking-[.1em] text-navy transition-colors hover:bg-[#ffd23d] min-[380px]:px-4 min-[380px]:tracking-[.14em] md:px-5">
+                  <IconaCalendario />
                   Salva la data
                 </a>
-                <a href={mappa(prossima.campo.nome, prossima.campo.citta)} target="_blank" rel="noreferrer" className="flex h-11 items-center gap-2 whitespace-nowrap border border-white/45 px-3.5 text-[10.5px] font-bold uppercase tracking-[.1em] text-white min-[380px]:px-4 min-[380px]:text-[11px] min-[380px]:tracking-[.14em] transition-colors hover:border-white md:h-12 md:px-5">
-                  <IconaPin className="max-[379px]:hidden" />
+                <a href={mappa(prossima.campo.nome, prossima.campo.citta)} target="_blank" rel="noreferrer" className="flex h-12 items-center gap-2 whitespace-nowrap border border-white/60 px-3.5 text-[11px] font-bold uppercase tracking-[.1em] text-white transition-colors hover:border-white min-[380px]:px-4 min-[380px]:tracking-[.14em] md:bg-navy/30 md:px-5">
+                  <IconaPin />
                   Come arrivare
                 </a>
               </div>
             </div>
           </Contenitore>
         )}
-        <a href="#calendario" aria-label="Scorri ai contenuti" className="freccia-giu absolute bottom-[calc(1.75rem+100lvh-100svh)] left-1/2 flex size-11 -translate-x-1/2 items-center justify-center text-white md:bottom-9">
+        <a href="#calendario" aria-label="Scorri ai contenuti" className="freccia-giu absolute bottom-[calc(1.25rem+100lvh-100svh)] left-1/2 flex size-11 -translate-x-1/2 items-center justify-center text-white md:bottom-9">
           <svg width="22" height="28" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 1v24M2 17l9 9 9-9" stroke="currentColor" strokeWidth="1.6" fill="none" /></svg>
         </a>
       </section>

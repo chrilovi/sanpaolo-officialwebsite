@@ -15,7 +15,7 @@ export function ContoAllaRovescia({ data }: { data: string }) {
   }, []);
 
   // prima che la pagina sia attiva sul telefono non si mostra nulla, così non c'è un numero sbagliato per un istante
-  if (ora === null) return <div aria-hidden="true" className="h-[52px] md:h-[64px]" />;
+  if (ora === null) return <div aria-hidden="true" className="h-[46px] md:h-[64px]" />;
 
   const manca = new Date(data).getTime() - ora;
   if (manca <= -DUE_ORE) return null;
@@ -29,11 +29,11 @@ export function ContoAllaRovescia({ data }: { data: string }) {
   ];
 
   return (
-    <p className="flex items-end gap-5 md:gap-8" aria-label={`Mancano ${unita.map((u) => `${u.n} ${u.nome[u.n === 1 ? 0 : 1]}`).join(", ")}`}>
+    <p className="flex items-end gap-6 md:gap-8" aria-label={`Mancano ${unita.map((u) => `${u.n} ${u.nome[u.n === 1 ? 0 : 1]}`).join(", ")}`}>
       {unita.map((u) => (
         <span key={u.nome[1]} aria-hidden="true" className="flex flex-col gap-1">
-          <span className="cifra text-[30px] leading-none text-oro md:text-[40px]">{String(u.n).padStart(2, "0")}</span>
-          <span className="etichetta !text-white/75">{u.nome[u.n === 1 ? 0 : 1]}</span>
+          <span className="cifra text-[26px] leading-none text-oro md:text-[40px]">{String(u.n).padStart(2, "0")}</span>
+          <span className="etichetta !text-white/80">{u.nome[u.n === 1 ? 0 : 1]}</span>
         </span>
       ))}
     </p>

@@ -122,8 +122,24 @@ body {
   .velo {
     background: linear-gradient(180deg, rgb(2 11 38 / 0.72) 0%, rgb(2 11 38 / 0.3) 20%, rgb(2 11 38 / 0) 34%, rgb(4 18 58 / 0) 50%, rgb(4 18 58 / 0.5) 78%, #04123a 100%);
   }
+  /* Velo della hero in home. Telefono: la foto sta nella parte alta e sfuma nel blu prima dei testi.
+     PC: il blu sale da sinistra, dove stanno i testi, e la metà destra della foto resta com'è */
+  .velo-hero {
+    background:
+      linear-gradient(180deg, rgb(2 11 38 / 0.5) 0%, rgb(2 11 38 / 0.14) 11%, rgb(2 11 38 / 0) 20%),
+      linear-gradient(180deg, rgb(4 18 58 / 0) 27%, rgb(4 18 58 / 0.4) 39%, rgb(4 18 58 / 0.74) 50%, rgb(4 18 58 / 0.92) 62%, #04123a 75%);
+  }
+  @media (min-width: 768px) {
+    .velo-hero {
+      background:
+        linear-gradient(180deg, rgb(2 11 38 / 0.6) 0%, rgb(2 11 38 / 0.16) 14%, rgb(2 11 38 / 0) 26%),
+        linear-gradient(90deg, rgb(4 18 58 / 0.9) 0%, rgb(4 18 58 / 0.8) 28%, rgb(4 18 58 / 0.5) 50%, rgb(4 18 58 / 0.18) 66%, rgb(4 18 58 / 0) 78%),
+        linear-gradient(180deg, rgb(4 18 58 / 0) 60%, rgb(4 18 58 / 0.7) 86%, #04123a 100%);
+    }
+  }
+  /* due ombre: una stretta che stacca il bordo delle lettere, una larga che le solleva dalla foto */
   .ombra-testo {
-    text-shadow: 0 2px 18px rgb(2 11 38 / 0.45);
+    text-shadow: 0 1px 2px rgb(2 11 38 / 0.5), 0 2px 20px rgb(2 11 38 / 0.5);
   }
   /* Slider orizzontali da telefono: partono dalla stessa linea dei titoli,
      si agganciano a quella linea e scorrono solo di lato */
