@@ -61,23 +61,35 @@ export async function galleriaPartita(p: Partita): Promise<{ foto: Foto[]; coper
   return { foto: p.galleria ?? [], copertina: p.copertina };
 }
 
+/** Prende n elementi distribuiti lungo tutta la lista (inizio, metà, fine della partita) */
+function sparse<T>(lista: T[], n: number): T[] {
+  if (lista.length <= n) return lista;
+  const passo = lista.length / n;
+  return Array.from({ length: n }, (_, i) => lista[Math.floor(i * passo + passo / 2)]);
+}
+
 /**
- * Foto della hero della partita, a rotazione (massimo 6):
+ * Foto della hero della partita (fino a 12), poi mescolate a ogni visita da Diapositive:
  * 1. la cartella "driveHero" (le foto scelte per il post Instagram)
- * 2. i file "heroFoto" della cartella della galleria
- * 3. le foto "hero" salvate nel sito
+ * 2. i file "heroFoto" della galleria, più altri scatti presi lungo tutta la galleria
+ * 3. le foto "hero" salvate nel sito, più altri scatti della galleria nel sito
  * 4. la copertina
  */
 export async function heroPartita(p: Partita, copertina?: string): Promise<string[]> {
+  const MAX = 12;
   if (p.driveHero) {
     const file = await fileCartella(p.driveHero);
-    if (file.length) return file.slice(0, 6).map((f) => urlDrive(f.id, 2400));
+    if (file.length) return sparse(file, MAX).map((f) => urlDrive(f.id, 2400));
   }
-  if (p.heroFoto?.length && p.drive) {
+  if (p.drive) {
     const file = await fileCartella(p.drive);
-    const scelti = p.heroFoto.map((n) => file.find((f) => f.nome === n)).filter((f): f is FileDrive => !!f);
-    if (scelti.length) return scelti.slice(0, 6).map((f) => urlDrive(f.id, 2400));
+    if (file.length) {
+      const scelti = (p.heroFoto ?? []).map((n) => file.find((f) => f.nome === n)).filter((f): f is FileDrive => !!f);
+      const altri = sparse(file.filter((f) => !scelti.includes(f)), MAX - scelti.length);
+      return [...scelti, ...altri].slice(0, MAX).map((f) => urlDrive(f.id, 2400));
+    }
   }
-  if (p.hero?.length) return p.hero.slice(0, 6);
+  const locali = [...(p.hero ?? []), ...sparse((p.galleria ?? []).map((f) => f.src).filter((s) => !p.hero?.includes(s)), MAX)];
+  if (locali.length) return locali.slice(0, MAX);
   return copertina ? [copertina] : [];
 }

@@ -45,6 +45,14 @@ export function PiePagina() {
             )}
           </div>
         </div>
+        {/* il campionato: logo della Terza Categoria e della LND Sicilia */}
+        <div className="flex items-center gap-5 md:gap-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/img/federazione/terza.png" alt="Terza Categoria LND" className="h-9 w-auto md:h-11" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/img/federazione/lnd.png" alt="FIGC LND Sicilia" className="h-8 w-auto opacity-90 md:h-10" />
+          <span className="max-w-[220px] text-[12px] leading-snug text-white/65 md:max-w-none md:text-[13px]">Terza Categoria Siracusa, Girone A · FIGC LND Sicilia</span>
+        </div>
         <div className="flex flex-wrap justify-between gap-3 border-t border-white/10 pt-5 text-xs font-normal text-white/70 md:text-[13px]">
           <span>© {new Date().getFullYear()} ASD Atletico San Paolo</span>
           {credito && (

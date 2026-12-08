@@ -163,14 +163,19 @@ function SezioneVideo({ video, foto, spazio }: { video: Video[]; foto: string[];
 function PartitaVicina({ p, verso }: { p: NonNullable<ReturnType<typeof partita>>; verso: "prima" | "dopo" }) {
   const destra = verso === "dopo";
   return (
-    <Link href={`/partite/${p.slug}`} className={`flex flex-col gap-2.5 border border-white/16 p-4 hover:border-white/40 md:p-6 ${destra ? "items-end text-right" : ""}`}>
-      <span className="etichetta">{destra ? `${turno(p)} →` : `← ${turno(p)}`}</span>
-      <span className="squadra text-[13px] leading-snug md:text-lg">
-        <span className="md:hidden">{squadra(p.casa).breve}</span>
-        <span className="hidden md:inline">{squadra(p.casa).nome}</span> {p.gol?.[0]}
-        <br />
-        <span className="md:hidden">{squadra(p.ospite).breve}</span>
-        <span className="hidden md:inline">{squadra(p.ospite).nome}</span> {p.gol?.[1]}
+    <Link href={`/partite/${p.slug}`} className="flex flex-col gap-3.5 border border-white/16 p-4 transition-colors hover:border-white/40 md:p-6">
+      <span className={`etichetta ${destra ? "text-right" : ""}`}>{destra ? `${turno(p)} →` : `← ${turno(p)}`}</span>
+      <span className="flex flex-col gap-2.5">
+        {[p.casa, p.ospite].map((id, i) => (
+          <span key={id} className="flex items-center gap-2.5 md:gap-3">
+            <Stemma squadra={squadra(id)} size={24} className="md:!size-8" />
+            <span className="squadra min-w-0 flex-1 truncate text-[13px] leading-snug md:text-lg">
+              <span className="md:hidden">{squadra(id).breve}</span>
+              <span className="hidden md:inline">{squadra(id).nome}</span>
+            </span>
+            <span className="cifra text-[20px] text-oro md:text-[26px]">{p.gol?.[i]}</span>
+          </span>
+        ))}
       </span>
     </Link>
   );

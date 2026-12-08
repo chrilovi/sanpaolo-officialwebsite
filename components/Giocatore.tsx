@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Giocatore } from "@/lib/dati";
+import type { Giocatore, MembroStaff } from "@/lib/dati";
 
 /** Carta del giocatore: ritratto scontornato (o stemma in filigrana), numero grande a contorno dietro la testa, nome e cognome */
 export function CartaGiocatore({ g, className = "" }: { g: Giocatore; className?: string }) {
@@ -21,6 +21,26 @@ export function CartaGiocatore({ g, className = "" }: { g: Giocatore; className?
           {/* i cognomi lunghi (Buonconsiglio) scendono di un punto per stare nella carta anche sugli schermi stretti */}
           <span className={`font-semibold leading-tight uppercase md:text-[15px] ${g.cognome.length > 11 ? "text-[10px]" : "text-[11.5px]"}`}>{g.cognome}</span>
         </span>
+      </span>
+    </div>
+  );
+}
+
+/** Carta dello staff: come quella dei giocatori ma a colori invertiti, fondo giallo (lo staff veste la polo blu) */
+export function CartaStaff({ m, className = "" }: { m: MembroStaff; className?: string }) {
+  const [nome, ...resto] = m.nome.split(" ");
+  return (
+    <div className={`relative isolate block aspect-[3/4] overflow-hidden bg-[radial-gradient(110%_80%_at_50%_28%,#ffd84d_0%,#ffc400_45%,#e0a800_80%,#c99600_100%)] ${className}`}>
+      {m.foto ? (
+        <Image src={m.foto} alt={`Ritratto di ${m.nome}`} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover object-top" />
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src="/img/stemmi/san-paolo.svg" alt="" className="absolute left-1/2 top-[42%] w-[42%] -translate-x-1/2 -translate-y-1/2 opacity-30" />
+      )}
+      <span className="absolute inset-x-0 bottom-0 z-10 flex flex-col bg-gradient-to-b from-[#ffc400]/0 via-[#ffc400]/85 to-[#ffc400] px-3 pb-3 pt-12 text-navy md:px-5 md:pb-5 md:pt-16">
+        <span className="text-[10px] font-semibold uppercase leading-tight text-navy/75 md:text-xs">{m.ruolo}</span>
+        <span className="mt-1 truncate text-xs leading-tight md:text-sm">{nome}</span>
+        <span className="truncate text-[12px] font-bold uppercase leading-tight md:text-[15px]">{resto.join(" ")}</span>
       </span>
     </div>
   );

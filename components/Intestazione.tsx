@@ -15,6 +15,31 @@ export function Intestazione() {
   const percorso = usePathname();
 
   useEffect(() => setAperto(false), [percorso]);
+
+  // "Torna alla home" solo se ci si è arrivati da un contenuto della home (non dal menu, non da un link esterno).
+  // L'origine si ricorda per la scheda del browser, così vale anche passando da una partita all'altra
+  const [daHome, setDaHome] = useState(false);
+  useEffect(() => {
+    const leggi = () => {
+      try {
+        return sessionStorage.getItem("origine") === "home";
+      } catch {
+        return false;
+      }
+    };
+    setDaHome(leggi());
+    const clic = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest("a");
+      if (!a || !a.getAttribute("href")?.startsWith("/")) return;
+      const origine = a.closest("[data-menu]") ? "menu" : window.location.pathname === "/" ? "home" : null;
+      if (!origine) return;
+      try {
+        sessionStorage.setItem("origine", origine);
+      } catch {}
+    };
+    document.addEventListener("click", clic, true);
+    return () => document.removeEventListener("click", clic, true);
+  }, [percorso]);
   useEffect(() => {
     document.body.style.overflow = aperto ? "hidden" : "";
     const esc = (e: KeyboardEvent) => e.key === "Escape" && setAperto(false);
@@ -24,10 +49,10 @@ export function Intestazione() {
 
   return (
     <>
-      <header className="absolute inset-x-0 top-0 z-30">
+      <header data-menu className="absolute inset-x-0 top-0 z-30">
         {/* Stemma e nome a sinistra (riportano alla home), voci a destra su PC, menu a destra da telefono */}
         <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-6 px-5 py-4 md:px-8 md:py-6">
-          {percorso === "/" ? (
+          {percorso === "/" || !daHome ? (
             <Link href="/" aria-label="ASD Atletico San Paolo" className="-ml-0.5 flex items-center gap-3 md:gap-3.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/img/stemmi/san-paolo.svg" alt="" className="h-11 w-auto md:h-14" />
@@ -67,7 +92,7 @@ export function Intestazione() {
       </header>
 
       {aperto && (
-        <div role="dialog" aria-modal="true" aria-label="Menu" className="menu-aperto sfondo-menu fixed inset-0 z-50 flex flex-col md:hidden">
+        <div data-menu role="dialog" aria-modal="true" aria-label="Menu" className="menu-aperto sfondo-menu fixed inset-0 z-50 flex flex-col md:hidden">
           <div className="flex items-center justify-between px-5 py-4">
             <Link href="/" aria-label="Home">
               {/* eslint-disable-next-line @next/next/no-img-element */}

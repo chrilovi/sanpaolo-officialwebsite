@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Banner, Contenitore, Sottotitolo } from "@/components/blocchi";
-import { CartaGiocatore } from "@/components/Giocatore";
+import { CartaGiocatore, CartaStaff } from "@/components/Giocatore";
 import { club, rosa, RUOLI } from "@/lib/dati";
 
 export const metadata: Metadata = { title: "La squadra", description: "La rosa, lo staff e l’organigramma dell’ASD Atletico San Paolo, stagione 2026/2027." };
@@ -29,28 +29,34 @@ export default function PaginaSquadra() {
           </section>
         );
       })}
-      {/* Staff tecnico e organigramma della società, affiancati su PC */}
-      <section id="organigramma" aria-label="Staff e organigramma" className="scroll-mt-6 pb-20 pt-16 md:pb-32 md:pt-28">
-        <Contenitore className="grid gap-16 md:grid-cols-2 md:gap-20">
-          {[
-            { titolo: "Lo staff", righe: rosa.staff },
-            { titolo: "Organigramma", righe: club.organigramma },
-          ]
-            .filter((blocco) => blocco.righe.length > 0)
-            .map((blocco) => (
-            <div key={blocco.titolo} className="flex flex-col gap-6 md:gap-10">
-              <h2 className="titolo sfumato text-[40px] md:text-[64px]">{blocco.titolo}</h2>
-              <div>
-                {blocco.righe.map((r, i) => (
-                  <div key={i} className="flex items-baseline justify-between gap-3 border-t border-white/10 py-4 last:border-b">
-                    <span className="text-[15px] font-normal md:text-lg">{r.nome}</span>
-                    <span className="etichetta text-right">{r.ruolo}</span>
-                  </div>
-                ))}
-              </div>
+      {/* Staff: carte come quelle dei giocatori, a colori invertiti */}
+      {rosa.staff.length > 0 && (
+        <section id="staff" aria-label="Lo staff" className="scroll-mt-6 pt-14 md:pt-24">
+          <Contenitore className="flex flex-col gap-6 md:gap-10">
+            <h2 className="titolo sfumato text-[40px] md:text-[64px]">Lo staff</h2>
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+              {rosa.staff.map((m) => (
+                <CartaStaff key={m.nome} m={m} />
+              ))}
             </div>
-          ))}
-        </Contenitore>
+          </Contenitore>
+        </section>
+      )}
+      {/* Organigramma della società */}
+      <section id="organigramma" aria-label="Organigramma" className="scroll-mt-6 pb-20 pt-16 md:pb-32 md:pt-28">
+        {club.organigramma.length > 0 && (
+          <Contenitore className="flex flex-col gap-6 md:max-w-[1240px] md:gap-10">
+            <h2 className="titolo sfumato text-[40px] md:text-[64px]">Organigramma</h2>
+            <div className="md:max-w-[640px]">
+              {club.organigramma.map((r, i) => (
+                <div key={i} className="flex items-baseline justify-between gap-3 border-t border-white/10 py-4 last:border-b">
+                  <span className="text-[15px] font-normal md:text-lg">{r.nome}</span>
+                  <span className="etichetta text-right">{r.ruolo}</span>
+                </div>
+              ))}
+            </div>
+          </Contenitore>
+        )}
       </section>
     </>
   );

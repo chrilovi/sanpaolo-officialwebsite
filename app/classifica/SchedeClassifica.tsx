@@ -24,7 +24,13 @@ export function SchedeClassifica({ schede }: { schede: { nome: string; nota: str
         ))}
       </div>
       <div key={attiva} role="tabpanel" className="flex flex-col gap-4">
-        <p className="didascalia">{s.nota}</p>
+        <p className="flex items-center gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/img/federazione/terza.png" alt="Terza Categoria LND" className="h-7 w-auto md:h-8" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/img/federazione/lnd.png" alt="FIGC LND Sicilia" className="h-6 w-auto opacity-90 md:h-7" />
+          <span className="didascalia">{s.nota}</span>
+        </p>
         {s.contenuto}
       </div>
     </>

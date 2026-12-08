@@ -31,7 +31,10 @@ export function Galleria({ foto }: { foto: Foto[] }) {
   const n = foto.length;
   const vai = useCallback((d: number) => setAperta((i) => (i === null ? i : (i + d + n) % n)), [n]);
   const [tocco, setTocco] = useState<number | null>(null);
-  const visibili = tutte ? foto : foto.slice(0, PRIME);
+  // finché non si apre tutto, l'ultima cella è la foto successiva sfocata con "+N foto": si vede che è un bottone
+  const chiusa = !tutte && n > PRIME;
+  const visibili = chiusa ? foto.slice(0, PRIME - 1) : foto;
+  const anteprima = chiusa ? foto[PRIME - 1] : null;
 
   useEffect(() => {
     if (aperta === null) return;
@@ -104,14 +107,24 @@ export function Galleria({ foto }: { foto: Foto[] }) {
             <Immagine f={f} sizes="(min-width: 768px) 50vw, 100vw" />
           </button>
         ))}
-      </div>
-      {!tutte && n > PRIME && (
-        <div className="mt-8 flex justify-center md:mt-10">
-          <button type="button" onClick={() => setTutte(true)} className="voce-nav squadra text-[15px] text-white hover:text-oro">
-            Mostra tutte le {n} foto
+        {anteprima && (
+          <button
+            type="button"
+            onClick={() => setTutte(true)}
+            aria-label={`Mostra tutte le ${n} foto`}
+            className="group relative col-span-2 overflow-hidden bg-carta md:col-span-2"
+          >
+            <span aria-hidden="true" className="absolute inset-0 scale-110 blur-[6px]">
+              <Immagine f={anteprima} sizes="(min-width: 768px) 50vw, 100vw" />
+            </span>
+            <span aria-hidden="true" className="absolute inset-0 bg-navy/55 transition-colors group-hover:bg-navy/45" />
+            <span className="relative flex h-full flex-col items-center justify-center gap-1 text-white">
+              <span className="cifra text-[34px] text-oro md:text-[44px]">+{n - (PRIME - 1)}</span>
+              <span className="text-[12px] font-semibold uppercase md:text-[13px]">Mostra tutte le foto</span>
+            </span>
           </button>
-        </div>
-      )}
+        )}
+      </div>
 
       {corrente && aperta !== null && (
         <div

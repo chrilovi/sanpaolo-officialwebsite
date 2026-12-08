@@ -9,26 +9,36 @@ import { useEffect, useState } from "react";
  */
 export function Diapositive({ foto, intervallo = 6000, className = "absolute inset-0" }: { foto: string[]; intervallo?: number; className?: string }) {
   const [attiva, setAttiva] = useState(0);
+  // a ogni visita si parte da una foto diversa e l'ordine cambia: la hero non è mai uguale
+  const [ordine, setOrdine] = useState(foto);
+  useEffect(() => {
+    const mescolate = [...foto];
+    for (let i = mescolate.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [mescolate[i], mescolate[j]] = [mescolate[j], mescolate[i]];
+    }
+    setOrdine(mescolate);
+  }, [foto]);
 
   useEffect(() => {
     if (foto.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = window.setInterval(() => setAttiva((i) => (i + 1) % foto.length), intervallo);
     return () => window.clearInterval(t);
-  }, [foto.length, intervallo]);
+  }, [ordine.length, intervallo]);
 
   // precarica la foto successiva
   useEffect(() => {
-    const dopo = foto[(attiva + 1) % foto.length];
+    const dopo = ordine[(attiva + 1) % ordine.length];
     if (dopo?.startsWith("https://")) {
       const img = new window.Image();
       img.referrerPolicy = "no-referrer";
       img.src = dopo;
     }
-  }, [attiva, foto]);
+  }, [attiva, ordine]);
 
   return (
     <div aria-hidden="true" className={`overflow-hidden bg-navy ${className}`}>
-      {foto.map((src, i) => {
+      {ordine.map((src, i) => {
         const qui = i === attiva;
         const classi = `absolute inset-0 size-full object-cover object-[center_35%] transition-[opacity,transform] ease-out ${qui ? "scale-100 opacity-100 duration-[1600ms,7000ms]" : "scale-[1.08] opacity-0 duration-[1600ms,0ms]"}`;
         return src.startsWith("https://") ? (

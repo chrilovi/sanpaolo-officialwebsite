@@ -159,19 +159,23 @@
   "staff": [
     {
       "nome": "Antonino Cannamela",
-      "ruolo": "Allenatore"
+      "ruolo": "Allenatore",
+      "foto": "/img/staff/cannamela.webp"
     },
     {
       "nome": "Marco Torcasso",
-      "ruolo": "Allenatore in seconda"
+      "ruolo": "Allenatore in seconda",
+      "foto": "/img/staff/torcasso.webp"
     },
     {
       "nome": "Angelo Guardo",
-      "ruolo": "Team manager"
+      "ruolo": "Team manager",
+      "foto": "/img/staff/guardo-a.webp"
     },
     {
       "nome": "Rosario Amico",
-      "ruolo": "Direttore sportivo"
+      "ruolo": "Direttore sportivo",
+      "foto": "/img/staff/amico.webp"
     }
   ]
 }
