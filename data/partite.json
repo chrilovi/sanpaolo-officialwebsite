@@ -17,6 +17,10 @@
       {
         "tipo": "highlights",
         "youtube": "https://youtu.be/Cxx9kMacqKk"
+      },
+      {
+        "tipo": "intervista",
+        "youtube": "https://youtu.be/MXR3Sl8npwc"
       }
     ]
   },
@@ -180,6 +184,16 @@
       "/img/partite/priolo/ant04864.jpg",
       "/img/partite/priolo/ant05100.jpg",
       "/img/partite/priolo/ant04979.jpg"
+    ],
+    "video": [
+      {
+        "tipo": "highlights",
+        "youtube": "https://youtu.be/v01APaFGsIc"
+      },
+      {
+        "tipo": "intervista",
+        "youtube": "https://youtu.be/KLICvr8S4qY"
+      }
     ]
   },
   {
@@ -280,6 +294,12 @@
       "ANT06465.JPG",
       "ANT06438.JPG",
       "ANT06474.JPG"
+    ],
+    "video": [
+      {
+        "tipo": "highlights",
+        "youtube": "https://youtu.be/3QZEEap0QOE"
+      }
     ]
   },
   {
@@ -326,6 +346,12 @@
         "nome": "A. Maieli",
         "minuto": "89",
         "squadra": "casa"
+      }
+    ],
+    "video": [
+      {
+        "tipo": "highlights",
+        "youtube": "https://youtu.be/kObav78nZn0"
       }
     ]
   },

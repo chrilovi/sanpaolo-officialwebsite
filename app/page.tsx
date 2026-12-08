@@ -9,6 +9,7 @@ import { SchedaPartita } from "@/components/partite";
 import { Stemma } from "@/components/Stemma";
 import { ContoAllaRovescia } from "@/components/ContoAllaRovescia";
 import { CarosselloHighlights } from "@/components/CarosselloHighlights";
+import { Fila } from "@/components/Fila";
 import { galleriaPartita, heroPartita } from "@/lib/drive";
 import { FOTO_HERO, FUOCO_HERO, RUOLI, classifica, fmt, giocate, partner, perCalendario, prossima, rosa, squadra, turno, ultimaConFoto } from "@/lib/dati";
 
@@ -16,9 +17,13 @@ import { FOTO_HERO, FUOCO_HERO, RUOLI, classifica, fmt, giocate, partner, perCal
 export default async function Home() {
   const casa = prossima ? squadra(prossima.casa) : null;
   const ospite = prossima ? squadra(prossima.ospite) : null;
-  // La squadra in home: otto ritratti, alternando i ruoli (da PC se ne vedono quattro, uno per ruolo)
-  const conRitratto = RUOLI.map((r) => rosa.giocatori.filter((g) => g.ruolo === r.id && g.foto));
-  const inEvidenza = [0, 1].flatMap((i) => conRitratto.map((gruppo) => gruppo[i])).filter(Boolean);
+  // La squadra in home: tutta la rosa in ordine di ruolo (portieri, difensori, centrocampisti, attaccanti), poi di numero
+  const inEvidenza = RUOLI.flatMap((r) =>
+    rosa.giocatori
+      .filter((g) => g.ruolo === r.id)
+      .sort((a, b) => (a.numero ?? 999) - (b.numero ?? 999))
+      .map((g, i) => ({ g, ruolo: i === 0 ? r.titolo : null })),
+  );
   // Dal campo: quattro foto dell'ultima partita con foto, prese a distanza (inizio, metà, fine)
   // se Drive non risponde, si ripiega sulla partita più recente con foto salvate nel sito
   let conFoto = ultimaConFoto;
@@ -136,13 +141,17 @@ export default async function Home() {
         <Contenitore>
           <TitoloSezione titolo="La squadra" link="Tutti" linkLungo="Tutta la rosa" href="/squadra" className="mb-8 md:mb-12" />
         </Contenitore>
-        <div className="scorrevole flex gap-3 md:mx-auto md:grid md:max-w-[1240px] md:grid-cols-4 md:gap-4 md:[&>*:nth-child(n+5)]:hidden">
-          {inEvidenza.map((g, i) => (
-            <Link key={i} href="/squadra" className="w-[200px] shrink-0 shadow-[0_20px_50px_rgb(2_11_38/.45)] md:w-auto">
-              <CartaGiocatore g={g} />
-            </Link>
+        <Fila etichetta="La rosa" className="gap-3 md:gap-4">
+          {inEvidenza.map(({ g, ruolo }, i) => (
+            <div key={i} className={`flex w-[200px] flex-col gap-3 md:w-[260px] ${ruolo && i > 0 ? "ml-4 md:ml-6" : ""}`}>
+              {/* il nome del ruolo sopra il primo giocatore di ogni reparto */}
+              <span className={`etichetta h-4 ${ruolo ? "!text-oro" : ""}`}>{ruolo ?? ""}</span>
+              <Link href="/squadra" className="shadow-[0_20px_50px_rgb(2_11_38/.45)]">
+                <CartaGiocatore g={g} />
+              </Link>
+            </div>
           ))}
-        </div>
+        </Fila>
       </section>
       )}
 
