@@ -11,7 +11,8 @@ export const NOI = "atletico-san-paolo";
 export type Squadra = { id: string; nome: string; completo: string; breve: string; stemma: string | null };
 /** esterna = servita da Google Drive (niente ottimizzazione di Next); srcGrande = versione per la foto ingrandita */
 export type Foto = { src: string; alt: string; grande?: boolean; largo?: boolean; srcGrande?: string; esterna?: boolean };
-export type Video = { tipo: string; titolo?: string; youtube: string };
+/** copertina: foto da mostrare al posto di quella di YouTube (percorso nel sito o indirizzo) */
+export type Video = { tipo: string; titolo?: string; youtube: string; copertina?: string };
 export type Partita = {
   slug: string;
   /** giornata del campionato, oppure turno della coppa */

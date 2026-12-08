@@ -8,10 +8,9 @@ import { NastroPartner } from "@/components/Partner";
 import { SchedaPartita } from "@/components/partite";
 import { Stemma } from "@/components/Stemma";
 import { ContoAllaRovescia } from "@/components/ContoAllaRovescia";
-import { VideoYouTube } from "@/components/VideoYouTube";
-import { IconaCalendario, IconaPin } from "@/components/icone";
-import { galleriaPartita } from "@/lib/drive";
-import { FOTO_HERO, FUOCO_HERO, RUOLI, classifica, fmt, mappa, giocate, partner, perCalendario, prossima, rosa, squadra, turno, ultimaConFoto } from "@/lib/dati";
+import { CarosselloHighlights } from "@/components/CarosselloHighlights";
+import { galleriaPartita, heroPartita } from "@/lib/drive";
+import { FOTO_HERO, FUOCO_HERO, RUOLI, classifica, fmt, giocate, partner, perCalendario, prossima, rosa, squadra, turno, ultimaConFoto } from "@/lib/dati";
 
 
 export default async function Home() {
@@ -28,9 +27,26 @@ export default async function Home() {
     conFoto = giocate.slice().reverse().find((p) => (p.galleria?.length ?? 0) >= 3) ?? null;
     tutte = conFoto?.galleria ?? [];
   }
-  // Highlights dell'ultima partita che ha un video
-  const conVideo = giocate.slice().reverse().find((p) => p.video?.some((v) => v.tipo !== "intervista")) ?? null;
-  const highlights = conVideo?.video?.find((v) => v.tipo !== "intervista");
+  // Highlights di tutte le partite che ne hanno, dalla più recente. Copertina: quella scelta nel video,
+  // altrimenti la prima foto della partita, altrimenti una delle foto della home
+  const highlights = await Promise.all(
+    giocate
+      .slice()
+      .reverse()
+      .flatMap((p) => (p.video ?? []).filter((v) => v.tipo !== "intervista").map((v) => ({ p, v })))
+      .map(async ({ p, v }, i) => {
+        const fotoPartita = v.copertina ? [] : await heroPartita(p, (await galleriaPartita(p)).copertina);
+        return {
+          slug: p.slug,
+          video: v,
+          copertina: v.copertina ?? fotoPartita[0] ?? FOTO_HERO[(i + 1) % FOTO_HERO.length],
+          casa: squadra(p.casa),
+          ospite: squadra(p.ospite),
+          gol: p.gol ?? [0, 0],
+          quando: `${turno(p)} | ${fmt.giornoMese(p.data)}`,
+        };
+      }),
+  );
   const passo = tutte.length > 8 ? Math.floor(tutte.length / 4) : 1;
   const foto = [0, 1, 2, 3].map((i) => tutte[i * passo]).filter(Boolean);
 
@@ -68,18 +84,8 @@ export default async function Home() {
                 {prossima.campo.nome}, {prossima.campo.citta}
               </span>
             </p>
-            <div className="entra flex flex-col gap-5 md:gap-7" style={{ "--r": 4 } as React.CSSProperties}>
+            <div className="entra mt-2 md:mt-1" style={{ "--r": 4 } as React.CSSProperties}>
               <ContoAllaRovescia data={prossima.data} />
-              <div className="flex gap-2 [text-shadow:none] min-[380px]:gap-2.5 md:gap-3">
-                <a href={`/ics/${prossima.slug}`} className="flex h-12 items-center gap-2 whitespace-nowrap bg-oro px-3.5 text-[11px] font-bold uppercase tracking-[.1em] text-navy transition-colors hover:bg-[#ffd23d] min-[380px]:px-4 min-[380px]:tracking-[.14em] md:px-5">
-                  <IconaCalendario />
-                  Salva la data
-                </a>
-                <a href={mappa(prossima.campo.nome, prossima.campo.citta)} target="_blank" rel="noreferrer" className="flex h-12 items-center gap-2 whitespace-nowrap border border-white/60 px-3.5 text-[11px] font-bold uppercase tracking-[.1em] text-white transition-colors hover:border-white min-[380px]:px-4 min-[380px]:tracking-[.14em] md:bg-navy/30 md:px-5">
-                  <IconaPin />
-                  Come arrivare
-                </a>
-              </div>
             </div>
           </Contenitore>
         )}
@@ -110,18 +116,13 @@ export default async function Home() {
         </Contenitore>
       </section>
 
-      {/* Highlights dell'ultima partita con video */}
-      {conVideo && highlights && (
+      {/* Highlights di tutte le partite: scorrono di lato */}
+      {highlights.length > 0 && (
         <section aria-label="Highlights" className={SPAZIO_SEZIONE}>
           <Contenitore>
-            <TitoloSezione titolo="Highlights" link="Scheda partita" href={`/partite/${conVideo.slug}`} className="mb-3" />
-            <p className="didascalia mb-6 md:mb-10">
-              {squadra(conVideo.casa).breve}-{squadra(conVideo.ospite).breve} {conVideo.gol?.join("-")}, {fmt.giornoMese(conVideo.data)}
-            </p>
-            <div className="md:max-w-[880px]">
-              <VideoYouTube v={highlights} />
-            </div>
+            <TitoloSezione titolo="Highlights" className="mb-8 md:mb-10" />
           </Contenitore>
+          <CarosselloHighlights video={highlights} />
         </section>
       )}
 
