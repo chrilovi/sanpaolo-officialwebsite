@@ -84,7 +84,7 @@ export async function Instagram() {
         <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 md:mb-12">
           <TitoloSezione titolo="Instagram" />
           {instagram && (
-            <a data-rivela href={instagram.url} target="_blank" rel="noreferrer" className="link-oro pb-1.5 normal-case tracking-[.06em] md:text-sm">
+            <a href={instagram.url} target="_blank" rel="noreferrer" className="link-oro pb-1.5 normal-case tracking-[.06em] md:text-sm">
               {instagram.nome} →
             </a>
           )}
@@ -98,8 +98,6 @@ export async function Instagram() {
                   href={p.link}
                   target="_blank"
                   rel="noreferrer"
-                  data-rivela
-                  style={{ "--r": i % colonne } as React.CSSProperties}
                   className={`group relative block aspect-[4/5] overflow-hidden bg-carta ${i >= pari ? "max-md:hidden" : ""}`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -136,7 +134,7 @@ export async function Instagram() {
             )}
           </div>
         ) : (
-          <p data-rivela className="max-w-[520px] text-[15px] font-normal leading-[1.7] text-white/85 md:text-lg">
+          <p className="max-w-[520px] text-[15px] font-normal leading-[1.7] text-white/85 md:text-lg">
             Risultati, formazioni e dietro le quinte di ogni partita sono sul profilo del club.
           </p>
         )}

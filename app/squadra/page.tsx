@@ -17,10 +17,10 @@ export default function PaginaSquadra() {
         return (
           <section key={r.id} aria-label={r.titolo} className="pt-14 md:pt-24">
             <Contenitore className="flex flex-col gap-6 md:gap-10">
-              <h2 data-rivela className="titolo sfumato text-[40px] md:text-[64px]">{r.titolo}</h2>
+              <h2 className="titolo sfumato text-[40px] md:text-[64px]">{r.titolo}</h2>
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
                 {giocatori.map((g, i) => (
-                  <div key={i} data-rivela style={{ "--r": i % 4 } as React.CSSProperties}>
+                  <div key={i}>
                     <CartaGiocatore g={g} />
                   </div>
                 ))}
@@ -39,8 +39,8 @@ export default function PaginaSquadra() {
             .filter((blocco) => blocco.righe.length > 0)
             .map((blocco) => (
             <div key={blocco.titolo} className="flex flex-col gap-6 md:gap-10">
-              <h2 data-rivela className="titolo sfumato text-[40px] md:text-[64px]">{blocco.titolo}</h2>
-              <div data-rivela>
+              <h2 className="titolo sfumato text-[40px] md:text-[64px]">{blocco.titolo}</h2>
+              <div>
                 {blocco.righe.map((r, i) => (
                   <div key={i} className="flex items-baseline justify-between gap-3 border-t border-white/10 py-4 last:border-b">
                     <span className="text-[15px] font-normal md:text-lg">{r.nome}</span>

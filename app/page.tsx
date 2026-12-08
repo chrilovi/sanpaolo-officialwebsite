@@ -93,8 +93,8 @@ export default async function Home() {
         </Contenitore>
         {/* Telefono: scorre di lato. PC: una riga con la prossima e gli ultimi due risultati */}
         <div className="scorrevole flex gap-3 md:mx-auto md:grid md:max-w-[1240px] md:grid-cols-3 md:gap-4 md:[&>*:nth-child(n+4)]:hidden">
-          {perCalendario.slice(0, 6).map((p, i) => (
-            <SchedaPartita key={p.slug} p={p} ordine={i} />
+          {perCalendario.slice(0, 6).map((p) => (
+            <SchedaPartita key={p.slug} p={p} />
           ))}
         </div>
       </section>
@@ -103,10 +103,8 @@ export default async function Home() {
       <section aria-label="Classifica" className={`relative isolate ${SPAZIO_SEZIONE}`}>
         <Contenitore>
           <TitoloSezione titolo="Classifica" link="Completa" linkLungo="Classifica completa" href="/classifica" className="mb-3" />
-          <p data-rivela className="didascalia mb-6 md:mb-10">{classifica.girone}, dopo la {classifica.dopoGiornata}ª giornata</p>
-          <div data-rivela>
-            <Classifica />
-          </div>
+          <p className="didascalia mb-6 md:mb-10">{classifica.girone}, dopo la {classifica.dopoGiornata}ª giornata</p>
+          <Classifica />
         </Contenitore>
       </section>
 
@@ -115,10 +113,10 @@ export default async function Home() {
         <section aria-label="Highlights" className={SPAZIO_SEZIONE}>
           <Contenitore>
             <TitoloSezione titolo="Highlights" link="Scheda partita" href={`/partite/${conVideo.slug}`} className="mb-3" />
-            <p data-rivela className="didascalia mb-6 md:mb-10">
+            <p className="didascalia mb-6 md:mb-10">
               {squadra(conVideo.casa).breve}-{squadra(conVideo.ospite).breve} {conVideo.gol?.join("-")}, {fmt.giornoMese(conVideo.data)}
             </p>
-            <div data-rivela className="md:max-w-[880px]">
+            <div className="md:max-w-[880px]">
               <VideoYouTube v={highlights} />
             </div>
           </Contenitore>
@@ -135,7 +133,7 @@ export default async function Home() {
         </Contenitore>
         <div className="scorrevole flex gap-3 md:mx-auto md:grid md:max-w-[1240px] md:grid-cols-4 md:gap-4 md:[&>*:nth-child(n+5)]:hidden">
           {inEvidenza.map((g, i) => (
-            <Link key={i} href="/squadra" data-rivela style={{ "--r": i } as React.CSSProperties} className="w-[200px] shrink-0 shadow-[0_20px_50px_rgb(2_11_38/.45)] md:w-auto">
+            <Link key={i} href="/squadra" className="w-[200px] shrink-0 shadow-[0_20px_50px_rgb(2_11_38/.45)] md:w-auto">
               <CartaGiocatore g={g} />
             </Link>
           ))}
@@ -148,7 +146,7 @@ export default async function Home() {
         <section aria-label="Dal campo" className={SPAZIO_SEZIONE}>
           <Contenitore>
             <TitoloSezione titolo="Dal campo" link="Tutte le foto" href="/foto" className="mb-8 md:mb-10" />
-            <Link data-rivela href={`/partite/${conFoto.slug}#galleria`} className="grid auto-rows-[120px] grid-cols-2 gap-1.5 md:auto-rows-[220px] md:grid-cols-4 md:gap-3">
+            <Link href={`/partite/${conFoto.slug}#galleria`} className="grid auto-rows-[120px] grid-cols-2 gap-1.5 md:auto-rows-[220px] md:grid-cols-4 md:gap-3">
               {foto.slice(0, 4).map((f, i) => (
                 <span key={f.src} className={`relative overflow-hidden ${i === 0 ? "col-span-2 row-span-2" : i === 3 ? "hidden md:col-span-2 md:block" : ""}`}>
                   {f.esterna ? (
@@ -178,9 +176,7 @@ export default async function Home() {
         <Contenitore>
           <TitoloSezione titolo="Partner" link="Tutti" linkLungo="Tutti i partner" href="/partner" className="mb-14 md:mb-20" />
         </Contenitore>
-        <div data-rivela>
-          <NastroPartner partner={partner} />
-        </div>
+        <NastroPartner partner={partner} />
       </section>
     </>
   );

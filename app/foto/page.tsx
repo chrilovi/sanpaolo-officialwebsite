@@ -31,8 +31,6 @@ export default async function PaginaFoto() {
                 <Link
                   key={p.slug}
                   href={`/partite/${p.slug}#galleria`}
-                  data-rivela
-                  style={{ "--r": i % 3 } as React.CSSProperties}
                   className="group relative block aspect-[4/3] overflow-hidden bg-carta"
                 >
                   {cop.startsWith("https://") ? (

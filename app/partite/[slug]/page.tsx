@@ -101,7 +101,7 @@ export default async function SchedaPartita({ params }: Props) {
       {foto.length > 0 && (
         <section id="galleria" aria-label="Galleria fotografica" className="scroll-mt-6 pt-16 md:pt-28">
           <Contenitore>
-            <div data-rivela className="mb-6 flex items-end justify-between gap-3 md:mb-10">
+            <div className="mb-6 flex items-end justify-between gap-3 md:mb-10">
               <h2 className="titolo sfumato text-[46px] md:text-[72px]">Galleria</h2>
               <span className="etichetta">{foto.length} foto</span>
             </div>
@@ -138,12 +138,12 @@ function SezioneVideo({ id, titolo, video }: { id: string; titolo: string; video
   return (
     <section id={id} aria-label={titolo} className="scroll-mt-6 pt-16 md:pt-28">
       <Contenitore>
-        <div data-rivela className="mb-6 md:mb-10">
+        <div className="mb-6 md:mb-10">
           <h2 className="titolo sfumato text-[46px] md:text-[72px]">{titolo}</h2>
         </div>
         <div className={`grid gap-8 md:gap-6 ${video.length > 1 ? "md:grid-cols-2" : "md:max-w-[880px]"}`}>
           {video.map((v, i) => (
-            <div key={i} data-rivela style={{ "--r": i } as React.CSSProperties}>
+            <div key={i}>
               <VideoYouTube v={v} />
             </div>
           ))}

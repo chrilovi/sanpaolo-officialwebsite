@@ -19,7 +19,7 @@ export default function PaginaPartner() {
       </Banner>
       <Contenitore className="pb-20 pt-14 md:pb-32 md:pt-24">
         <section aria-label="I nostri partner" className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4 md:gap-x-10 md:gap-y-16">
-          {partner.map((p, i) => {
+          {partner.map((p) => {
             const contenuto = (
               <>
                 <span className="flex h-28 items-center justify-center text-[13px] md:h-40 md:text-[19px]">
@@ -29,15 +29,15 @@ export default function PaginaPartner() {
               </>
             );
             return p.url ? (
-              <a key={p.nome} href={p.url} target="_blank" rel="noreferrer" data-rivela style={{ "--r": i % 4 } as React.CSSProperties} className="group flex flex-col gap-3 hover:text-oro">{contenuto}</a>
+              <a key={p.nome} href={p.url} target="_blank" rel="noreferrer" className="group flex flex-col gap-3 hover:text-oro">{contenuto}</a>
             ) : (
-              <div key={p.nome} data-rivela style={{ "--r": i % 4 } as React.CSSProperties} className="group flex flex-col gap-3">{contenuto}</div>
+              <div key={p.nome} className="group flex flex-col gap-3">{contenuto}</div>
             );
           })}
         </section>
         {/* l'invito a diventare partner compare solo quando c'è un modo per scrivere al club (email o Instagram in data/club.json) */}
         {contatto && (
-          <section aria-label="Sostieni il San Paolo" data-rivela className="flex flex-col gap-4 pt-16 md:max-w-[620px] md:pt-28">
+          <section aria-label="Sostieni il San Paolo" className="flex flex-col gap-4 pt-16 md:max-w-[620px] md:pt-28">
             <h2 className="titolo sfumato text-[40px] md:text-[64px]">
               Sostieni il San Paolo
             </h2>

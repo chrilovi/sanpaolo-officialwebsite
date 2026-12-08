@@ -231,13 +231,14 @@ body {
   animation: scorri 45s linear infinite;
 }
 
-/* Freccia in fondo all'hero che invita a scorrere */
+/* Freccia in fondo all'hero che invita a scorrere: due cenni dopo l'entrata dei testi, poi resta ferma */
 @keyframes rimbalza {
-  0%, 100% { transform: translateY(0); opacity: 0.6; }
-  50% { transform: translateY(5px); opacity: 1; }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
 }
 .freccia-giu {
-  animation: rimbalza 3s ease-in-out infinite;
+  opacity: 0.85;
+  animation: rimbalza 1.4s ease-in-out 1.6s 2;
 }
 .nastro:hover {
   animation-play-state: paused;
@@ -250,23 +251,8 @@ body {
   .freccia-giu { animation: none; }
 }
 
-/* Entrata degli elementi allo scroll: nasconde solo se JavaScript è attivo (classe js-anim su <html>) */
-.js-anim [data-rivela] {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: calc(var(--r, 0) * 70ms);
-}
-.js-anim [data-rivela].visibile {
-  opacity: 1;
-  transform: none;
-}
-/* dentro gli slider le schede entrano solo in dissolvenza, senza spostarsi in verticale */
-.js-anim .scorrevole [data-rivela] {
-  transform: none;
-}
-
-/* Entrata dei testi dell'hero al caricamento */
+/* Movimento: una sola entrata, quella dei testi della hero al caricamento, più la dissolvenza delle foto.
+   Il resto della pagina è fermo: i contenuti ci sono già quando si scorre */
 @keyframes sali {
   from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: none; }
@@ -316,7 +302,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js-anim [data-rivela] { opacity: 1; transform: none; transition: none; }
   .entra, .menu-aperto { animation: none; }
   .voce-nav::after { transition: none; }
 }

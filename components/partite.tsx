@@ -59,7 +59,7 @@ function RigaSquadra({ id, gol, s }: { id: string; gol: number | null | undefine
 }
 
 /** Scheda del calendario: in home scorre di lato sul telefono; nella pagina Partite è in griglia */
-export function SchedaPartita({ p, ordine = 0, className = "w-[260px] shrink-0 md:w-auto" }: { p: Partita; ordine?: number; className?: string }) {
+export function SchedaPartita({ p, className = "w-[260px] shrink-0 md:w-auto" }: { p: Partita; className?: string }) {
   const st = stato(p);
   const s = STILE[st];
   // giocata: la scheda porta al tabellino, basta la città. Da giocare: serve il campo per intero, e porta alla mappa
@@ -69,8 +69,6 @@ export function SchedaPartita({ p, ordine = 0, className = "w-[260px] shrink-0 m
     <Link
       href={href(p)}
       {...esterno(p)}
-      data-rivela
-      style={{ "--r": ordine } as React.CSSProperties}
       className={`flex flex-col gap-4 border bg-origin-border p-4 transition-colors md:p-6 ${s.scheda} ${className}`}
     >
       <span className="flex items-start justify-between gap-3">

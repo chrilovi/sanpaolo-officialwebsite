@@ -63,7 +63,7 @@ export function Sottotitolo({ children }: { children: ReactNode }) {
  *  Da telefono accanto al titolo c'è posto per una o due parole (link); su PC il link dice per intero dove porta (linkLungo) */
 export function TitoloSezione({ titolo, link, linkLungo, href, className = "" }: { titolo: ReactNode; link?: string; linkLungo?: string; href?: string; className?: string }) {
   return (
-    <div data-rivela className={`flex items-end justify-between gap-3 ${className}`}>
+    <div className={`flex items-end justify-between gap-3 ${className}`}>
       <h2 className="titolo sfumato text-[46px] md:text-[72px]">{titolo}</h2>
       {link && href && (
         <Link href={href} aria-label={linkLungo ?? link} className="link-oro pb-1.5 md:text-[13px]">
