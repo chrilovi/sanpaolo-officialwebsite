@@ -44,7 +44,7 @@ export function ContoAllaRovescia({ data }: { data: string }) {
           {/* divisorio sottile che sfuma in oro */}
           {i > 0 && <span className="absolute inset-y-1 left-0 w-px bg-[linear-gradient(180deg,rgb(255_196_0/.7),rgb(193_175_116/.15))]" />}
           <span className="cifra sfumato text-[clamp(38px,12.4vw,58px)] leading-[.9] [text-shadow:none] md:text-[84px]">{String(u.n).padStart(2, "0")}</span>
-          <span className="text-[10px] font-medium uppercase tracking-[.16em] text-white/60 md:text-[11px] md:tracking-[.2em]">{u.nome[u.n === 1 ? 0 : 1]}</span>
+          <span className="text-[10px] font-semibold uppercase tracking-[.2em] text-[#e9d38a] md:text-[11px] md:tracking-[.26em]">{u.nome[u.n === 1 ? 0 : 1]}</span>
         </span>
       ))}
     </div>

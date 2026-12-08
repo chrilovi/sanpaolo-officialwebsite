@@ -73,30 +73,26 @@ export default async function Home() {
         </div>
         {prossima && casa && ospite && (
           <Contenitore className="ombra-testo flex flex-col gap-4 pb-[calc(4.5rem+100lvh-100svh)] md:gap-7 md:pb-32">
-            {/* Chi gioca, quanto manca, dove. Tre stili: Zolina per le squadre, numeri oro per il conto alla rovescia,
-                testo normale per il resto */}
-            <p className="occhiello entra font-semibold tracking-[.22em] md:tracking-[.3em]">Next match</p>
-            <h1 className="entra flex items-center gap-2.5 min-[380px]:gap-3 md:gap-5" style={{ "--r": 1 } as React.CSSProperties}>
-              <Stemma squadra={casa} size={38} className="max-[379px]:!size-[30px] md:!size-[64px]" />
-              <span className="squadra flex items-baseline gap-x-2 whitespace-nowrap text-[clamp(16px,5.4vw,24px)] leading-tight min-[380px]:gap-x-2.5 md:gap-x-4 md:text-[46px]">
-                <span>{casa.breve}</span>
-                <span aria-hidden="true" className="text-white/50">–</span>
-                <span className="sr-only">contro</span>
-                <span>{ospite.breve}</span>
-              </span>
-              <Stemma squadra={ospite} size={38} className="max-[379px]:!size-[30px] md:!size-[64px]" />
+            <p className="occhiello entra font-semibold tracking-[.22em] md:tracking-[.3em]">Next match | {turno(prossima)}</p>
+            <h1 className="flex flex-col gap-2.5 md:gap-4">
+              {[casa, ospite].map((s, i) => (
+                <span key={s.id} className="entra flex items-center gap-3.5 md:gap-6" style={{ "--r": i + 1 } as React.CSSProperties}>
+                  <Stemma squadra={s} size={48} className="md:!size-[84px]" />
+                  <span className="squadra text-balance text-[clamp(26px,7.7vw,34px)] leading-none md:text-[64px] md:leading-[1.05]">{s.nome}</span>
+                </span>
+              ))}
             </h1>
-            <div className="entra mt-1 md:mt-0" style={{ "--r": 2 } as React.CSSProperties}>
-              <ContoAllaRovescia data={prossima.data} />
-            </div>
-            <p className="entra flex flex-col gap-0.5 text-[15px] leading-snug text-white/90 md:text-[17px]" style={{ "--r": 3 } as React.CSSProperties}>
-              <span className="font-medium text-white">
-                {fmt.giornoFrase(prossima.data)}, ore {fmt.ora(prossima.data)}
+            <p className="entra flex flex-col gap-1 uppercase md:gap-1.5" style={{ "--r": 3 } as React.CSSProperties}>
+              <span className="text-[14px] font-semibold leading-snug tracking-[.08em] text-white md:text-[17px] md:tracking-[.1em]">
+                {fmt.giornoLungo(prossima.data)} | {fmt.ora(prossima.data)}
               </span>
-              <span>
-                {prossima.campo.nome}, {prossima.campo.citta} <span className="whitespace-nowrap">· {turno(prossima)}</span>
+              <span className="text-[12px] font-normal leading-snug tracking-[.08em] text-white/85 md:text-[14px] md:tracking-[.12em]">
+                {prossima.campo.nome}, {prossima.campo.citta}
               </span>
             </p>
+            <div className="entra mt-2 md:mt-1" style={{ "--r": 4 } as React.CSSProperties}>
+              <ContoAllaRovescia data={prossima.data} />
+            </div>
           </Contenitore>
         )}
         <FrecciaGiu href="#calendario" className="absolute bottom-[calc(0.25rem+100lvh-100svh)] left-1/2 -translate-x-1/2 md:bottom-6" />
