@@ -1,5 +1,5 @@
 export const VOCI = [
-  { href: "/", nome: "Home", descrizione: "La prossima partita" },
+  { href: "/", nome: "Home", descrizione: "" },
   { href: "/calendario", nome: "Calendario", descrizione: "Partite e risultati", anche: ["/partite/"] },
   { href: "/classifica", nome: "Classifica", descrizione: "Campionato e Trofeo" },
   { href: "/squadra", nome: "Squadra", descrizione: "Rosa, staff e organigramma" },

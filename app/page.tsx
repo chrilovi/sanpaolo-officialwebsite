@@ -10,6 +10,7 @@ import { Stemma } from "@/components/Stemma";
 import { ContoAllaRovescia } from "@/components/ContoAllaRovescia";
 import { CarosselloHighlights } from "@/components/CarosselloHighlights";
 import { Fila } from "@/components/Fila";
+import { FrecciaGiu } from "@/components/FrecciaGiu";
 import { galleriaPartita, heroPartita } from "@/lib/drive";
 import { FOTO_HERO, FUOCO_HERO, RUOLI, classifica, fmt, giocate, partner, perCalendario, prossima, rosa, squadra, turno, ultimaConFoto } from "@/lib/dati";
 
@@ -59,7 +60,7 @@ export default async function Home() {
     <>
       {/* Hero a tutto schermo: prossima partita su foto che si alternano.
           Da telefono la foto occupa la parte alta e sfuma nel blu: i soggetti restano sopra i testi, che stanno sul blu e non sulle maglie */}
-      <section aria-label="Prossima partita" className="relative isolate flex h-[100lvh] min-h-[600px] flex-col justify-end">
+      <section aria-label="Prossima partita" className="relative isolate flex h-[100lvh] min-h-[560px] flex-col justify-end">
         <div aria-hidden="true" className="sfuma-giu absolute inset-0 -z-10 bg-navy">
           <div className="absolute inset-x-0 top-0 h-[75%] overflow-hidden md:h-full">
             {FOTO_HERO.map((src, i) => (
@@ -94,9 +95,7 @@ export default async function Home() {
             </div>
           </Contenitore>
         )}
-        <a href="#calendario" aria-label="Scorri ai contenuti" className="freccia-giu absolute bottom-[calc(1.25rem+100lvh-100svh)] left-1/2 flex size-11 -translate-x-1/2 items-center justify-center text-white md:bottom-9">
-          <svg width="22" height="28" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 1v24M2 17l9 9 9-9" stroke="currentColor" strokeWidth="1.6" fill="none" /></svg>
-        </a>
+        <FrecciaGiu href="#calendario" className="absolute bottom-[calc(0.25rem+100lvh-100svh)] left-1/2 -translate-x-1/2 md:bottom-6" />
       </section>
 
       {/* Calendario */}

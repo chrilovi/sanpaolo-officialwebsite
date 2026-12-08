@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { VOCI } from "@/lib/navigazione";
+import { IconaFreccia } from "./icone";
 
 // la voce è attiva anche sulle sue sottopagine (es. il dettaglio di una partita sotto "Calendario")
 const attiva = (v: (typeof VOCI)[number], percorso: string) =>
@@ -25,7 +26,16 @@ export function Intestazione() {
     <>
       <header className="absolute inset-x-0 top-0 z-30">
         {/* niente stemma in alto: c'è già nella hero. Voci al centro (PC), solo il menu a destra (telefono) */}
-        <div className="mx-auto flex max-w-[1240px] items-center justify-end px-5 py-4 md:justify-center md:px-8 md:py-8">
+        <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-4 md:justify-center md:px-8 md:py-8">
+          {/* da telefono, fuori dalla home, una via veloce per tornarci */}
+          {percorso !== "/" ? (
+            <Link href="/" className="-ml-1 flex h-11 items-center gap-2 px-1 text-[12px] font-semibold uppercase tracking-[.12em] text-white md:hidden">
+              <IconaFreccia verso="sinistra" />
+              Torna alla home
+            </Link>
+          ) : (
+            <span className="md:hidden" />
+          )}
           <nav aria-label="Menu principale" className="squadra hidden gap-10 text-[15px] tracking-[.12em] md:flex">
             {VOCI.map((v) => {
               const qui = attiva(v, percorso);
@@ -50,7 +60,7 @@ export function Intestazione() {
       </header>
 
       {aperto && (
-        <div role="dialog" aria-modal="true" aria-label="Menu" className="menu-aperto fixed inset-0 z-50 flex flex-col bg-navy md:hidden">
+        <div role="dialog" aria-modal="true" aria-label="Menu" className="menu-aperto fixed inset-0 z-50 flex flex-col bg-navy bg-[radial-gradient(90%_55%_at_100%_0%,rgb(0_71_217/.75),transparent_70%),radial-gradient(80%_50%_at_0%_100%,rgb(0_71_217/.55),transparent_70%),linear-gradient(180deg,#04123a,#020b26)] md:hidden">
           <div className="flex items-center justify-between px-5 py-4">
             <Link href="/" aria-label="Home">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -66,9 +76,9 @@ export function Intestazione() {
             {VOCI.map((v, i) => {
               const qui = attiva(v, percorso);
               return (
-                <Link key={v.href} href={v.href} aria-current={qui ? "page" : undefined} className="entra flex items-baseline justify-between border-b border-white/10 py-5" style={{ "--r": i } as React.CSSProperties}>
-                  <span className={`squadra text-[34px] ${qui ? "text-oro" : "text-white"}`}>{v.nome}</span>
-                  <span className="max-w-[45%] text-right text-[13px] font-normal leading-snug text-white/75">{v.descrizione}</span>
+                <Link key={v.href} href={v.href} aria-current={qui ? "page" : undefined} className="entra flex flex-col gap-1 border-b border-white/10 py-4" style={{ "--r": i } as React.CSSProperties}>
+                  <span className={`squadra text-[32px] leading-none ${qui ? "text-oro" : "text-white"}`}>{v.nome}</span>
+                  {v.descrizione && <span className="text-[13px] font-light leading-snug text-white/70">{v.descrizione}</span>}
                 </Link>
               );
             })}
