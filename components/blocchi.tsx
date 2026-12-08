@@ -19,6 +19,8 @@ export function Banner({ foto, occhiello, titolo, children }: { foto: string; oc
     <section className="relative isolate flex h-[380px] flex-col justify-end md:h-[520px]">
       <Image src={foto} alt="" fill priority quality={85} sizes="100vw" className="-z-20 object-cover object-[center_35%]" />
       <span aria-hidden="true" className="velo absolute inset-0 -z-10" />
+      {/* leggera ombra dietro al titolo, in basso */}
+      <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgb(4_18_58/.5),rgb(4_18_58/.35)_45%,transparent_70%)]" />
       <Contenitore className="ombra-testo flex flex-col gap-4 pb-10 md:gap-6 md:pb-16">
         <p className="occhiello entra">{occhiello}</p>
         <h1 className="titolo sfumato entra text-[58px] md:text-[104px]" style={{ "--r": 1 } as React.CSSProperties}>

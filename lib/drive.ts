@@ -57,3 +57,24 @@ export async function galleriaPartita(p: Partita): Promise<{ foto: Foto[]; coper
   }
   return { foto: p.galleria ?? [], copertina: p.copertina };
 }
+
+/**
+ * Foto della hero della partita, a rotazione (massimo 6):
+ * 1. la cartella "driveHero" (le foto scelte per il post Instagram)
+ * 2. i file "heroFoto" della cartella della galleria
+ * 3. le foto "hero" salvate nel sito
+ * 4. la copertina
+ */
+export async function heroPartita(p: Partita, copertina?: string): Promise<string[]> {
+  if (p.driveHero) {
+    const file = await fileCartella(p.driveHero);
+    if (file.length) return file.slice(0, 6).map((f) => urlDrive(f.id, 2400));
+  }
+  if (p.heroFoto?.length && p.drive) {
+    const file = await fileCartella(p.drive);
+    const scelti = p.heroFoto.map((n) => file.find((f) => f.nome === n)).filter((f): f is FileDrive => !!f);
+    if (scelti.length) return scelti.slice(0, 6).map((f) => urlDrive(f.id, 2400));
+  }
+  if (p.hero?.length) return p.hero.slice(0, 6);
+  return copertina ? [copertina] : [];
+}

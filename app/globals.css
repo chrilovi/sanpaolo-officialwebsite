@@ -125,7 +125,7 @@ body {
   }
   /* Velo leggero sulle foto: scurisce solo in alto (navbar) e in basso (testi), il resto resta com'è */
   .velo {
-    background: linear-gradient(180deg, rgb(2 11 38 / 0.45) 0%, rgb(2 11 38 / 0) 22%, rgb(2 11 38 / 0) 45%, rgb(4 18 58 / 0.55) 72%, #04123a 100%);
+    background: linear-gradient(180deg, rgb(2 11 38 / 0.72) 0%, rgb(2 11 38 / 0.3) 20%, rgb(2 11 38 / 0) 34%, rgb(4 18 58 / 0) 50%, rgb(4 18 58 / 0.5) 78%, #04123a 100%);
   }
   .ombra-testo {
     text-shadow: 0 2px 18px rgb(2 11 38 / 0.45);

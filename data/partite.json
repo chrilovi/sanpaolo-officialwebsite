@@ -85,8 +85,96 @@
       "nome": "Stadio “Pippo Scatà”",
       "citta": "Solarino"
     },
-    "drive": "1YynnyZ_P_bXMUXJti_gcleyXu6LzKmSi",
-    "fotografo": "[Nome fotografo]"
+    "fotografo": "[Nome fotografo]",
+    "galleria": [
+      {
+        "src": "/img/partite/priolo/ant04831.jpg",
+        "alt": "Atletico San Paolo-Priolo FC 2026, foto 1"
+      },
+      {
+        "src": "/img/partite/priolo/ant04841.jpg",
+        "alt": "Atletico San Paolo-Priolo FC 2026, foto 2"
+      },
+      {
+        "src": "/img/partite/priolo/ant04849.jpg",
+        "alt": "Atletico San Paolo-Priolo FC 2026, foto 3"
+      },
+      {
+        "src": "/img/partite/priolo/ant04857.jpg",
+        "alt": "Atletico San Paolo-Priolo FC 2026, foto 4"
+      },
+      {
+        "src": "/img/partite/priolo/ant04864.jpg",
+        "alt": "Atletico San Paolo-Priolo FC 2026, foto 5"
+      },
+      {
+        "src": "/img/partite/priolo/ant04867.jpg",
+        "alt": "Atletico San Paolo-Priolo FC 2026, foto 6"
+      },
+      {
+        "src": "/img/partite/priolo/ant04881.jpg",
+        "alt": "Atletico San Paolo-Priolo FC 2026, foto 7"
+      },
+      {
+        "src": "/img/partite/priolo/ant04887.jpg",
+        "alt": "Atletico San Paolo-Priolo FC 2026, foto 8"
+      },
+      {
+        "src": "/img/partite/priolo/ant04892.jpg",
+        "alt": "Atletico San Paolo-Priolo FC 2026, foto 9"
+      },
+      {
+        "src": "/img/partite/priolo/ant04898.jpg",
+        "alt": "Atletico San Paolo-Priolo FC 2026, foto 10"
+      },
+      {
+        "src": "/img/partite/priolo/ant04979.jpg",
+        "alt": "Atletico San Paolo-Priolo FC 2026, foto 11"
+      },
+      {
+        "src": "/img/partite/priolo/ant04992.jpg",
+        "alt": "Atletico San Paolo-Priolo FC 2026, foto 12"
+      },
+      {
+        "src": "/img/partite/priolo/ant05032.jpg",
+        "alt": "Atletico San Paolo-Priolo FC 2026, foto 13"
+      },
+      {
+        "src": "/img/partite/priolo/ant05046.jpg",
+        "alt": "Atletico San Paolo-Priolo FC 2026, foto 14"
+      },
+      {
+        "src": "/img/partite/priolo/ant05051.jpg",
+        "alt": "Atletico San Paolo-Priolo FC 2026, foto 15"
+      },
+      {
+        "src": "/img/partite/priolo/ant05054.jpg",
+        "alt": "Atletico San Paolo-Priolo FC 2026, foto 16"
+      },
+      {
+        "src": "/img/partite/priolo/ant05059.jpg",
+        "alt": "Atletico San Paolo-Priolo FC 2026, foto 17"
+      },
+      {
+        "src": "/img/partite/priolo/ant05060.jpg",
+        "alt": "Atletico San Paolo-Priolo FC 2026, foto 18"
+      },
+      {
+        "src": "/img/partite/priolo/ant05094.jpg",
+        "alt": "Atletico San Paolo-Priolo FC 2026, foto 19"
+      },
+      {
+        "src": "/img/partite/priolo/ant05100.jpg",
+        "alt": "Atletico San Paolo-Priolo FC 2026, foto 20"
+      }
+    ],
+    "hero": [
+      "/img/partite/priolo/ant04887.jpg",
+      "/img/partite/priolo/ant05046.jpg",
+      "/img/partite/priolo/ant04864.jpg",
+      "/img/partite/priolo/ant05100.jpg",
+      "/img/partite/priolo/ant04979.jpg"
+    ]
   },
   {
     "slug": "2026-11-22-floridia-san-paolo",
@@ -160,7 +248,8 @@
         "largo": true
       }
     ],
-    "drive": "1zqXVOI9Ws7waXu5gezSaRzJBrEtmyYSD"
+    "drive": "1zqXVOI9Ws7waXu5gezSaRzJBrEtmyYSD",
+    "driveHero": "1k2oqpYeJGYP8jXDS4DLl1JCAE-cQQuMR"
   },
   {
     "slug": "2026-11-29-san-paolo-carlentini",
@@ -178,7 +267,14 @@
     },
     "drive": "1uTXN-n2UwPfyUa6ecaB1ZsMdHJDN_0cz",
     "copertinaDrive": "ANT06473.JPG",
-    "fotografo": "[Nome fotografo]"
+    "fotografo": "[Nome fotografo]",
+    "heroFoto": [
+      "ANT06473.JPG",
+      "ANT06447.JPG",
+      "ANT06465.JPG",
+      "ANT06438.JPG",
+      "ANT06474.JPG"
+    ]
   },
   {
     "slug": "2026-12-05-belvedere-san-paolo",

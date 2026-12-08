@@ -33,10 +33,7 @@ export function VideoYouTube({ v }: { v: Video }) {
           </button>
         )}
       </div>
-      <figcaption className="flex flex-col gap-1">
-        <span className="etichetta text-oro">{v.tipo}</span>
-        {v.titolo && <span className="text-[15px] font-light text-white/90">{v.titolo}</span>}
-      </figcaption>
+      {v.titolo && <figcaption className="text-[15px] font-light text-white/90">{v.titolo}</figcaption>}
     </figure>
   );
 }

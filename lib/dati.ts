@@ -28,7 +28,13 @@ export type Partita = {
   drive?: string;
   /** nome del file Drive da usare come copertina (es. "ANT06473.JPG") */
   copertinaDrive?: string;
-  /** video YouTube: highlights, interviste */
+  /** foto della hero (a rotazione): cartella Drive con le foto migliori (es. quelle del post Instagram) */
+  driveHero?: string;
+  /** in alternativa: nomi dei file della cartella "drive" da usare nella hero */
+  heroFoto?: string[];
+  /** in alternativa: foto salvate nel sito */
+  hero?: string[];
+  /** video YouTube: tipo "highlights" oppure "intervista" */
   video?: Video[];
 };
 

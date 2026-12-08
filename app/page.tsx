@@ -6,6 +6,7 @@ import { CartaGiocatore } from "@/components/Giocatore";
 import { Instagram } from "@/components/Instagram";
 import { NastroPartner } from "@/components/Partner";
 import { SchedaPartita } from "@/components/partite";
+import { Stemma } from "@/components/Stemma";
 import { galleriaPartita } from "@/lib/drive";
 import { classifica, fmt, giocate, partner, perCalendario, prossima, rosa, squadra, ultimaConFoto } from "@/lib/dati";
 
@@ -38,16 +39,19 @@ export default async function Home() {
             </div>
           ))}
         </div>
-        <span aria-hidden="true" className="velo absolute inset-0 -z-10 md:bg-[linear-gradient(90deg,rgb(4_18_58/.6),rgb(4_18_58/.15)_45%,transparent_70%),linear-gradient(180deg,rgb(2_11_38/.4),transparent_22%,transparent_60%,#04123a)]" />
+        <span aria-hidden="true" className="velo absolute inset-0 -z-10 md:bg-[linear-gradient(180deg,rgb(2_11_38/.7),rgb(2_11_38/.2)_18%,transparent_32%),linear-gradient(90deg,rgb(4_18_58/.45),transparent_50%),linear-gradient(180deg,transparent_65%,#04123a)]" />
         {prossima && casa && ospite && (
           <Contenitore className="ombra-testo flex flex-col gap-5 pb-[calc(7rem+100lvh-100svh)] md:gap-7 md:pb-36">
             <p className="occhiello entra">Next match</p>
-            <h1 className="flex flex-col gap-1 md:gap-2">
-              <span className="squadra entra text-[clamp(28px,8.2vw,40px)] md:text-[68px]" style={{ "--r": 1 } as React.CSSProperties}>{casa.nome}</span>
-              <span className="titolo sfumato entra self-start text-[34px] normal-case md:text-[48px]" style={{ "--r": 2 } as React.CSSProperties}>Vs</span>
-              <span className="squadra entra text-[clamp(28px,8.2vw,40px)] md:text-[68px]" style={{ "--r": 3 } as React.CSSProperties}>{ospite.nome}</span>
+            <h1 className="flex flex-col gap-3 md:gap-4">
+              {[casa, ospite].map((s, i) => (
+                <span key={s.id} className="entra flex items-center gap-4 md:gap-6" style={{ "--r": i + 1 } as React.CSSProperties}>
+                  <Stemma squadra={s} size={52} className="md:!size-[84px]" />
+                  <span className="squadra text-[clamp(26px,7.6vw,38px)] leading-[1.05] md:text-[64px]">{s.nome}</span>
+                </span>
+              ))}
             </h1>
-            <p className="entra text-[13px] font-light leading-[1.8] tracking-[.14em] text-white/90 md:text-[15px]" style={{ "--r": 4 } as React.CSSProperties}>
+            <p className="entra text-[13px] font-light leading-[1.8] tracking-[.14em] text-white/90 md:text-[15px]" style={{ "--r": 3 } as React.CSSProperties}>
               {fmt.giornoLungo(prossima.data)} | {fmt.ora(prossima.data)}
               <br />
               {prossima.campo.nome.toUpperCase()}, {prossima.campo.citta.toUpperCase()}

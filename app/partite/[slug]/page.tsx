@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Contenitore } from "@/components/blocchi";
+import { Diapositive } from "@/components/Diapositive";
 import { Galleria } from "@/components/Galleria";
 import { Stemma } from "@/components/Stemma";
 import { VideoYouTube } from "@/components/VideoYouTube";
-import { galleriaPartita } from "@/lib/drive";
-import { classifica, fmt, giocate, partita, rosa, squadra, vicine } from "@/lib/dati";
+import { galleriaPartita, heroPartita } from "@/lib/drive";
+import { fmt, giocate, partita, squadra, vicine, type Video } from "@/lib/dati";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -28,26 +28,29 @@ export default async function SchedaPartita({ params }: Props) {
   const ospite = squadra(p.ospite);
   const { prima, dopo } = vicine(p.slug);
   const { foto, copertina } = await galleriaPartita(p);
-  const esterna = copertina?.startsWith("https://");
-  const info = [
-    ["Competizione", classifica.girone],
-    ["Campo", p.campo.nome],
-    ["Allenatore", rosa.allenatore],
-    ...(p.fotografo ? [["Foto", p.fotografo]] : []),
-  ];
+  const hero = await heroPartita(p, copertina);
+  const highlights = (p.video ?? []).filter((v) => v.tipo !== "intervista");
+  const interviste = (p.video ?? []).filter((v) => v.tipo === "intervista");
+
+  // invito a scorrere: verso la prima sezione che c'è
+  const primaSezione = highlights.length
+    ? { id: "highlights", testo: "Scorri per gli highlights" }
+    : foto.length
+      ? { id: "galleria", testo: "Scorri per vedere la galleria" }
+      : interviste.length
+        ? { id: "interviste", testo: "Scorri per le interviste" }
+        : null;
 
   return (
     <>
-      <section aria-label="Risultato" className="relative isolate pb-12 pt-[124px] text-center md:pb-24 md:pt-48">
-        {copertina &&
-          (esterna ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={copertina} alt="" className="absolute inset-0 -z-20 size-full object-cover object-[center_35%]" />
-          ) : (
-            <Image src={copertina} alt="" fill priority quality={85} sizes="100vw" className="-z-20 object-cover object-[center_35%]" />
-          ))}
-        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(4_18_58/.62),rgb(4_18_58/.5)_55%,#04123a)]" />
-        <Contenitore className="flex flex-col items-center gap-7 md:gap-12">
+      {/* Hero a tutto schermo con le foto della partita */}
+      <section aria-label="Risultato" className="relative isolate flex h-[100lvh] min-h-[620px] flex-col justify-center text-center">
+        {hero.length > 0 && <Diapositive foto={hero} />}
+        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(2_11_38/.62)_0%,rgb(2_11_38/.18)_26%,rgb(4_18_58/.22)_55%,rgb(4_18_58/.55)_82%,#04123a_100%)]" />
+        <h1 className="sr-only">
+          {casa.nome} {p.gol[0]} – {p.gol[1]} {ospite.nome}
+        </h1>
+        <Contenitore className="ombra-testo flex flex-col items-center gap-7 pb-[calc(4rem+100lvh-100svh)] pt-20 md:gap-12 md:pb-16 md:pt-24">
           <p className="occhiello entra">{p.giornata}ª giornata</p>
           <div className="entra grid w-full max-w-[1040px] grid-cols-[1fr_auto_1fr] items-start gap-2 md:gap-8" style={{ "--r": 1 } as React.CSSProperties}>
             {[casa, ospite].map((s, i) => (
@@ -55,7 +58,7 @@ export default async function SchedaPartita({ params }: Props) {
                 <Stemma squadra={s} size={78} className="md:!size-[130px]" />
                 <span className="squadra max-w-[14ch] text-sm md:text-[22px]">{s.nome}</span>
                 {p.marcatori && (
-                  <ul className="flex flex-col gap-1 whitespace-nowrap text-[11px] font-light text-white/85 md:text-[15px]">
+                  <ul className="flex flex-col gap-1 whitespace-nowrap text-[11px] font-light text-white/90 md:text-[15px]">
                     {p.marcatori
                       .filter((m) => m.squadra === (i === 0 ? "casa" : "ospite"))
                       .map((m, j) => (
@@ -78,55 +81,18 @@ export default async function SchedaPartita({ params }: Props) {
             {p.campo.nome.toUpperCase()}
           </p>
         </Contenitore>
+        {primaSezione && (
+          <a
+            href={`#${primaSezione.id}`}
+            className="group absolute bottom-[calc(1.5rem+100lvh-100svh)] left-1/2 flex -translate-x-1/2 flex-col items-center gap-2.5 whitespace-nowrap text-white md:bottom-9"
+          >
+            <span className="text-[11px] font-light uppercase tracking-[.22em] text-white/85 transition-colors group-hover:text-oro md:text-xs">{primaSezione.testo}</span>
+            <svg className="freccia-giu" width="18" height="24" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 1v24M2 17l9 9 9-9" stroke="currentColor" strokeWidth="1.6" fill="none" /></svg>
+          </a>
+        )}
       </section>
 
-      <Contenitore className="flex flex-col gap-10 pt-12 md:grid md:grid-cols-[2fr_1fr] md:gap-16 md:pt-24">
-        <section data-rivela aria-label="Il racconto" className="flex flex-col gap-5 md:gap-7">
-          {p.racconto ? (
-            <>
-              <h1 className="titolo sfumato text-[50px] md:text-[72px]">
-                {p.racconto.titolo[0]}
-                <br />
-                {p.racconto.titolo[1]}
-              </h1>
-              {p.racconto.paragrafi.map((t, i) => (
-                <p key={i} className="max-w-[680px] text-base font-light leading-[1.8] text-white/90 md:text-lg">{t}</p>
-              ))}
-            </>
-          ) : (
-            <h1 className="flex flex-col gap-1">
-              <span className="squadra text-[32px] md:text-[48px]">{casa.nome}</span>
-              <span className="titolo sfumato self-start text-[26px] normal-case md:text-[36px]">Vs</span>
-              <span className="squadra text-[32px] md:text-[48px]">{ospite.nome}</span>
-            </h1>
-          )}
-        </section>
-        <aside data-rivela aria-label="La partita" className="font-light self-start border-b border-white/10 text-sm md:border md:border-white/14 md:p-7">
-          {info.map(([a, b]) => (
-            <div key={a} className="flex justify-between gap-3 border-t border-white/10 py-3.5 first:md:border-t-0 first:md:pt-0">
-              <span className="text-white/62">{a}</span>
-              <span className="text-right">{b}</span>
-            </div>
-          ))}
-        </aside>
-      </Contenitore>
-
-      {p.video && p.video.length > 0 && (
-        <section id="video" aria-label="Video" className="scroll-mt-6 pt-16 md:pt-28">
-          <Contenitore>
-            <div data-rivela className="mb-6 md:mb-10">
-              <h2 className="titolo sfumato text-[46px] md:text-[72px]">Video</h2>
-            </div>
-            <div className={`grid gap-8 md:gap-6 ${p.video.length > 1 ? "md:grid-cols-2" : "md:max-w-[880px]"}`}>
-              {p.video.map((v, i) => (
-                <div key={i} data-rivela style={{ "--r": i } as React.CSSProperties}>
-                  <VideoYouTube v={v} />
-                </div>
-              ))}
-            </div>
-          </Contenitore>
-        </section>
-      )}
+      {highlights.length > 0 && <SezioneVideo id="highlights" titolo="Highlights" video={highlights} />}
 
       {foto.length > 0 && (
         <section id="galleria" aria-label="Galleria fotografica" className="scroll-mt-6 pt-16 md:pt-28">
@@ -136,15 +102,37 @@ export default async function SchedaPartita({ params }: Props) {
               <span className="etichetta">{foto.length} foto</span>
             </div>
             <Galleria foto={foto} />
+            {p.fotografo && <p className="etichetta mt-6 md:mt-8">Foto di {p.fotografo}</p>}
           </Contenitore>
         </section>
       )}
+
+      {interviste.length > 0 && <SezioneVideo id="interviste" titolo="Interviste" video={interviste} />}
 
       <Contenitore className="grid grid-cols-2 gap-3 pb-20 pt-16 md:gap-4 md:pb-32 md:pt-24">
         {prima ? <PartitaVicina p={prima} verso="prima" /> : <span />}
         {dopo ? <PartitaVicina p={dopo} verso="dopo" /> : <span />}
       </Contenitore>
     </>
+  );
+}
+
+function SezioneVideo({ id, titolo, video }: { id: string; titolo: string; video: Video[] }) {
+  return (
+    <section id={id} aria-label={titolo} className="scroll-mt-6 pt-16 md:pt-28">
+      <Contenitore>
+        <div data-rivela className="mb-6 md:mb-10">
+          <h2 className="titolo sfumato text-[46px] md:text-[72px]">{titolo}</h2>
+        </div>
+        <div className={`grid gap-8 md:gap-6 ${video.length > 1 ? "md:grid-cols-2" : "md:max-w-[880px]"}`}>
+          {video.map((v, i) => (
+            <div key={i} data-rivela style={{ "--r": i } as React.CSSProperties}>
+              <VideoYouTube v={v} />
+            </div>
+          ))}
+        </div>
+      </Contenitore>
+    </section>
   );
 }
 
