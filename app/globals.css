@@ -33,12 +33,20 @@ html {
 
 body {
   min-height: 100vh;
-  /* Sfondo dei post: macchie di blu royal alternate a destra e sinistra, grana sopra */
+  /* Sfondo: blu notte liscio, senza grana. Luci di blu royal alternate a destra e sinistra lungo la pagina,
+     e accanto a ognuna un riflesso caldo d'oro, tenue, come la luce dei riflettori sul campo */
   background:
-    url(/img/grana.png),
-    radial-gradient(90% 900px at 100% 900px, rgb(0 71 217 / 0.55), transparent 70%),
-    radial-gradient(80% 800px at 0% 1900px, rgb(0 71 217 / 0.4), transparent 70%),
-    radial-gradient(100% 900px at 90% 3000px, rgb(0 71 217 / 0.45), transparent 70%),
+    radial-gradient(45% 360px at 0% 1250px, rgb(255 196 0 / 0.3), rgb(255 196 0 / 0.1) 40%, transparent 72%),
+    radial-gradient(45% 320px at 100% 2550px, rgb(255 196 0 / 0.3), rgb(255 196 0 / 0.1) 40%, transparent 72%),
+    radial-gradient(45% 360px at 0% 4100px, rgb(255 196 0 / 0.3), rgb(255 196 0 / 0.1) 40%, transparent 72%),
+    radial-gradient(45% 320px at 100% 5700px, rgb(255 196 0 / 0.3), rgb(255 196 0 / 0.1) 40%, transparent 72%),
+    radial-gradient(45% 360px at 0% 7300px, rgb(255 196 0 / 0.3), rgb(255 196 0 / 0.1) 40%, transparent 72%),
+    radial-gradient(90% 900px at 100% 900px, rgb(0 71 217 / 0.5), transparent 70%),
+    radial-gradient(80% 800px at 0% 1900px, rgb(0 71 217 / 0.38), transparent 70%),
+    radial-gradient(100% 900px at 100% 3200px, rgb(0 71 217 / 0.42), transparent 70%),
+    radial-gradient(85% 850px at 0% 4700px, rgb(0 71 217 / 0.36), transparent 70%),
+    radial-gradient(95% 900px at 100% 6300px, rgb(0 71 217 / 0.4), transparent 70%),
+    radial-gradient(85% 850px at 0% 7800px, rgb(0 71 217 / 0.34), transparent 70%),
     linear-gradient(180deg, #04123a 0%, #03103a 40%, #020b26 100%);
   background-color: var(--color-notte);
 }

@@ -61,6 +61,35 @@ export function Galleria({ foto }: { foto: Foto[] }) {
 
   const corrente = aperta === null ? null : foto[aperta];
 
+  const [salvando, setSalvando] = useState(false);
+  const salva = async (f: Foto, i: number) => {
+    const indirizzo = f.scarica ?? f.srcGrande ?? f.src;
+    const nome = `san-paolo-foto-${i + 1}.jpg`;
+    setSalvando(true);
+    try {
+      const blob = await fetch(indirizzo).then((r) => {
+        if (!r.ok) throw new Error();
+        return r.blob();
+      });
+      const file = new File([blob], nome, { type: blob.type || "image/jpeg" });
+      if (navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file] }).catch(() => {});
+      } else {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = nome;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      }
+    } catch {
+      // se qualcosa va storto, la foto si apre in una nuova scheda: da lì si tiene premuto per salvarla
+      window.open(indirizzo, "_blank", "noopener");
+    } finally {
+      setSalvando(false);
+    }
+  };
+
   return (
     <>
       <div className="grid auto-rows-[132px] grid-flow-dense grid-cols-2 gap-1.5 md:auto-rows-[200px] md:grid-cols-4 md:gap-2.5">
@@ -98,17 +127,17 @@ export function Galleria({ foto }: { foto: Foto[] }) {
             setTocco(null);
           }}
         >
-          {/* scarica la foto: quelle del sito direttamente, quelle di Drive nel file originale a piena risoluzione */}
-          <a
-            href={corrente.scarica ?? corrente.srcGrande ?? corrente.src}
-            download={`san-paolo-foto-${aperta + 1}.jpg`}
-            target={corrente.esterna ? "_blank" : undefined}
-            rel="noreferrer"
-            className="absolute left-4 top-4 flex h-11 items-center gap-2.5 px-1 text-[12px] font-semibold uppercase tracking-[.12em] text-white transition-colors hover:text-oro"
+          {/* da telefono apre il menu di condivisione (Salva immagine / Salva nel rullino), da PC scarica il file.
+              In entrambi i casi si resta sulla stessa foto */}
+          <button
+            type="button"
+            onClick={() => salva(corrente, aperta)}
+            disabled={salvando}
+            className="absolute left-4 top-4 flex h-11 items-center gap-2.5 px-1 text-[12px] font-semibold uppercase tracking-[.12em] text-white transition-colors hover:text-oro disabled:opacity-60"
           >
             <IconaScarica />
-            Scarica
-          </a>
+            {salvando ? "Un attimo…" : "Salva"}
+          </button>
           <button type="button" onClick={() => setAperta(null)} aria-label="Chiudi" className="absolute right-4 top-4 flex size-11 items-center justify-center text-white">
             <IconaChiudi />
           </button>
