@@ -5,8 +5,8 @@ import { IconaPin } from "./icone";
 
 /**
  * Tre aspetti per le schede del calendario:
- * - giocata: sfumatura gialla (come nei post), col risultato
- * - prossima: sfumatura blu, con giorno e ora in giallo
+ * - giocata: blu pieno, col risultato in giallo
+ * - prossima: sfumatura blu acceso, con giorno e ora in giallo
  * - da giocare: solo contorno
  */
 type Stato = "giocata" | "prossima" | "futura";
@@ -14,13 +14,13 @@ const stato = (p: Partita): Stato => (p.gol ? "giocata" : prossima?.slug === p.s
 
 const STILE: Record<Stato, { scheda: string; etichetta: string; testo: string; gol: string; linea: string; pin: string; azione: string }> = {
   giocata: {
-    scheda: "border-transparent bg-[linear-gradient(135deg,#E9C25A_0%,#DDBF6E_50%,#C8B98C_100%)] text-navy hover:brightness-105",
-    etichetta: "!text-navy/80",
-    testo: "text-navy",
-    gol: "text-navy",
-    linea: "border-navy/15 text-navy/75",
-    pin: "text-navy",
-    azione: "text-navy",
+    scheda: "border-transparent bg-[linear-gradient(135deg,#123583_0%,#0a2460_55%,#071b4d_100%)] hover:brightness-110",
+    etichetta: "",
+    testo: "text-white",
+    gol: "text-oro",
+    linea: "border-white/12 text-white/75",
+    pin: "text-oro",
+    azione: "text-oro",
   },
   prossima: {
     scheda: "border-transparent bg-[radial-gradient(130%_120%_at_100%_0%,#1f63ff_0%,#0047D9_30%,#0a2a8a_65%,#04123A_100%)] hover:brightness-110",
