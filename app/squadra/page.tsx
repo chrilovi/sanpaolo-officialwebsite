@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { Banner, Contenitore, Sottotitolo } from "@/components/blocchi";
 import { CartaGiocatore } from "@/components/Giocatore";
-import { rosa, RUOLI } from "@/lib/dati";
+import { club, rosa, RUOLI } from "@/lib/dati";
 
-export const metadata: Metadata = { title: "La squadra", description: "La rosa e lo staff dell’ASD Atletico San Paolo, stagione 2026/2027." };
+export const metadata: Metadata = { title: "La squadra", description: "La rosa, lo staff e l’organigramma dell’ASD Atletico San Paolo, stagione 2026/2027." };
 
 export default function PaginaSquadra() {
   return (
     <>
-      <Banner foto="/img/foto/squadra.jpg" occhiello="Stagione 2026/2027" titolo="La squadra">
+      <Banner foto="/img/foto/banner-squadra.jpg" occhiello="Stagione 2026/2027" titolo="La squadra">
         <Sottotitolo>Allenatore {rosa.allenatore}</Sottotitolo>
       </Banner>
       {RUOLI.map((r) => {
@@ -29,17 +29,25 @@ export default function PaginaSquadra() {
           </section>
         );
       })}
-      <section aria-label="Lo staff" className="pb-20 pt-16 md:pb-32 md:pt-28">
-        <Contenitore className="flex flex-col gap-6 md:gap-10">
-          <h2 data-rivela className="titolo sfumato text-[40px] md:text-[64px]">Lo staff</h2>
-          <div data-rivela className="md:max-w-[820px]">
-            {rosa.staff.map((s, i) => (
-              <div key={i} className="flex items-baseline justify-between gap-3 border-t border-white/10 py-4 last:border-b">
-                <span className="text-[15px] font-semibold md:text-lg">{s.nome}</span>
-                <span className="etichetta text-right">{s.ruolo}</span>
+      {/* Staff tecnico e organigramma della società, affiancati su PC */}
+      <section id="organigramma" aria-label="Staff e organigramma" className="scroll-mt-6 pb-20 pt-16 md:pb-32 md:pt-28">
+        <Contenitore className="grid gap-16 md:grid-cols-2 md:gap-20">
+          {[
+            { titolo: "Lo staff", righe: rosa.staff },
+            { titolo: "Organigramma", righe: club.organigramma },
+          ].map((blocco) => (
+            <div key={blocco.titolo} className="flex flex-col gap-6 md:gap-10">
+              <h2 data-rivela className="titolo sfumato text-[40px] md:text-[64px]">{blocco.titolo}</h2>
+              <div data-rivela>
+                {blocco.righe.map((r, i) => (
+                  <div key={i} className="flex items-baseline justify-between gap-3 border-t border-white/10 py-4 last:border-b">
+                    <span className="text-[15px] font-normal md:text-lg">{r.nome}</span>
+                    <span className="etichetta text-right">{r.ruolo}</span>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </Contenitore>
       </section>
     </>

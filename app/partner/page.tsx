@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Partner", description: "Le attività
 export default function PaginaPartner() {
   return (
     <>
-      <Banner foto="/img/foto/g1.jpg" occhiello="Stagione 2026/2027" titolo="Partner">
+      <Banner foto="/img/foto/banner-partner.jpg" occhiello="Stagione 2026/2027" titolo="Partner">
         <Sottotitolo>Le attività che credono nel San Paolo</Sottotitolo>
       </Banner>
       <Contenitore className="pt-14 md:pt-24">

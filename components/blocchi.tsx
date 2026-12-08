@@ -17,9 +17,9 @@ export const SPAZIO_SEZIONE = "pt-16 md:pt-28";
 export function Banner({ foto, occhiello, titolo, children }: { foto: string; occhiello: string; titolo: ReactNode; children?: ReactNode }) {
   return (
     <section className="relative isolate flex h-[380px] flex-col justify-end md:h-[520px]">
-      <Image src={foto} alt="" fill priority sizes="100vw" className="-z-20 object-cover object-[center_30%]" />
+      <Image src={foto} alt="" fill priority quality={85} sizes="100vw" className="-z-20 object-cover object-[center_35%]" />
       <span aria-hidden="true" className="velo absolute inset-0 -z-10" />
-      <Contenitore className="flex flex-col gap-4 pb-10 md:gap-6 md:pb-16">
+      <Contenitore className="ombra-testo flex flex-col gap-4 pb-10 md:gap-6 md:pb-16">
         <p className="occhiello entra">{occhiello}</p>
         <h1 className="titolo sfumato entra text-[58px] md:text-[104px]" style={{ "--r": 1 } as React.CSSProperties}>
           {titolo}

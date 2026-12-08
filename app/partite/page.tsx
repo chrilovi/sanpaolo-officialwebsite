@@ -46,7 +46,7 @@ export default function PaginaPartite() {
 
   return (
     <>
-      <Banner foto="/img/foto/g2.jpg" occhiello="Stagione 2026/2027" titolo="Partite">
+      <Banner foto="/img/foto/banner-partite.jpg" occhiello="Stagione 2026/2027" titolo="Partite">
         <Sottotitolo>Terza Categoria | {classifica.girone.replace("Terza Categoria ", "")}</Sottotitolo>
       </Banner>
       <Contenitore className="pb-20 md:pb-32">

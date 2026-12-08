@@ -36,7 +36,7 @@ export default async function SchedaPartita({ params }: Props) {
     <>
       <section aria-label="Risultato" className="relative isolate pb-12 pt-[124px] text-center md:pb-24 md:pt-48">
         {p.copertina && <Image src={p.copertina} alt="" fill priority sizes="100vw" className="-z-20 object-cover object-[center_35%]" />}
-        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(4_18_58/.82),rgb(4_18_58/.7)_55%,#04123a)]" />
+        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(4_18_58/.62),rgb(4_18_58/.5)_55%,#04123a)]" />
         <Contenitore className="flex flex-col items-center gap-7 md:gap-12">
           <p className="occhiello entra">{p.giornata}ª giornata</p>
           <div className="entra grid w-full max-w-[1040px] grid-cols-[1fr_auto_1fr] items-start gap-2 md:gap-8" style={{ "--r": 1 } as React.CSSProperties}>

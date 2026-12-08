@@ -3,11 +3,13 @@ import Link from "next/link";
 import { Contenitore, SPAZIO_SEZIONE, TitoloSezione } from "@/components/blocchi";
 import { Classifica } from "@/components/Classifica";
 import { CartaGiocatore } from "@/components/Giocatore";
+import { Instagram } from "@/components/Instagram";
 import { NastroPartner } from "@/components/Partner";
 import { SchedaPartita } from "@/components/partite";
 import { classifica, club, fmt, partner, perCalendario, prossima, rosa, squadra, ultimaConFoto } from "@/lib/dati";
 
-const DIAPOSITIVE = ["/img/foto/hero.jpg", "/img/foto/g4.jpg", "/img/foto/g5.jpg", "/img/foto/g6.jpg"];
+// Foto in alta risoluzione del fotografo (2560 px)
+const DIAPOSITIVE = ["/img/foto/hero-1.jpg", "/img/foto/hero-2.jpg", "/img/foto/hero-3.jpg", "/img/foto/hero-4.jpg", "/img/foto/hero-5.jpg"];
 
 export default function Home() {
   const casa = prossima ? squadra(prossima.casa) : null;
@@ -22,13 +24,13 @@ export default function Home() {
         <div aria-hidden="true" className="absolute inset-0 -z-20 overflow-hidden">
           {DIAPOSITIVE.map((src, i) => (
             <div key={src} className="diapositiva absolute inset-0" style={{ animationDelay: `${i * 6}s` }}>
-              <Image src={src} alt="" fill priority={i === 0} sizes="100vw" className="object-cover object-[center_30%]" />
+              <Image src={src} alt="" fill priority={i === 0} quality={85} sizes="100vw" className="object-cover object-[center_35%]" />
             </div>
           ))}
         </div>
-        <span aria-hidden="true" className="velo absolute inset-0 -z-10 md:bg-[linear-gradient(90deg,rgb(4_18_58/.92),rgb(4_18_58/.55)_55%,rgb(4_18_58/.2)),linear-gradient(180deg,rgb(4_18_58/.3),transparent_40%,#04123a)]" />
+        <span aria-hidden="true" className="velo absolute inset-0 -z-10 md:bg-[linear-gradient(90deg,rgb(4_18_58/.6),rgb(4_18_58/.15)_45%,transparent_70%),linear-gradient(180deg,rgb(2_11_38/.4),transparent_22%,transparent_60%,#04123a)]" />
         {prossima && casa && ospite && (
-          <Contenitore className="flex flex-col gap-5 pb-28 md:gap-7 md:pb-36">
+          <Contenitore className="ombra-testo flex flex-col gap-5 pb-28 md:gap-7 md:pb-36">
             <p className="occhiello entra">Next match</p>
             <h1 className="flex flex-col gap-1 md:gap-2">
               <span className="squadra entra text-[clamp(28px,8.2vw,40px)] md:text-[68px]" style={{ "--r": 1 } as React.CSSProperties}>{casa.nome}</span>
@@ -110,17 +112,20 @@ export default function Home() {
 
       {/* Il club */}
       <section aria-label="Il club" className="relative isolate mt-16 md:mt-28">
-        <Image src="/img/foto/squadra.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover object-top" />
-        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(4_18_58/.2),#04123a_78%)] md:bg-[linear-gradient(90deg,#04123a,rgb(4_18_58/.85)_45%,rgb(4_18_58/.25))]" />
+        <Image src="/img/foto/club-squadra.jpg" alt="" fill quality={85} sizes="100vw" className="-z-20 object-cover object-[center_30%]" />
+        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,transparent_20%,rgb(4_18_58/.6)_55%,#04123a_85%)] md:bg-[linear-gradient(90deg,rgb(4_18_58/.9),rgb(4_18_58/.5)_45%,transparent_75%)]" />
         <Contenitore className="flex flex-col gap-[18px] pb-12 pt-[280px] md:gap-7 md:py-28">
           <p data-rivela className="occhiello">Il club</p>
           <h2 data-rivela className="titolo sfumato max-w-[760px] text-[42px] md:text-[76px]">
             {club.motto[0]} {club.motto[1]}
           </h2>
           <p data-rivela className="max-w-[520px] text-[15px] font-light leading-[1.75] text-white/90 md:text-[17px]">{club.intro}</p>
-          <Link href="/club" className="link-oro md:text-xs">La storia →</Link>
+          <Link href="/squadra#organigramma" className="link-oro md:text-xs">Chi siamo →</Link>
         </Contenitore>
       </section>
+
+      {/* Ultimi post Instagram */}
+      <Instagram />
 
       {/* Partner */}
       <section aria-label="Partner" className={`${SPAZIO_SEZIONE} pb-16 md:pb-28`}>
