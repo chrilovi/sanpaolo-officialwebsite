@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Contenitore } from "@/components/blocchi";
+import { Contenitore, SPAZIO_SEZIONE } from "@/components/blocchi";
 import { Diapositive } from "@/components/Diapositive";
 import { Galleria } from "@/components/Galleria";
+import { FrecciaGiu } from "@/components/FrecciaGiu";
 import { Stemma } from "@/components/Stemma";
 import { VideoYouTube } from "@/components/VideoYouTube";
 import { galleriaPartita, heroPartita } from "@/lib/drive";
@@ -54,8 +55,15 @@ export default async function SchedaPartita({ params }: Props) {
         <h1 className="sr-only">
           {casa.nome} {p.gol[0]} – {p.gol[1]} {ospite.nome}
         </h1>
-        <Contenitore className={`ombra-testo flex flex-col items-center gap-5 md:gap-9 ${primaSezione ? "pb-[calc(6.25rem+100lvh-100svh)] md:pb-32" : "pb-[calc(3rem+100lvh-100svh)] md:pb-20"}`}>
-          <p className="occhiello entra font-semibold">{p.competizione ? `${p.competizione}${p.fase ? ` | ${p.fase}` : ""}` : `${p.giornata}ª giornata`}</p>
+        <Contenitore className={`ombra-testo flex flex-col items-center gap-5 md:gap-9 ${primaSezione ? "pb-[calc(4.5rem+100lvh-100svh)] md:pb-28" : "pb-[calc(3rem+100lvh-100svh)] md:pb-20"}`}>
+          <div className="entra flex flex-col items-center gap-2.5 md:gap-3">
+            <p className="occhiello font-semibold">{p.competizione ? `${p.competizione}${p.fase ? ` | ${p.fase}` : ""}` : `${p.giornata}ª giornata`}</p>
+            <p className="flex flex-col gap-0.5 uppercase md:flex-row md:gap-3">
+              <span className="text-[13px] font-semibold tracking-[.08em] md:text-[15px] md:tracking-[.1em]">{fmt.giornoLungo(p.data)}</span>
+              <span aria-hidden="true" className="hidden md:inline">|</span>
+              <span className="text-[12px] font-normal tracking-[.08em] text-white/85 md:text-[15px] md:tracking-[.1em]">{p.campo.nome}</span>
+            </p>
+          </div>
           <div className="entra grid w-full max-w-[1040px] grid-cols-[1fr_auto_1fr] items-start gap-2 md:gap-8" style={{ "--r": 1 } as React.CSSProperties}>
             {[casa, ospite].map((s, i) => (
               <div key={s.id} className={`flex flex-col items-center gap-2.5 md:gap-4 ${i === 1 ? "order-3" : ""}`}>
@@ -80,27 +88,16 @@ export default async function SchedaPartita({ params }: Props) {
               <span className={`cifra text-[64px] md:text-[128px] ${p.ospite === NOI ? "text-oro" : ""}`}>{p.gol[1]}</span>
             </div>
           </div>
-          <p className="entra flex flex-col gap-1 uppercase md:flex-row md:gap-3" style={{ "--r": 2 } as React.CSSProperties}>
-            <span className="text-[13px] font-semibold tracking-[.08em] md:text-[15px] md:tracking-[.1em]">{fmt.giornoLungo(p.data)}</span>
-            <span aria-hidden="true" className="hidden md:inline">|</span>
-            <span className="text-[12px] font-normal tracking-[.08em] text-white/85 md:text-[15px] md:tracking-[.1em]">{p.campo.nome}</span>
-          </p>
         </Contenitore>
         {primaSezione && (
-          <a
-            href={`#${primaSezione.id}`}
-            className="group absolute bottom-[calc(1.25rem+100lvh-100svh)] left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 whitespace-nowrap text-white md:bottom-9"
-          >
-            <span className="text-xs font-semibold uppercase tracking-[.14em] text-white/85 transition-colors group-hover:text-oro md:text-xs">{primaSezione.testo}</span>
-            <svg className="freccia-giu" width="18" height="24" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 1v24M2 17l9 9 9-9" stroke="currentColor" strokeWidth="1.6" fill="none" /></svg>
-          </a>
+          <FrecciaGiu href={`#${primaSezione.id}`} className="absolute bottom-[calc(0.25rem+100lvh-100svh)] left-1/2 -translate-x-1/2 md:bottom-6" />
         )}
       </section>
 
-      {video.length > 0 && <SezioneVideo video={video} foto={hero} />}
+      {video.length > 0 && <SezioneVideo video={video} foto={hero} spazio="pt-10 md:pt-20" />}
 
       {foto.length > 0 && (
-        <section id="galleria" aria-label="Galleria fotografica" className="scroll-mt-6 pt-24 md:pt-36">
+        <section id="galleria" aria-label="Galleria fotografica" className={`scroll-mt-6 ${video.length ? SPAZIO_SEZIONE : "pt-10 md:pt-20"}`}>
           <Contenitore>
             <div className="mb-6 flex items-end justify-between gap-3 md:mb-10">
               <h2 className="titolo sfumato text-[46px] md:text-[72px]">Galleria</h2>
@@ -113,7 +110,7 @@ export default async function SchedaPartita({ params }: Props) {
       )}
 
 
-      <Contenitore className="grid grid-cols-2 gap-3 pb-20 pt-16 md:gap-4 md:pb-32 md:pt-24">
+      <Contenitore className={`grid grid-cols-2 gap-3 pb-24 md:gap-4 md:pb-36 ${SPAZIO_SEZIONE}`}>
         {prima ? <PartitaVicina p={prima} verso="prima" /> : <span />}
         {dopo ? <PartitaVicina p={dopo} verso="dopo" /> : <span />}
       </Contenitore>
@@ -136,9 +133,9 @@ function perMarcatore(gol: { nome: string; minuto: string }[]) {
 
 /** Highlights e interviste sulla stessa riga da PC, uno sotto l'altro da telefono.
     Ogni video ha per copertina una foto diversa della partita */
-function SezioneVideo({ video, foto }: { video: Video[]; foto: string[] }) {
+function SezioneVideo({ video, foto, spazio }: { video: Video[]; foto: string[]; spazio: string }) {
   return (
-    <section id="video" aria-label="Video" className="scroll-mt-6 pt-24 md:pt-36">
+    <section id="video" aria-label="Video" className={`scroll-mt-6 ${spazio}`}>
       <Contenitore>
         <div className="mb-6 md:mb-10">
           <h2 className="titolo sfumato text-[46px] md:text-[72px]">Video</h2>
