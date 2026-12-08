@@ -1,0 +1,51 @@
+{
+  "girone": "Trofeo delle Province, Fase a gironi",
+  "dopoGiornata": 0,
+  "fonte": "tuttocampo.it",
+  "zone": {
+    "promozione": [],
+    "playoff": []
+  },
+  "righe": [
+    { "squadra": "atletico-san-paolo",
+      "pt": 0,
+      "g": 0,
+      "v": 0,
+      "n": 0,
+      "p": 0,
+      "gf": 0,
+      "gs": 0,
+      "dr": 0
+    },
+    { "squadra": "carlentini",
+      "pt": 0,
+      "g": 0,
+      "v": 0,
+      "n": 0,
+      "p": 0,
+      "gf": 0,
+      "gs": 0,
+      "dr": 0
+    },
+    { "squadra": "floridia",
+      "pt": 0,
+      "g": 0,
+      "v": 0,
+      "n": 0,
+      "p": 0,
+      "gf": 0,
+      "gs": 0,
+      "dr": 0
+    },
+    { "squadra": "marina-di-ragusa",
+      "pt": 0,
+      "g": 0,
+      "v": 0,
+      "n": 0,
+      "p": 0,
+      "gf": 0,
+      "gs": 0,
+      "dr": 0
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import squadreJson from "@/data/squadre.json";
 import partiteJson from "@/data/partite.json";
 import classificaJson from "@/data/classifica.json";
+import trofeoJson from "@/data/classifica-trofeo.json";
 import rosaJson from "@/data/rosa.json";
 import partnerJson from "@/data/partner.json";
 import clubJson from "@/data/club.json";
@@ -105,10 +106,14 @@ export function mappa(nome: string, citta: string) {
 }
 
 export type Riga = { squadra: string; pt: number; g: number; v: number; n: number; p: number; gf?: number; gs?: number; dr: number };
-export const classifica = classificaJson as { girone: string; dopoGiornata: number; fonte?: string; zone: { promozione: number[]; playoff: number[] }; righe: Riga[] };
-export function zona(pos: number) {
-  if (classifica.zone.promozione.includes(pos)) return "promozione" as const;
-  if (classifica.zone.playoff.includes(pos)) return "playoff" as const;
+export type DatiClassifica = { girone: string; dopoGiornata: number; fonte?: string; zone: { promozione: number[]; playoff: number[] }; righe: Riga[] };
+/** Terza Categoria, Girone A */
+export const classifica = classificaJson as DatiClassifica;
+/** Trofeo delle Province, fase a gironi */
+export const classificaTrofeo = trofeoJson as DatiClassifica;
+export function zona(pos: number, dati: DatiClassifica = classifica) {
+  if (dati.zone.promozione.includes(pos)) return "promozione" as const;
+  if (dati.zone.playoff.includes(pos)) return "playoff" as const;
   return null;
 }
 

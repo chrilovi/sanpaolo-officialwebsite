@@ -36,6 +36,23 @@ export function Banner({ foto, occhiello, titolo, children }: { foto: string; oc
   );
 }
 
+/** Testata semplice, senza foto: per le pagine di dati (calendario, classifica) si va dritti al contenuto */
+export function Testata({ occhiello, titolo, children }: { occhiello: string; titolo: ReactNode; children?: ReactNode }) {
+  return (
+    <Contenitore className="flex flex-col gap-4 pb-10 pt-28 md:gap-6 md:pb-14 md:pt-40">
+      <p className="occhiello entra">{occhiello}</p>
+      <h1 className="titolo sfumato entra text-[58px] md:text-[104px]" style={{ "--r": 1 } as React.CSSProperties}>
+        {titolo}
+      </h1>
+      {children && (
+        <div className="entra" style={{ "--r": 2 } as React.CSSProperties}>
+          {children}
+        </div>
+      )}
+    </Contenitore>
+  );
+}
+
 /** Sottotitolo delle testate: Montserrat Light */
 export function Sottotitolo({ children }: { children: ReactNode }) {
   return <p className="max-w-[560px] text-[13px] font-light leading-relaxed tracking-[.12em] text-white/90 uppercase md:text-[15px]">{children}</p>;

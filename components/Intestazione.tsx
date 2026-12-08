@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { VOCI } from "@/lib/navigazione";
 
-const attiva = (href: string, percorso: string) => (href === "/" ? percorso === "/" : percorso.startsWith(href));
+// la voce è attiva anche sulle sue sottopagine (es. il dettaglio di una partita sotto "Calendario")
+const attiva = (v: (typeof VOCI)[number], percorso: string) =>
+  v.href === "/" ? percorso === "/" : percorso.startsWith(v.href) || (v.anche ?? []).some((a) => percorso.startsWith(a));
 
 export function Intestazione() {
   const [aperto, setAperto] = useState(false);
@@ -24,9 +26,9 @@ export function Intestazione() {
       <header className="absolute inset-x-0 top-0 z-30">
         {/* niente stemma in alto: c'è già nella hero. Voci al centro (PC), solo il menu a destra (telefono) */}
         <div className="mx-auto flex max-w-[1240px] items-center justify-end px-5 py-4 md:justify-center md:px-8 md:py-8">
-          <nav aria-label="Menu principale" className="squadra hidden gap-12 text-[15px] tracking-[.12em] md:flex">
+          <nav aria-label="Menu principale" className="squadra hidden gap-10 text-[15px] tracking-[.12em] md:flex">
             {VOCI.map((v) => {
-              const qui = attiva(v.href, percorso);
+              const qui = attiva(v, percorso);
               return (
                 <Link key={v.href} href={v.href} aria-current={qui ? "page" : undefined} className={`voce-nav ${qui ? "text-oro" : "text-white hover:text-white"}`}>
                   {v.nome}
@@ -62,7 +64,7 @@ export function Intestazione() {
           </div>
           <nav aria-label="Menu principale" className="flex flex-1 flex-col justify-center gap-1 px-5 pb-24">
             {VOCI.map((v, i) => {
-              const qui = attiva(v.href, percorso);
+              const qui = attiva(v, percorso);
               return (
                 <Link key={v.href} href={v.href} aria-current={qui ? "page" : undefined} className="entra flex items-baseline justify-between border-b border-white/10 py-5" style={{ "--r": i } as React.CSSProperties}>
                   <span className={`squadra text-[34px] ${qui ? "text-oro" : "text-white"}`}>{v.nome}</span>

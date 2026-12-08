@@ -67,7 +67,7 @@ export default async function Home() {
       {/* Calendario */}
       <section id="calendario" aria-label="Calendario" className={`scroll-mt-4 ${SPAZIO_SEZIONE}`}>
         <Contenitore>
-          <TitoloSezione titolo="Calendario" link="Partite" href="/partite" className="mb-8 md:mb-10" />
+          <TitoloSezione titolo="Calendario" link="Tutte" href="/calendario" className="mb-8 md:mb-10" />
         </Contenitore>
         {/* Telefono: scorre di lato. PC: una riga con la prossima e gli ultimi due risultati */}
         <div className="scorrevole flex gap-3 md:mx-auto md:grid md:max-w-[1240px] md:grid-cols-3 md:gap-4 md:[&>*:nth-child(n+4)]:hidden">
@@ -81,7 +81,7 @@ export default async function Home() {
       <section aria-label="Classifica" className={`relative isolate ${SPAZIO_SEZIONE}`}>
         <span aria-hidden="true" className="puntini absolute inset-0 -z-10" />
         <Contenitore>
-          <TitoloSezione titolo="Classifica" link="Completa" href="/partite?vista=classifica" className="mb-3" />
+          <TitoloSezione titolo="Classifica" link="Completa" href="/classifica" className="mb-3" />
           <p data-rivela className="etichetta mb-6 md:mb-10">{classifica.girone}, dopo la {classifica.dopoGiornata}ª giornata</p>
           <div data-rivela>
             <Classifica />

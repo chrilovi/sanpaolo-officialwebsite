@@ -14,8 +14,8 @@ const stato = (p: Partita): Stato => (p.gol ? "giocata" : prossima?.slug === p.s
 
 const STILE: Record<Stato, { scheda: string; etichetta: string; testo: string; gol: string; linea: string; pin: string; azione: string }> = {
   giocata: {
-    scheda: "border-transparent bg-[linear-gradient(135deg,#FFC400_0%,#EDBE2A_45%,#C1AF74_100%)] text-navy hover:brightness-105",
-    etichetta: "!text-navy/70",
+    scheda: "border-transparent bg-[linear-gradient(135deg,#E9C25A_0%,#DDBF6E_50%,#C8B98C_100%)] text-navy hover:brightness-105",
+    etichetta: "!text-navy/80",
     testo: "text-navy",
     gol: "text-navy",
     linea: "border-navy/15 text-navy/75",
@@ -23,7 +23,7 @@ const STILE: Record<Stato, { scheda: string; etichetta: string; testo: string; g
     azione: "text-navy",
   },
   prossima: {
-    scheda: "border-royal/60 bg-[radial-gradient(130%_120%_at_100%_0%,#1f63ff_0%,#0047D9_30%,#0a2a8a_65%,#04123A_100%)] shadow-[0_18px_50px_rgb(0_71_217/.3)] hover:brightness-110",
+    scheda: "border-transparent bg-[radial-gradient(130%_120%_at_100%_0%,#1f63ff_0%,#0047D9_30%,#0a2a8a_65%,#04123A_100%)] hover:brightness-110",
     etichetta: "!text-oro",
     testo: "text-white",
     gol: "text-oro",
@@ -52,7 +52,7 @@ function RigaSquadra({ id, gol, s }: { id: string; gol: number | null | undefine
   return (
     <span className="flex items-center gap-2.5">
       <Stemma squadra={sq} />
-      <span className={`squadra min-w-0 flex-1 pt-0.5 text-[13px] leading-snug md:text-[15px] ${s.testo}`}>{sq.nome}</span>
+      <span className={`squadra min-w-0 flex-1 pt-0.5 text-[14px] leading-snug md:text-[15px] ${s.testo}`}>{sq.nome}</span>
       <span className={`cifra text-2xl md:text-[28px] ${s.gol}`}>{gol ?? ""}</span>
     </span>
   );
@@ -69,7 +69,7 @@ export function SchedaPartita({ p, ordine = 0, className = "w-[260px] shrink-0 m
       {...esterno(p)}
       data-rivela
       style={{ "--r": ordine } as React.CSSProperties}
-      className={`flex flex-col gap-4 border p-4 transition-colors md:p-6 ${s.scheda} ${className}`}
+      className={`flex flex-col gap-4 border bg-origin-border p-4 transition-colors md:p-6 ${s.scheda} ${className}`}
     >
       <span className="flex items-start justify-between gap-3">
         <span className={`etichetta min-w-0 ${s.etichetta}`}>{st === "prossima" ? (p.competizione ? `Prossima | ${p.competizione}` : "Prossima") : turno(p)}</span>

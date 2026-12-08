@@ -1,17 +1,17 @@
-import { classifica, NOI, squadra, zona } from "@/lib/dati";
+import { classifica, NOI, squadra, zona, type DatiClassifica } from "@/lib/dati";
 import { Stemma } from "./Stemma";
 
 const coloreZona = { promozione: "bg-promo", playoff: "bg-playoff" } as const;
 const segno = (n: number) => (n > 0 ? `+${n}` : `${n}`);
 
 /** completa = con vittorie, pareggi e sconfitte; altrimenti solo G, DR e punti */
-export function Classifica({ completa = false }: { completa?: boolean }) {
+export function Classifica({ completa = false, dati = classifica }: { completa?: boolean; dati?: DatiClassifica }) {
   const colonne = completa
     ? "grid-cols-[3px_16px_1fr_26px_20px_20px_20px_30px] md:grid-cols-[4px_28px_1fr_repeat(6,52px)]"
     : "grid-cols-[4px_22px_1fr_30px_38px_34px] md:grid-cols-[4px_28px_1fr_48px_48px_56px]";
   return (
     <div className="flex flex-col gap-4">
-      <div role="table" aria-label={`Classifica ${classifica.girone}`} className="flex flex-col bg-notte/55 text-[13px] md:text-[15px]">
+      <div role="table" aria-label={`Classifica ${dati.girone}`} className="flex flex-col bg-notte/55 text-[13px] md:text-[15px]">
         <div role="row" className={`grid ${colonne} gap-1.5 py-2.5 md:gap-2 pr-2.5 text-[10px] font-bold tracking-[.1em] text-white/55 md:text-[11px]`}>
           <span />
           <span role="columnheader">#</span>
@@ -33,9 +33,9 @@ export function Classifica({ completa = false }: { completa?: boolean }) {
             </>
           )}
         </div>
-        {classifica.righe.map((r, i) => {
+        {dati.righe.map((r, i) => {
           const pos = i + 1;
-          const z = zona(pos);
+          const z = zona(pos, dati);
           const noi = r.squadra === NOI;
           const s = squadra(r.squadra);
           return (
@@ -71,10 +71,12 @@ export function Classifica({ completa = false }: { completa?: boolean }) {
           );
         })}
       </div>
-      <p className="flex flex-col gap-2.5 text-[13px] text-white/75">
-        <span className="flex items-center gap-2.5"><span className="size-3 bg-promo" />Promozione in Seconda Categoria</span>
-        <span className="flex items-center gap-2.5"><span className="size-3 bg-playoff" />Playoff</span>
-      </p>
+      {(dati.zone.promozione.length > 0 || dati.zone.playoff.length > 0) && (
+        <p className="flex flex-col gap-2.5 text-[13px] text-white/75">
+          {dati.zone.promozione.length > 0 && <span className="flex items-center gap-2.5"><span className="size-3 bg-promo" />Promozione in Seconda Categoria</span>}
+          {dati.zone.playoff.length > 0 && <span className="flex items-center gap-2.5"><span className="size-3 bg-playoff" />Playoff</span>}
+        </p>
+      )}
     </div>
   );
 }
