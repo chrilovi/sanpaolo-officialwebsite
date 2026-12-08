@@ -151,7 +151,7 @@ export default async function Home() {
                 <span key={f.src} className={`relative overflow-hidden ${i === 0 ? "col-span-2 row-span-2" : i === 3 ? "hidden md:col-span-2 md:block" : ""}`}>
                   {f.esterna ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={i === 0 ? (f.srcGrande ?? f.src) : f.src} alt={f.alt} loading="lazy" className="absolute inset-0 size-full object-cover" />
+                    <img src={i === 0 ? (f.srcGrande ?? f.src) : f.src} alt={f.alt} loading="lazy" referrerPolicy="no-referrer" className="absolute inset-0 size-full object-cover" />
                   ) : (
                     <Image src={f.src} alt={f.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
                   )}

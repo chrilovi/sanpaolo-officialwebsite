@@ -12,7 +12,7 @@ function Immagine({ f, grande = false, sizes }: { f: Foto; grande?: boolean; siz
   const src = grande ? (f.srcGrande ?? f.src) : f.src;
   if (f.esterna) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt={f.alt} loading={grande ? "eager" : "lazy"} decoding="async" className={`absolute inset-0 size-full ${grande ? "object-contain" : "object-cover"}`} />;
+    return <img src={src} alt={f.alt} loading={grande ? "eager" : "lazy"} decoding="async" referrerPolicy="no-referrer" className={`absolute inset-0 size-full ${grande ? "object-contain" : "object-cover"}`} />;
   }
   return <Image src={src} alt={f.alt} fill sizes={sizes} className={grande ? "object-contain" : "object-cover"} />;
 }
@@ -52,7 +52,11 @@ export function Galleria({ foto }: { foto: Foto[] }) {
   useEffect(() => {
     if (aperta === null) return;
     const dopo = foto[(aperta + 1) % n];
-    if (dopo?.srcGrande) new window.Image().src = dopo.srcGrande;
+    if (dopo?.srcGrande) {
+      const img = new window.Image();
+      img.referrerPolicy = "no-referrer";
+      img.src = dopo.srcGrande;
+    }
   }, [aperta, foto, n]);
 
   const corrente = aperta === null ? null : foto[aperta];

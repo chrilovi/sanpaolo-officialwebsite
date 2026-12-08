@@ -8,6 +8,8 @@ import { squadra, type Foto, type Partita } from "./dati";
  * Il sito legge l'elenco dei file al momento della pubblicazione e lo riaggiorna ogni ora:
  * se aggiungi foto nella cartella, compaiono da sole.
  * Le immagini sono servite da Google già ridimensionate (=w800 per la griglia, =w2400 ingrandite).
+ * Vanno richieste senza "referrer" (referrerPolicy="no-referrer" sui tag img): con certi indirizzi di provenienza
+ * Google risponde con un errore al posto della foto.
  */
 
 type FileDrive = { id: string; nome: string };

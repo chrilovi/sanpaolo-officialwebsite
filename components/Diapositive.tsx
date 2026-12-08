@@ -19,7 +19,11 @@ export function Diapositive({ foto, intervallo = 6000, className = "absolute ins
   // precarica la foto successiva
   useEffect(() => {
     const dopo = foto[(attiva + 1) % foto.length];
-    if (dopo?.startsWith("https://")) new window.Image().src = dopo;
+    if (dopo?.startsWith("https://")) {
+      const img = new window.Image();
+      img.referrerPolicy = "no-referrer";
+      img.src = dopo;
+    }
   }, [attiva, foto]);
 
   return (
@@ -35,6 +39,7 @@ export function Diapositive({ foto, intervallo = 6000, className = "absolute ins
             alt=""
             loading={i === 0 ? "eager" : "lazy"}
             decoding="async"
+            referrerPolicy="no-referrer"
             className={classi}
             // la copertina YouTube in alta risoluzione non esiste per tutti i video: si ripiega su quella standard
             onError={(e) => {
