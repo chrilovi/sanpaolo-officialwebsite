@@ -7,7 +7,6 @@ import { Instagram } from "@/components/Instagram";
 import { NastroPartner } from "@/components/Partner";
 import { SchedaPartita } from "@/components/partite";
 import { Stemma } from "@/components/Stemma";
-import { ContoAllaRovescia } from "@/components/ContoAllaRovescia";
 import { CarosselloHighlights } from "@/components/CarosselloHighlights";
 import { Fila } from "@/components/Fila";
 import { FrecciaGiu } from "@/components/FrecciaGiu";
@@ -92,28 +91,18 @@ export default async function Home() {
             </p>
           </Contenitore>
         )}
-        <FrecciaGiu href={prossima ? "#conto" : "#calendario"} className="absolute bottom-[calc(0.25rem+100lvh-100svh)] left-1/2 -translate-x-1/2 md:bottom-6" />
+        <FrecciaGiu href="#calendario" className="absolute bottom-[calc(0.25rem+100lvh-100svh)] left-1/2 -translate-x-1/2 md:bottom-6" />
       </section>
 
       {/* Calendario */}
-      {/* Conto alla rovescia, subito dopo la hero: la hero resta su squadre, data e campo */}
-      {prossima && (
-        <section id="conto" aria-label="Conto alla rovescia" className="scroll-mt-4 pt-10 md:pt-14">
-          <Contenitore className="flex flex-col gap-4 md:gap-6">
-            <p className="etichetta">Al fischio d’inizio mancano</p>
-            <ContoAllaRovescia data={prossima.data} />
-          </Contenitore>
-        </section>
-      )}
-
-      <section id="calendario" aria-label="Calendario" className={`scroll-mt-4 ${prossima ? SPAZIO_SEZIONE : "pt-10 md:pt-20"}`}>
+      <section id="calendario" aria-label="Calendario" className="scroll-mt-4 pt-10 md:pt-14">
         <Contenitore>
           <TitoloSezione titolo="Calendario" link="Tutte" linkLungo="Tutte le partite" href="/calendario" className="mb-8 md:mb-10" />
         </Contenitore>
         {/* Telefono: scorre di lato. PC: una riga con la prossima e gli ultimi due risultati */}
         <div className="scorrevole flex gap-3 md:mx-auto md:grid md:max-w-[1240px] md:grid-cols-3 md:gap-4 md:[&>*:nth-child(n+4)]:hidden">
           {perCalendario.slice(0, 6).map((p) => (
-            <SchedaPartita key={p.slug} p={p} />
+            <SchedaPartita key={p.slug} p={p} conto />
           ))}
         </div>
       </section>

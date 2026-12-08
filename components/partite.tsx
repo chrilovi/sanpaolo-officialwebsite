@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { fmt, mappa, prossima, squadra, turno, type Partita } from "@/lib/dati";
 import { Stemma } from "./Stemma";
+import { ContoAllaRovescia } from "./ContoAllaRovescia";
 import { IconaPin } from "./icone";
 
 /**
@@ -59,7 +60,7 @@ function RigaSquadra({ id, gol, s }: { id: string; gol: number | null | undefine
 }
 
 /** Scheda del calendario: in home scorre di lato sul telefono; nella pagina Partite è in griglia */
-export function SchedaPartita({ p, className = "w-[260px] shrink-0 md:w-auto" }: { p: Partita; className?: string }) {
+export function SchedaPartita({ p, className = "w-[260px] shrink-0 md:w-auto", conto = false }: { p: Partita; className?: string; conto?: boolean }) {
   const st = stato(p);
   const s = STILE[st];
   // giocata: la scheda porta al tabellino, basta la città. Da giocare: serve il campo per intero, e porta alla mappa
@@ -79,6 +80,13 @@ export function SchedaPartita({ p, className = "w-[260px] shrink-0 md:w-auto" }:
         <RigaSquadra id={p.casa} gol={p.gol?.[0]} s={s} />
         <RigaSquadra id={p.ospite} gol={p.gol?.[1]} s={s} />
       </span>
+      {/* in home la prossima partita ha anche il conto alla rovescia */}
+      {conto && st === "prossima" && (
+        <span className="flex flex-col gap-1.5 border-t border-white/20 pt-3">
+          <span className="text-[12px] text-white/70">Al fischio d’inizio</span>
+          <ContoAllaRovescia data={p.data} compatto />
+        </span>
+      )}
       <span className={`mt-auto flex items-start justify-between gap-3 border-t pt-3 text-[12.5px] font-normal leading-snug md:text-[13px] ${s.linea}`}>
         <span className="flex min-w-0 items-start gap-1.5">
           <IconaPin className={`mt-0.5 shrink-0 ${s.pin}`} />

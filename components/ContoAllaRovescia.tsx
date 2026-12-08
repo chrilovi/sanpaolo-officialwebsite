@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 const DUE_ORE = 2 * 60 * 60 * 1000;
 
 /** Quanto manca alla partita: giorni, ore, minuti e secondi, nella sfumatura gialla dei titoli */
-export function ContoAllaRovescia({ data }: { data: string }) {
+export function ContoAllaRovescia({ data, compatto = false }: { data: string; compatto?: boolean }) {
   const [ora, setOra] = useState<number | null>(null);
 
   useEffect(() => {
@@ -13,6 +13,8 @@ export function ContoAllaRovescia({ data }: { data: string }) {
     const t = window.setInterval(() => setOra(Date.now()), 1000);
     return () => window.clearInterval(t);
   }, []);
+
+  if (compatto) return <ContoCompatto data={data} ora={ora} />;
 
   // prima che la pagina sia attiva sul telefono non si mostra nulla, così non c'è un numero sbagliato per un istante
   if (ora === null) return <div aria-hidden="true" className="h-[clamp(62px,19vw,84px)] md:h-[112px]" />;
@@ -48,5 +50,31 @@ export function ContoAllaRovescia({ data }: { data: string }) {
         </span>
       ))}
     </div>
+  );
+}
+
+/** Versione piccola, dentro la scheda della prossima partita: una riga di numeri oro con l'unità accanto */
+function ContoCompatto({ data, ora }: { data: string; ora: number | null }) {
+  if (ora === null) return <span aria-hidden="true" className="block h-[30px] md:h-[34px]" />;
+  const manca = new Date(data).getTime() - ora;
+  if (manca <= -DUE_ORE) return null;
+  if (manca <= 0) return <span className="cifra text-[26px] text-oro">Si gioca!</span>;
+  const s = Math.floor(manca / 1000);
+  const unita = [
+    [Math.floor(s / 86400), "g"],
+    [Math.floor((s % 86400) / 3600), "h"],
+    [Math.floor((s % 3600) / 60), "m"],
+    [s % 60, "s"],
+  ] as const;
+  return (
+    <span className="flex items-baseline gap-3 md:gap-4">
+      <span className="sr-only">Mancano {unita[0][0]} giorni e {unita[1][0]} ore</span>
+      {unita.map(([n, u]) => (
+        <span key={u} aria-hidden="true" className="flex items-baseline gap-0.5">
+          <span className="cifra text-[28px] leading-none text-oro md:text-[32px]">{String(n).padStart(2, "0")}</span>
+          <span className="text-[13px] font-medium text-white/60">{u}</span>
+        </span>
+      ))}
+    </span>
   );
 }
