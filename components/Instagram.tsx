@@ -62,7 +62,9 @@ export async function Instagram() {
   // Nome dell'account: quello del feed, se c'è, altrimenti quello in data/club.json
   const instagram = feed.utente
     ? { nome: `@${feed.utente}`, url: `https://www.instagram.com/${feed.utente}/` }
-    : club.contatti.instagram;
+    : club.contatti.instagram.url
+      ? { nome: club.contatti.instagram.nome.startsWith("[") ? "Seguici" : club.contatti.instagram.nome, url: club.contatti.instagram.url }
+      : null;
   const tutti = feed.posts.filter((p) => p.immagine && p.link);
   const { colonne, quanti } = impagina(tutti.length);
   const posts = tutti.slice(0, quanti);
@@ -78,9 +80,11 @@ export async function Instagram() {
       <Contenitore>
         <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 md:mb-12">
           <TitoloSezione titolo="Instagram" />
-          <a data-rivela href={instagram.url} target="_blank" rel="noreferrer" className="link-oro pb-1.5 normal-case tracking-[.06em] md:text-sm">
-            {instagram.nome} →
-          </a>
+          {instagram && (
+            <a data-rivela href={instagram.url} target="_blank" rel="noreferrer" className="link-oro pb-1.5 normal-case tracking-[.06em] md:text-sm">
+              {instagram.nome} →
+            </a>
+          )}
         </div>
         {posts.length > 0 ? (
           <div className="relative">
@@ -103,7 +107,7 @@ export async function Instagram() {
                 </a>
               ))}
             </div>
-            {(altri.length > 0 || anteprimaTelefono.length > 0) && (
+            {instagram && (altri.length > 0 || anteprimaTelefono.length > 0) && (
               <a href={instagram.url} target="_blank" rel="noreferrer" aria-label={`Altri post su Instagram: ${instagram.nome}`} className="group relative block h-[38vw] max-h-[260px] overflow-hidden md:h-[16vw]">
                 <div aria-hidden="true" className="grid grid-cols-2 blur-[6px] md:hidden">
                   {anteprimaTelefono.map((p) => (

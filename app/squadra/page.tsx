@@ -35,7 +35,9 @@ export default function PaginaSquadra() {
           {[
             { titolo: "Lo staff", righe: rosa.staff },
             { titolo: "Organigramma", righe: club.organigramma },
-          ].map((blocco) => (
+          ]
+            .filter((blocco) => blocco.righe.length > 0)
+            .map((blocco) => (
             <div key={blocco.titolo} className="flex flex-col gap-6 md:gap-10">
               <h2 data-rivela className="titolo sfumato text-[40px] md:text-[64px]">{blocco.titolo}</h2>
               <div data-rivela>

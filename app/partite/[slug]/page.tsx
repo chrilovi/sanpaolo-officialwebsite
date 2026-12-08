@@ -46,9 +46,11 @@ export default async function SchedaPartita({ params }: Props) {
   return (
     <>
       {/* Hero a tutto schermo con le foto della partita */}
-      <section aria-label="Risultato" className="relative isolate flex h-[100lvh] min-h-[620px] flex-col justify-center text-center">
+      <section aria-label="Risultato" className="relative isolate flex h-[100lvh] min-h-[560px] flex-col justify-center text-center">
         {hero.length > 0 && <Diapositive foto={hero} />}
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(2_11_38/.62)_0%,rgb(2_11_38/.18)_26%,rgb(4_18_58/.22)_55%,rgb(4_18_58/.55)_82%,#04123a_100%)]" />
+        {/* ombra morbida solo dietro al risultato, perché si legga anche sulle foto chiare */}
+        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(60%_32%_at_50%_50%,rgb(2_11_38/.5),transparent)] md:bg-[radial-gradient(45%_35%_at_50%_50%,rgb(2_11_38/.45),transparent)]" />
         <h1 className="sr-only">
           {casa.nome} {p.gol[0]} – {p.gol[1]} {ospite.nome}
         </h1>
@@ -57,8 +59,9 @@ export default async function SchedaPartita({ params }: Props) {
           <div className="entra grid w-full max-w-[1040px] grid-cols-[1fr_auto_1fr] items-start gap-2 md:gap-8" style={{ "--r": 1 } as React.CSSProperties}>
             {[casa, ospite].map((s, i) => (
               <div key={s.id} className={`flex flex-col items-center gap-3 md:gap-5 ${i === 1 ? "order-3" : ""}`}>
-                <Stemma squadra={s} size={78} className="md:!size-[130px]" />
-                <span className="squadra max-w-[14ch] text-sm md:text-[22px]">{s.nome}</span>
+                <Stemma squadra={s} size={64} className="md:!size-[130px]" />
+                <span className="squadra max-w-[14ch] text-sm leading-tight md:hidden">{s.breve}</span>
+                <span className="squadra hidden max-w-[14ch] text-[22px] md:block">{s.nome}</span>
                 {p.marcatori && (
                   <ul className="flex flex-col gap-1 whitespace-nowrap text-[11px] font-light text-white/90 md:text-[15px]">
                     {p.marcatori
@@ -71,9 +74,9 @@ export default async function SchedaPartita({ params }: Props) {
               </div>
             ))}
             <div className="order-2 flex items-center gap-3.5 pt-1.5 md:gap-7 md:pt-0">
-              <span className="cifra text-[76px] md:text-[150px]">{p.gol[0]}</span>
+              <span className="cifra text-[68px] md:text-[150px]">{p.gol[0]}</span>
               <span className="h-0.5 w-4 bg-oro md:w-8" />
-              <span className="cifra text-[76px] text-oro md:text-[150px]">{p.gol[1]}</span>
+              <span className="cifra text-[68px] text-oro md:text-[150px]">{p.gol[1]}</span>
             </div>
           </div>
           <p className="entra text-xs font-light leading-[1.8] tracking-[.14em] text-white/90 md:text-sm" style={{ "--r": 2 } as React.CSSProperties}>
@@ -144,9 +147,11 @@ function PartitaVicina({ p, verso }: { p: NonNullable<ReturnType<typeof partita>
     <Link href={`/partite/${p.slug}`} className={`flex flex-col gap-2.5 border border-white/16 p-4 hover:border-white/40 md:p-6 ${destra ? "items-end text-right" : ""}`}>
       <span className="etichetta">{destra ? `${turno(p)} →` : `← ${turno(p)}`}</span>
       <span className="squadra text-[13px] leading-snug md:text-lg">
-        {squadra(p.casa).nome} {p.gol?.[0]}
+        <span className="md:hidden">{squadra(p.casa).breve}</span>
+        <span className="hidden md:inline">{squadra(p.casa).nome}</span> {p.gol?.[0]}
         <br />
-        {squadra(p.ospite).nome} {p.gol?.[1]}
+        <span className="md:hidden">{squadra(p.ospite).breve}</span>
+        <span className="hidden md:inline">{squadra(p.ospite).nome}</span> {p.gol?.[1]}
       </span>
     </Link>
   );

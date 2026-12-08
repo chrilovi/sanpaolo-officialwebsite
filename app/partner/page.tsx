@@ -34,7 +34,11 @@ export default function PaginaPartner() {
             Sostieni il San Paolo
           </h2>
           <p className="text-[15px] font-light leading-[1.8] text-white/90 md:text-lg">Il tuo marchio sulla maglia, nei post della settimana e allo Scatà. Scrivici e ti raccontiamo come.</p>
-          <a href={`mailto:${club.contatti.email}`} className="link-oro">{club.contatti.email} →</a>
+          {club.contatti.email && (
+            <a href={`mailto:${club.contatti.email}`} className="link-oro">
+              {club.contatti.email} →
+            </a>
+          )}
         </section>
       </Contenitore>
     </>

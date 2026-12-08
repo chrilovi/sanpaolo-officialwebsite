@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Partite", description: "Calendario, 
 export default function PaginaPartite() {
   const calendario = (
     // tutte le partite in ordine: giocate (gialle), la prossima (blu), poi quelle da giocare (contorno)
-    <section aria-label="Calendario" className="grid gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
+    <section aria-label="Calendario" className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-3 [&>*]:min-w-0">
       {partite.map((p, i) => (
         <SchedaPartita key={p.slug} p={p} ordine={i % 3} className="w-full" />
       ))}

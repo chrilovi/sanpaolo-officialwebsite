@@ -12,7 +12,7 @@ export function Classifica({ completa = false }: { completa?: boolean }) {
   return (
     <div className="flex flex-col gap-4">
       <div role="table" aria-label={`Classifica ${classifica.girone}`} className="flex flex-col bg-notte/55 text-[13px] md:text-[15px]">
-        <div role="row" className={`grid ${colonne} gap-2 py-2.5 pr-2.5 text-[10px] font-bold tracking-[.1em] text-white/55 md:text-[11px]`}>
+        <div role="row" className={`grid ${colonne} gap-1.5 py-2.5 md:gap-2 pr-2.5 text-[10px] font-bold tracking-[.1em] text-white/55 md:text-[11px]`}>
           <span />
           <span role="columnheader">#</span>
           <span role="columnheader">SQUADRA</span>
@@ -42,13 +42,14 @@ export function Classifica({ completa = false }: { completa?: boolean }) {
             <div
               role="row"
               key={r.squadra}
-              className={`grid ${colonne} items-center gap-2 border-t border-white/9 py-3 pr-2.5 md:py-3.5 ${noi ? "bg-oro/12 font-semibold text-white" : "font-normal text-white/86"}`}
+              className={`grid ${colonne} items-center gap-1.5 border-t md:gap-2 border-white/9 py-3 pr-2.5 md:py-3.5 ${noi ? "bg-oro/12 font-semibold text-white" : "font-normal text-white/86"}`}
             >
               <span className={`self-stretch ${z ? coloreZona[z] : ""}`} />
               <span role="cell">{pos}</span>
               <span role="cell" className="flex min-w-0 items-center gap-2 md:gap-3">
-                <Stemma squadra={s} size={22} />
-                <span className="line-clamp-2 leading-tight">{s.nome}</span>
+                <Stemma squadra={s} size={22} className={completa ? "max-[379px]:hidden" : ""} />
+                <span className="truncate leading-tight md:hidden">{s.breve}</span>
+                <span className="hidden line-clamp-2 leading-tight md:block">{s.nome}</span>
               </span>
               {completa ? (
                 <>

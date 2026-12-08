@@ -52,7 +52,7 @@ function RigaSquadra({ id, gol, s }: { id: string; gol: number | null | undefine
   return (
     <span className="flex items-center gap-2.5">
       <Stemma squadra={sq} />
-      <span className={`squadra flex-1 pt-0.5 text-[13px] md:text-[15px] ${s.testo}`}>{sq.nome}</span>
+      <span className={`squadra min-w-0 flex-1 pt-0.5 text-[13px] leading-snug md:text-[15px] ${s.testo}`}>{sq.nome}</span>
       <span className={`cifra text-2xl md:text-[28px] ${s.gol}`}>{gol ?? ""}</span>
     </span>
   );
@@ -71,9 +71,9 @@ export function SchedaPartita({ p, ordine = 0, className = "w-[260px] shrink-0 m
       style={{ "--r": ordine } as React.CSSProperties}
       className={`flex flex-col gap-4 border p-4 transition-colors md:p-6 ${s.scheda} ${className}`}
     >
-      <span className="flex justify-between gap-2">
-        <span className={`etichetta ${s.etichetta}`}>{st === "prossima" ? (p.competizione ? `Prossima | ${p.competizione}` : "Prossima") : turno(p)}</span>
-        <span className={`etichetta ${s.etichetta}`}>{st === "giocata" ? fmt.breve(p.data) : `${fmt.settimana(p.data)} ${fmt.breve(p.data)} | ${fmt.ora(p.data)}`}</span>
+      <span className="flex items-start justify-between gap-3">
+        <span className={`etichetta min-w-0 ${s.etichetta}`}>{st === "prossima" ? (p.competizione ? `Prossima | ${p.competizione}` : "Prossima") : turno(p)}</span>
+        <span className={`etichetta shrink-0 whitespace-nowrap ${s.etichetta}`}>{st === "giocata" ? fmt.breve(p.data) : `${fmt.settimana(p.data)} ${fmt.breve(p.data)} | ${fmt.ora(p.data)}`}</span>
       </span>
       <span className="flex flex-col gap-2.5">
         <RigaSquadra id={p.casa} gol={p.gol?.[0]} s={s} />

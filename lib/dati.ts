@@ -54,7 +54,18 @@ export function iniziali(nome: string) {
   return nome.replace(/[^A-Za-zÀ-ÿ ]/g, "").slice(0, 2).toUpperCase();
 }
 
-export const partite = (partiteJson as Partita[]).slice().sort((a, b) => a.data.localeCompare(b.data));
+/** Testi ancora da compilare, scritti tra parentesi quadre (es. "[Cognome]"): sul sito non si mostrano */
+export const segnaposto = (v?: string | null) => !v || /^\[.*\]$/.test(v.trim());
+export const compilato = (v?: string | null) => (segnaposto(v) ? undefined : (v as string));
+
+export const partite = (partiteJson as Partita[])
+  .map((p) => ({
+    ...p,
+    // campo non ancora noto: si mostra la città
+    campo: segnaposto(p.campo.nome) ? { ...p.campo, nome: p.campo.citta } : p.campo,
+    fotografo: compilato(p.fotografo),
+  }))
+  .sort((a, b) => a.data.localeCompare(b.data));
 /** Foto della hero della home (2560 px); fanno da riserva anche per le partite senza foto */
 export const FOTO_HERO = ["/img/foto/hero-1.jpg", "/img/foto/hero-2.jpg", "/img/foto/hero-3.jpg", "/img/foto/hero-4.jpg", "/img/foto/hero-5.jpg"];
 
@@ -103,7 +114,13 @@ export function zona(pos: number) {
 
 export type Ruolo = "portiere" | "difensore" | "centrocampista" | "attaccante";
 export type Giocatore = { numero: number | null; cognome: string; ruolo: Ruolo; foto: string | null };
-export const rosa = rosaJson as { allenatore: string; giocatori: Giocatore[]; staff: { nome: string; ruolo: string }[] };
+const rosaDati = rosaJson as { allenatore: string; giocatori: Giocatore[]; staff: { nome: string; ruolo: string }[] };
+/** Rosa senza i giocatori e lo staff ancora da compilare */
+export const rosa = {
+  ...rosaDati,
+  giocatori: rosaDati.giocatori.filter((g) => !segnaposto(g.cognome)),
+  staff: rosaDati.staff.filter((s) => !segnaposto(s.nome) && !segnaposto(s.ruolo)),
+};
 export const RUOLI: { id: Ruolo; titolo: string }[] = [
   { id: "portiere", titolo: "Portieri" },
   { id: "difensore", titolo: "Difensori" },
@@ -113,5 +130,16 @@ export const RUOLI: { id: Ruolo; titolo: string }[] = [
 
 export type Partner = { nome: string; logo: string; bianco: string; colore: string; rapporto: number; sfondo: string; url: string | null };
 export const partner = partnerJson as Partner[];
-export const club = clubJson;
+/** Dati del club; contatti e organigramma ancora da compilare restano nascosti */
+export const club = {
+  ...clubJson,
+  organigramma: clubJson.organigramma.filter((r) => !segnaposto(r.nome)),
+  contatti: {
+    ...clubJson.contatti,
+    email: compilato(clubJson.contatti.email),
+    instagram: { ...clubJson.contatti.instagram, url: clubJson.contatti.instagram.url === "#" ? undefined : clubJson.contatti.instagram.url },
+    facebook: { ...clubJson.contatti.facebook, url: clubJson.contatti.facebook.url === "#" ? undefined : clubJson.contatti.facebook.url },
+  },
+  credito: compilato(clubJson.credito.nome) ? clubJson.credito : null,
+};
 

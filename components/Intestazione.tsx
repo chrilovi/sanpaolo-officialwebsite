@@ -66,7 +66,7 @@ export function Intestazione() {
               return (
                 <Link key={v.href} href={v.href} aria-current={qui ? "page" : undefined} className="entra flex items-baseline justify-between border-b border-white/10 py-5" style={{ "--r": i } as React.CSSProperties}>
                   <span className={`squadra text-[34px] ${qui ? "text-oro" : "text-white"}`}>{v.nome}</span>
-                  <span className="text-xs font-light text-white/55">{v.descrizione}</span>
+                  <span className="max-w-[45%] text-right text-xs font-light leading-snug text-white/60">{v.descrizione}</span>
                 </Link>
               );
             })}

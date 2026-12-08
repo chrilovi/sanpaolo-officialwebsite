@@ -30,20 +30,28 @@ export function PiePagina() {
                 Indicazioni →
               </a>
             </div>
-            <div className="flex flex-col gap-2.5">
-              <p className="etichetta mb-1">Seguici</p>
-              <a href={contatti.instagram.url} className="text-white hover:text-oro">Instagram</a>
-              <a href={contatti.facebook.url} className="text-white hover:text-oro">Facebook</a>
-            </div>
-            <div className="flex flex-col gap-2.5">
-              <p className="etichetta mb-1">Contatti</p>
-              <a href={`mailto:${contatti.email}`} className="break-all text-white hover:text-oro">{contatti.email}</a>
-            </div>
+            {(contatti.instagram.url || contatti.facebook.url) && (
+              <div className="flex flex-col gap-2.5">
+                <p className="etichetta mb-1">Seguici</p>
+                {contatti.instagram.url && <a href={contatti.instagram.url} target="_blank" rel="noreferrer" className="text-white hover:text-oro">Instagram</a>}
+                {contatti.facebook.url && <a href={contatti.facebook.url} target="_blank" rel="noreferrer" className="text-white hover:text-oro">Facebook</a>}
+              </div>
+            )}
+            {contatti.email && (
+              <div className="flex flex-col gap-2.5">
+                <p className="etichetta mb-1">Contatti</p>
+                <a href={`mailto:${contatti.email}`} className="break-all text-white hover:text-oro">{contatti.email}</a>
+              </div>
+            )}
           </div>
         </div>
         <div className="flex flex-wrap justify-between gap-3 border-t border-white/10 pt-5 text-[11px] text-white/55 md:text-xs">
           <span>© {new Date().getFullYear()} ASD Atletico San Paolo</span>
-          <a href={credito.url} className="text-white/80 hover:text-oro">Sito di {credito.nome}</a>
+          {credito && (
+            <a href={credito.url} className="text-white/80 hover:text-oro">
+              Sito di {credito.nome}
+            </a>
+          )}
         </div>
       </div>
     </footer>

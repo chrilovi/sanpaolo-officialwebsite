@@ -29,7 +29,7 @@ export default async function Home() {
   return (
     <>
       {/* Hero a tutto schermo: prossima partita su foto che si alternano */}
-      <section aria-label="Prossima partita" className="relative isolate flex h-[100lvh] min-h-[600px] flex-col justify-end">
+      <section aria-label="Prossima partita" className="relative isolate flex h-[100lvh] min-h-[560px] flex-col justify-end">
         <div aria-hidden="true" className="absolute inset-0 -z-20 overflow-hidden">
           {FOTO_HERO.map((src, i) => (
             <div key={src} className="diapositiva absolute inset-0" style={{ animationDelay: `${i * 6}s` }}>
@@ -38,6 +38,8 @@ export default async function Home() {
           ))}
         </div>
         <span aria-hidden="true" className="velo absolute inset-0 -z-10 md:bg-[linear-gradient(180deg,rgb(2_11_38/.7),rgb(2_11_38/.2)_18%,transparent_32%),linear-gradient(90deg,rgb(4_18_58/.45),transparent_50%),linear-gradient(180deg,transparent_65%,#04123a)]" />
+        {/* da telefono il testo sta sulla metà bassa: un'ombra leggera lo stacca dalla foto */}
+        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgb(4_18_58/.6),rgb(4_18_58/.3)_45%,transparent_65%)] md:hidden" />
         {prossima && casa && ospite && (
           <Contenitore className="ombra-testo flex flex-col gap-5 pb-[calc(7rem+100lvh-100svh)] md:gap-7 md:pb-36">
             <p className="occhiello entra">Next match</p>
@@ -49,10 +51,11 @@ export default async function Home() {
                 </span>
               ))}
             </h1>
-            <p className="entra text-[13px] font-light leading-[1.8] tracking-[.14em] text-white/90 md:text-[15px]" style={{ "--r": 3 } as React.CSSProperties}>
+            <p className="entra text-[12px] font-normal leading-[1.8] tracking-[.1em] text-white md:text-[15px] md:font-light md:tracking-[.14em] md:text-white/90" style={{ "--r": 3 } as React.CSSProperties}>
               {fmt.giornoLungo(prossima.data)} | {fmt.ora(prossima.data)}
               <br />
-              {prossima.campo.nome.toUpperCase()}, {prossima.campo.citta.toUpperCase()}
+              {prossima.campo.nome.toUpperCase()}
+              <span className="hidden md:inline">, {prossima.campo.citta.toUpperCase()}</span>
             </p>
           </Contenitore>
         )}
@@ -87,7 +90,8 @@ export default async function Home() {
       </section>
 
       {/* La squadra: su foto a tutta larghezza, per cambiare ritmo rispetto alle altre sezioni */}
-      <section aria-label="La squadra" className="relative isolate mt-28 overflow-hidden py-24 md:mt-32 md:py-32">
+      {inEvidenza.length > 0 && (
+      <section aria-label="La squadra" className="relative isolate mt-20 overflow-hidden py-20 md:mt-32 md:py-32">
         <Image src="/img/foto/club-squadra.jpg" alt="" fill quality={85} sizes="100vw" className="-z-20 object-cover object-[center_30%]" />
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#04123a_0%,rgb(4_18_58/.55)_22%,rgb(4_18_58/.35)_50%,rgb(4_18_58/.7)_80%,#04123a_100%)]" />
         <Contenitore>
@@ -101,12 +105,13 @@ export default async function Home() {
           ))}
         </div>
       </section>
+      )}
 
       {/* Dal campo: le foto dell'ultima partita */}
       {conFoto && foto.length >= 3 && (
         <section aria-label="Dal campo" className={SPAZIO_SEZIONE}>
           <Contenitore>
-            <TitoloSezione titolo="Dal campo" link="Gallery" href={`/partite/${conFoto.slug}`} className="mb-8 md:mb-10" />
+            <TitoloSezione titolo="Dal campo" link="Galleria" href={`/partite/${conFoto.slug}#galleria`} className="mb-8 md:mb-10" />
             <Link data-rivela href={`/partite/${conFoto.slug}#galleria`} className="grid auto-rows-[120px] grid-cols-2 gap-1.5 md:auto-rows-[220px] md:grid-cols-4 md:gap-3">
               {foto.slice(0, 4).map((f, i) => (
                 <span key={f.src} className={`relative overflow-hidden ${i === 0 ? "col-span-2 row-span-2" : i === 3 ? "hidden md:col-span-2 md:block" : ""}`}>
@@ -121,9 +126,9 @@ export default async function Home() {
             </Link>
             <p className="mt-4 flex justify-between gap-4 text-xs font-light text-white/70 md:text-sm">
               <span>
-                {squadra(conFoto.casa).nome}-{squadra(conFoto.ospite).nome} {conFoto.gol?.join("-")}
+                {squadra(conFoto.casa).breve}-{squadra(conFoto.ospite).breve} {conFoto.gol?.join("-")}
               </span>
-              <span>Foto di {conFoto.fotografo}</span>
+              {conFoto.fotografo && <span>Foto di {conFoto.fotografo}</span>}
             </p>
           </Contenitore>
         </section>
