@@ -103,6 +103,7 @@ const d = (iso: string) => new Date(iso);
 export const fmt = {
   giornoLungo: (iso: string) => d(iso).toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long", timeZone: TZ }).toUpperCase(),
   ora: (iso: string) => d(iso).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: TZ }),
+  giornoMese: (iso: string) => d(iso).toLocaleDateString("it-IT", { day: "numeric", month: "long", timeZone: TZ }),
   breve: (iso: string) => d(iso).toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", timeZone: TZ }).replace("/", "."),
   giorno: (iso: string) => d(iso).toLocaleDateString("it-IT", { day: "2-digit", timeZone: TZ }),
   mese: (iso: string) => d(iso).toLocaleDateString("it-IT", { month: "short", timeZone: TZ }).replace(".", "").toUpperCase(),

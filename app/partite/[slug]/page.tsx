@@ -36,11 +36,11 @@ export default async function SchedaPartita({ params }: Props) {
 
   // invito a scorrere: verso la prima sezione che c'è
   const primaSezione = highlights.length
-    ? { id: "highlights", testo: "Scorri per gli highlights" }
+    ? { id: "highlights", testo: "Guarda gli highlights" }
     : foto.length
-      ? { id: "galleria", testo: "Scorri per vedere la galleria" }
+      ? { id: "galleria", testo: "Guarda le foto" }
       : interviste.length
-        ? { id: "interviste", testo: "Scorri per le interviste" }
+        ? { id: "interviste", testo: "Guarda le interviste" }
         : null;
 
   return (

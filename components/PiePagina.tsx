@@ -27,7 +27,7 @@ export function PiePagina() {
                 {campo.citta}
               </span>
               <a href={mappa(campo.nome, campo.citta)} target="_blank" rel="noreferrer" className="link-oro">
-                Indicazioni →
+                Come arrivare
               </a>
             </div>
             {(contatti.instagram.url || contatti.facebook.url) && (

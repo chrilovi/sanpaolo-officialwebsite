@@ -89,7 +89,7 @@ export default async function Home() {
       {/* Calendario */}
       <section id="calendario" aria-label="Calendario" className={`scroll-mt-4 ${SPAZIO_SEZIONE}`}>
         <Contenitore>
-          <TitoloSezione titolo="Calendario" link="Tutte" href="/calendario" className="mb-8 md:mb-10" />
+          <TitoloSezione titolo="Calendario" link="Tutte" linkLungo="Tutte le partite" href="/calendario" className="mb-8 md:mb-10" />
         </Contenitore>
         {/* Telefono: scorre di lato. PC: una riga con la prossima e gli ultimi due risultati */}
         <div className="scorrevole flex gap-3 md:mx-auto md:grid md:max-w-[1240px] md:grid-cols-3 md:gap-4 md:[&>*:nth-child(n+4)]:hidden">
@@ -102,7 +102,7 @@ export default async function Home() {
       {/* Classifica */}
       <section aria-label="Classifica" className={`relative isolate ${SPAZIO_SEZIONE}`}>
         <Contenitore>
-          <TitoloSezione titolo="Classifica" link="Completa" href="/classifica" className="mb-3" />
+          <TitoloSezione titolo="Classifica" link="Completa" linkLungo="Classifica completa" href="/classifica" className="mb-3" />
           <p data-rivela className="didascalia mb-6 md:mb-10">{classifica.girone}, dopo la {classifica.dopoGiornata}ª giornata</p>
           <div data-rivela>
             <Classifica />
@@ -116,7 +116,7 @@ export default async function Home() {
           <Contenitore>
             <TitoloSezione titolo="Highlights" link="Scheda partita" href={`/partite/${conVideo.slug}`} className="mb-3" />
             <p data-rivela className="didascalia mb-6 md:mb-10">
-              {squadra(conVideo.casa).breve}-{squadra(conVideo.ospite).breve} {conVideo.gol?.join("-")}, {fmt.breve(conVideo.data)}
+              {squadra(conVideo.casa).breve}-{squadra(conVideo.ospite).breve} {conVideo.gol?.join("-")}, {fmt.giornoMese(conVideo.data)}
             </p>
             <div data-rivela className="md:max-w-[880px]">
               <VideoYouTube v={highlights} />
@@ -131,7 +131,7 @@ export default async function Home() {
         <Image src="/img/foto/club-squadra.jpg" alt="" fill quality={85} sizes="100vw" className="-z-20 object-cover object-[center_30%]" />
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#04123a_0%,rgb(4_18_58/.55)_22%,rgb(4_18_58/.35)_50%,rgb(4_18_58/.7)_80%,#04123a_100%)]" />
         <Contenitore>
-          <TitoloSezione titolo="La squadra" link="Rosa" href="/squadra" className="mb-8 md:mb-12" />
+          <TitoloSezione titolo="La squadra" link="Tutti" linkLungo="Tutta la rosa" href="/squadra" className="mb-8 md:mb-12" />
         </Contenitore>
         <div className="scorrevole flex gap-3 md:mx-auto md:grid md:max-w-[1240px] md:grid-cols-4 md:gap-4 md:[&>*:nth-child(n+5)]:hidden">
           {inEvidenza.map((g, i) => (
@@ -176,7 +176,7 @@ export default async function Home() {
       {/* Partner */}
       <section aria-label="Partner" className={`${SPAZIO_SEZIONE} pb-16 md:pb-28`}>
         <Contenitore>
-          <TitoloSezione titolo="Partner" link="Tutti" href="/partner" className="mb-14 md:mb-20" />
+          <TitoloSezione titolo="Partner" link="Tutti" linkLungo="Tutti i partner" href="/partner" className="mb-14 md:mb-20" />
         </Contenitore>
         <div data-rivela>
           <NastroPartner partner={partner} />

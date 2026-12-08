@@ -62,7 +62,9 @@ function RigaSquadra({ id, gol, s }: { id: string; gol: number | null | undefine
 export function SchedaPartita({ p, ordine = 0, className = "w-[260px] shrink-0 md:w-auto" }: { p: Partita; ordine?: number; className?: string }) {
   const st = stato(p);
   const s = STILE[st];
-  const azione = p.gol ? "Scopri di più →" : "Mappa →";
+  // giocata: la scheda porta al tabellino, basta la città. Da giocare: serve il campo per intero, e porta alla mappa
+  const azione = p.gol ? "Scheda partita" : "Mappa";
+  const dove = p.gol ? p.campo.citta : p.campo.nome === p.campo.citta ? p.campo.citta : `${p.campo.nome}, ${p.campo.citta}`;
   return (
     <Link
       href={href(p)}
@@ -79,12 +81,12 @@ export function SchedaPartita({ p, ordine = 0, className = "w-[260px] shrink-0 m
         <RigaSquadra id={p.casa} gol={p.gol?.[0]} s={s} />
         <RigaSquadra id={p.ospite} gol={p.gol?.[1]} s={s} />
       </span>
-      <span className={`flex items-center justify-between gap-2 border-t pt-3 text-[12.5px] font-normal md:text-[13px] ${s.linea}`}>
-        <span className="flex min-w-0 items-center gap-1.5">
-          <IconaPin className={`shrink-0 ${s.pin}`} />
-          <span className="truncate">{p.campo.nome}</span>
+      <span className={`mt-auto flex items-start justify-between gap-3 border-t pt-3 text-[12.5px] font-normal leading-snug md:text-[13px] ${s.linea}`}>
+        <span className="flex min-w-0 items-start gap-1.5">
+          <IconaPin className={`mt-0.5 shrink-0 ${s.pin}`} />
+          <span className="text-pretty">{dove}</span>
         </span>
-        <span className={`text-[11px] font-bold uppercase tracking-[.12em] whitespace-nowrap md:text-xs ${s.azione}`}>{azione}</span>
+        <span className={`pt-px text-[11px] font-bold uppercase leading-[1.5] tracking-[.12em] whitespace-nowrap md:text-xs ${s.azione}`}>{azione}</span>
       </span>
     </Link>
   );
