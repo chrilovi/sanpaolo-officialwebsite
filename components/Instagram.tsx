@@ -75,6 +75,9 @@ export async function Instagram() {
   const anteprimaTelefono = posts.length > pari ? posts.slice(pari, pari + 2) : altri.slice(0, 2);
   const griglia = colonne === 4 ? "md:grid-cols-4" : colonne === 3 ? "md:grid-cols-3" : "md:grid-cols-2";
 
+  // senza post e senza l'indirizzo dell'account la sezione inviterebbe a seguire un profilo che non si può aprire: non si mostra
+  if (posts.length === 0 && !instagram) return null;
+
   return (
     <section aria-label="Instagram" className={SPAZIO_SEZIONE}>
       <Contenitore>
@@ -133,8 +136,8 @@ export async function Instagram() {
             )}
           </div>
         ) : (
-          <p data-rivela className="max-w-[520px] text-[15px] font-light leading-[1.8] text-white/85">
-            Risultati, formazioni e dietro le quinte di ogni partita: seguici su Instagram.
+          <p data-rivela className="max-w-[520px] text-[15px] font-normal leading-[1.7] text-white/85 md:text-lg">
+            Risultati, formazioni e dietro le quinte di ogni partita sono sul profilo del club.
           </p>
         )}
       </Contenitore>

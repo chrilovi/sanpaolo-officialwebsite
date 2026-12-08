@@ -28,7 +28,7 @@ Le immagini stanno in `public/img/`.
 ## Da sistemare prima della pubblicazione
 
 - Vanguard CF è la versione demo: serve la licenza (e il demo non ha le maiuscole accentate).
-- Testi tra parentesi quadre `[...]` da completare.
+- Testi tra parentesi quadre `[...]` da completare. Finché in `data/club.json` mancano email e Instagram, restano nascosti l'invito «Sostieni il San Paolo» nella pagina Partner e la sezione Instagram in home (se non c'è nemmeno il feed).
 
 ## Foto da Google Drive e post Instagram
 

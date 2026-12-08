@@ -6,12 +6,18 @@ import { club, partner } from "@/lib/dati";
 export const metadata: Metadata = { title: "Partner", description: "Le attività che sostengono l’ASD Atletico San Paolo nella stagione 2026/2027." };
 
 export default function PaginaPartner() {
+  const { email, instagram } = club.contatti;
+  const contatto = email
+    ? { invito: "Scrivici e ti raccontiamo come.", href: `mailto:${email}`, testo: email, esterno: false }
+    : instagram.url
+      ? { invito: "Scrivici su Instagram e ti raccontiamo come.", href: instagram.url, testo: "Scrivici su Instagram", esterno: true }
+      : null;
   return (
     <>
       <Banner foto="/img/foto/banner-partner.jpg" occhiello="Stagione 2026/2027" titolo="Partner">
         <Sottotitolo>Le attività che credono nel San Paolo</Sottotitolo>
       </Banner>
-      <Contenitore className="pt-14 md:pt-24">
+      <Contenitore className="pb-20 pt-14 md:pb-32 md:pt-24">
         <section aria-label="I nostri partner" className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4 md:gap-x-10 md:gap-y-16">
           {partner.map((p, i) => {
             const contenuto = (
@@ -29,17 +35,18 @@ export default function PaginaPartner() {
             );
           })}
         </section>
-        <section aria-label="Sostieni il San Paolo" data-rivela className="flex flex-col gap-4 pb-20 pt-16 md:max-w-[620px] md:pb-32 md:pt-28">
-          <h2 className="titolo sfumato text-[40px] md:text-[64px]">
-            Sostieni il San Paolo
-          </h2>
-          <p className="text-[15px] font-light leading-[1.8] text-white/90 md:text-lg">Il tuo marchio sulla maglia, nei post della settimana e allo Scatà. Scrivici e ti raccontiamo come.</p>
-          {club.contatti.email && (
-            <a href={`mailto:${club.contatti.email}`} className="link-oro">
-              {club.contatti.email} →
+        {/* l'invito a diventare partner compare solo quando c'è un modo per scrivere al club (email o Instagram in data/club.json) */}
+        {contatto && (
+          <section aria-label="Sostieni il San Paolo" data-rivela className="flex flex-col gap-4 pt-16 md:max-w-[620px] md:pt-28">
+            <h2 className="titolo sfumato text-[40px] md:text-[64px]">
+              Sostieni il San Paolo
+            </h2>
+            <p className="text-[15px] font-normal leading-[1.7] text-white/90 md:text-lg">Il tuo marchio sulla maglia, nei post della settimana e allo Scatà. {contatto.invito}</p>
+            <a href={contatto.href} {...(contatto.esterno ? { target: "_blank", rel: "noreferrer" } : {})} className="link-oro normal-case tracking-[.04em] md:text-sm">
+              {contatto.testo}
             </a>
-          )}
-        </section>
+          </section>
+        )}
       </Contenitore>
     </>
   );
