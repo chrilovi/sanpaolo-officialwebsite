@@ -154,7 +154,7 @@ export default async function Home() {
       {scatti.length >= 3 && (
         <section aria-label="Dal campo" className={SPAZIO_SEZIONE}>
           <Contenitore>
-            <TitoloSezione titolo="Dal campo" className="mb-3" />
+            <TitoloSezione titolo="Dal campo" link="Tutte" linkLungo="Tutte le foto" href="/foto" className="mb-3" />
             <p className="didascalia mb-6 max-w-[560px] md:mb-10">
               Gol, abbracci e spogliatoio: la stagione del San Paolo partita dopo partita{fotografi.length ? `, negli scatti di ${fotografi.join(" e ")}` : ""}.
             </p>
@@ -176,11 +176,6 @@ export default async function Home() {
                   </span>
                 </Link>
               ))}
-            </div>
-            <div className="mt-6 md:mt-8">
-              <Link href="/foto" className="inline-flex h-12 items-center gap-2 border border-oro px-5 text-[12px] font-bold uppercase text-oro transition-colors hover:bg-oro hover:text-navy">
-                Vai a tutte le foto →
-              </Link>
             </div>
           </Contenitore>
         </section>
