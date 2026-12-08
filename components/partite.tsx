@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { fmt, mappa, prossima, squadra, type Partita } from "@/lib/dati";
+import { fmt, mappa, prossima, squadra, turno, type Partita } from "@/lib/dati";
 import { Stemma } from "./Stemma";
 import { IconaPin } from "./icone";
 
 /**
  * Tre aspetti per le schede del calendario:
- * - giocata: piena, gialla, col risultato
- * - prossima: piena, blu, con giorno e ora in giallo
+ * - giocata: sfumatura gialla (come nei post), col risultato
+ * - prossima: sfumatura blu, con giorno e ora in giallo
  * - da giocare: solo contorno
  */
 type Stato = "giocata" | "prossima" | "futura";
@@ -14,7 +14,7 @@ const stato = (p: Partita): Stato => (p.gol ? "giocata" : prossima?.slug === p.s
 
 const STILE: Record<Stato, { scheda: string; etichetta: string; testo: string; gol: string; linea: string; pin: string; azione: string }> = {
   giocata: {
-    scheda: "border-oro bg-oro text-navy hover:bg-[#ffd23d]",
+    scheda: "border-transparent bg-[linear-gradient(135deg,#FFC400_0%,#EDBE2A_45%,#C1AF74_100%)] text-navy hover:brightness-105",
     etichetta: "!text-navy/70",
     testo: "text-navy",
     gol: "text-navy",
@@ -23,7 +23,7 @@ const STILE: Record<Stato, { scheda: string; etichetta: string; testo: string; g
     azione: "text-navy",
   },
   prossima: {
-    scheda: "border-royal bg-royal shadow-[0_18px_50px_rgb(0_71_217/.35)] hover:bg-[#0a52ea]",
+    scheda: "border-royal/60 bg-[radial-gradient(130%_120%_at_100%_0%,#1f63ff_0%,#0047D9_30%,#0a2a8a_65%,#04123A_100%)] shadow-[0_18px_50px_rgb(0_71_217/.3)] hover:brightness-110",
     etichetta: "!text-oro",
     testo: "text-white",
     gol: "text-oro",
@@ -62,7 +62,7 @@ function RigaSquadra({ id, gol, s }: { id: string; gol: number | null | undefine
 export function SchedaPartita({ p, ordine = 0, className = "w-[260px] shrink-0 md:w-auto" }: { p: Partita; ordine?: number; className?: string }) {
   const st = stato(p);
   const s = STILE[st];
-  const azione = p.gol ? (p.video?.length ? "Video →" : p.drive || p.galleria?.length ? "Foto →" : "Risultato →") : "Mappa →";
+  const azione = p.gol ? "Scopri di più →" : "Mappa →";
   return (
     <Link
       href={href(p)}
@@ -72,7 +72,7 @@ export function SchedaPartita({ p, ordine = 0, className = "w-[260px] shrink-0 m
       className={`flex flex-col gap-4 border p-4 transition-colors md:p-6 ${s.scheda} ${className}`}
     >
       <span className="flex justify-between gap-2">
-        <span className={`etichetta ${s.etichetta}`}>{st === "prossima" ? "Prossima" : `${p.giornata}ª giornata`}</span>
+        <span className={`etichetta ${s.etichetta}`}>{st === "prossima" ? (p.competizione ? `Prossima | ${p.competizione}` : "Prossima") : turno(p)}</span>
         <span className={`etichetta ${s.etichetta}`}>{st === "giocata" ? fmt.breve(p.data) : `${fmt.settimana(p.data)} ${fmt.breve(p.data)} | ${fmt.ora(p.data)}`}</span>
       </span>
       <span className="flex flex-col gap-2.5">

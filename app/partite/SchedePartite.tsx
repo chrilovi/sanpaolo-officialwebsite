@@ -14,7 +14,7 @@ export function SchedePartite({ calendario, classifica }: { calendario: ReactNod
 
   return (
     <>
-      <div role="tablist" aria-label="Partite e classifica" className="sticky top-0 z-20 -mx-5 mb-10 flex gap-8 border-b border-white/12 bg-notte/85 px-5 backdrop-blur md:mx-0 md:mb-14 md:gap-12 md:bg-transparent md:px-0 md:backdrop-blur-none">
+      <div role="tablist" aria-label="Partite e classifica" className="mb-10 flex gap-8 border-b border-white/12 md:mb-14 md:gap-12">
         {VISTE.map((v) => (
           <button
             key={v}

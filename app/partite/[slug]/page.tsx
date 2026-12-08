@@ -7,7 +7,7 @@ import { Galleria } from "@/components/Galleria";
 import { Stemma } from "@/components/Stemma";
 import { VideoYouTube } from "@/components/VideoYouTube";
 import { galleriaPartita, heroPartita } from "@/lib/drive";
-import { FOTO_HERO, fmt, giocate, partita, squadra, vicine, type Video } from "@/lib/dati";
+import { FOTO_HERO, fmt, giocate, turno, partita, squadra, vicine, type Video } from "@/lib/dati";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -53,7 +53,7 @@ export default async function SchedaPartita({ params }: Props) {
           {casa.nome} {p.gol[0]} – {p.gol[1]} {ospite.nome}
         </h1>
         <Contenitore className="ombra-testo flex flex-col items-center gap-7 pb-[calc(4rem+100lvh-100svh)] pt-20 md:gap-12 md:pb-16 md:pt-24">
-          <p className="occhiello entra">{p.giornata}ª giornata</p>
+          <p className="occhiello entra">{p.competizione ? `${p.competizione}${p.fase ? ` | ${p.fase}` : ""}` : `${p.giornata}ª giornata`}</p>
           <div className="entra grid w-full max-w-[1040px] grid-cols-[1fr_auto_1fr] items-start gap-2 md:gap-8" style={{ "--r": 1 } as React.CSSProperties}>
             {[casa, ospite].map((s, i) => (
               <div key={s.id} className={`flex flex-col items-center gap-3 md:gap-5 ${i === 1 ? "order-3" : ""}`}>
@@ -142,7 +142,7 @@ function PartitaVicina({ p, verso }: { p: NonNullable<ReturnType<typeof partita>
   const destra = verso === "dopo";
   return (
     <Link href={`/partite/${p.slug}`} className={`flex flex-col gap-2.5 border border-white/16 p-4 hover:border-white/40 md:p-6 ${destra ? "items-end text-right" : ""}`}>
-      <span className="etichetta">{destra ? `${p.giornata}ª giornata →` : `← ${p.giornata}ª giornata`}</span>
+      <span className="etichetta">{destra ? `${turno(p)} →` : `← ${turno(p)}`}</span>
       <span className="squadra text-[13px] leading-snug md:text-lg">
         {squadra(p.casa).nome} {p.gol?.[0]}
         <br />

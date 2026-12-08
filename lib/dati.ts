@@ -13,7 +13,11 @@ export type Foto = { src: string; alt: string; grande?: boolean; largo?: boolean
 export type Video = { tipo: string; titolo?: string; youtube: string };
 export type Partita = {
   slug: string;
+  /** giornata del campionato, oppure turno della coppa */
   giornata: number;
+  /** solo per le coppe: nome della competizione e fase (es. "Trofeo delle Province", "Fase a gironi") */
+  competizione?: string;
+  fase?: string;
   data: string;
   casa: string;
   ospite: string;
@@ -53,6 +57,9 @@ export function iniziali(nome: string) {
 export const partite = (partiteJson as Partita[]).slice().sort((a, b) => a.data.localeCompare(b.data));
 /** Foto della hero della home (2560 px); fanno da riserva anche per le partite senza foto */
 export const FOTO_HERO = ["/img/foto/hero-1.jpg", "/img/foto/hero-2.jpg", "/img/foto/hero-3.jpg", "/img/foto/hero-4.jpg", "/img/foto/hero-5.jpg"];
+
+/** Etichetta breve della partita: "3ª giornata" per il campionato, il nome della coppa per le coppe */
+export const turno = (p: Partita) => (p.competizione ? p.competizione : `${p.giornata}ª giornata`);
 
 export const giocate = partite.filter((p) => p.gol !== null);
 export const prossima = partite.find((p) => p.gol === null) ?? null;
