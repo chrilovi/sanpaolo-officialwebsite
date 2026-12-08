@@ -7,8 +7,11 @@ import { Instagram } from "@/components/Instagram";
 import { NastroPartner } from "@/components/Partner";
 import { SchedaPartita } from "@/components/partite";
 import { Stemma } from "@/components/Stemma";
+import { ContoAllaRovescia } from "@/components/ContoAllaRovescia";
+import { VideoYouTube } from "@/components/VideoYouTube";
+import { IconaCalendario, IconaPin } from "@/components/icone";
 import { galleriaPartita } from "@/lib/drive";
-import { FOTO_HERO, classifica, fmt, giocate, partner, perCalendario, prossima, rosa, squadra, ultimaConFoto } from "@/lib/dati";
+import { FOTO_HERO, classifica, fmt, mappa, giocate, partner, perCalendario, prossima, rosa, squadra, ultimaConFoto } from "@/lib/dati";
 
 
 export default async function Home() {
@@ -23,6 +26,9 @@ export default async function Home() {
     conFoto = giocate.slice().reverse().find((p) => (p.galleria?.length ?? 0) >= 3) ?? null;
     tutte = conFoto?.galleria ?? [];
   }
+  // Highlights dell'ultima partita che ha un video
+  const conVideo = giocate.slice().reverse().find((p) => p.video?.some((v) => v.tipo !== "intervista")) ?? null;
+  const highlights = conVideo?.video?.find((v) => v.tipo !== "intervista");
   const passo = tutte.length > 8 ? Math.floor(tutte.length / 4) : 1;
   const foto = [0, 1, 2, 3].map((i) => tutte[i * passo]).filter(Boolean);
 
@@ -41,7 +47,7 @@ export default async function Home() {
         {/* da telefono il testo sta sulla metà bassa: un'ombra leggera lo stacca dalla foto */}
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgb(4_18_58/.6),rgb(4_18_58/.3)_45%,transparent_65%)] md:hidden" />
         {prossima && casa && ospite && (
-          <Contenitore className="ombra-testo flex flex-col gap-5 pb-[calc(7rem+100lvh-100svh)] md:gap-7 md:pb-36">
+          <Contenitore className="ombra-testo flex flex-col gap-5 pb-[calc(5.5rem+100lvh-100svh)] md:gap-7 md:pb-32">
             <p className="occhiello entra">Next match</p>
             <h1 className="flex flex-col gap-3 md:gap-4">
               {[casa, ospite].map((s, i) => (
@@ -57,6 +63,19 @@ export default async function Home() {
               {prossima.campo.nome.toUpperCase()}
               <span className="hidden md:inline">, {prossima.campo.citta.toUpperCase()}</span>
             </p>
+            <div className="entra flex flex-col gap-5 md:gap-7" style={{ "--r": 4 } as React.CSSProperties}>
+              <ContoAllaRovescia data={prossima.data} />
+              <div className="flex gap-2 min-[380px]:gap-2.5 md:gap-3">
+                <a href={`/ics/${prossima.slug}`} className="flex h-11 items-center gap-2 whitespace-nowrap bg-oro px-3.5 text-[10.5px] font-bold uppercase tracking-[.1em] text-navy min-[380px]:px-4 min-[380px]:text-[11px] min-[380px]:tracking-[.14em] transition-colors hover:bg-[#ffd23d] md:h-12 md:px-5">
+                  <IconaCalendario className="max-[379px]:hidden" />
+                  Salva la data
+                </a>
+                <a href={mappa(prossima.campo.nome, prossima.campo.citta)} target="_blank" rel="noreferrer" className="flex h-11 items-center gap-2 whitespace-nowrap border border-white/45 px-3.5 text-[10.5px] font-bold uppercase tracking-[.1em] text-white min-[380px]:px-4 min-[380px]:text-[11px] min-[380px]:tracking-[.14em] transition-colors hover:border-white md:h-12 md:px-5">
+                  <IconaPin className="max-[379px]:hidden" />
+                  Come arrivare
+                </a>
+              </div>
+            </div>
           </Contenitore>
         )}
         <a href="#calendario" aria-label="Scorri ai contenuti" className="freccia-giu absolute bottom-[calc(1.75rem+100lvh-100svh)] left-1/2 flex size-11 -translate-x-1/2 items-center justify-center text-white md:bottom-9">
@@ -88,6 +107,21 @@ export default async function Home() {
         </Contenitore>
       </section>
 
+      {/* Highlights dell'ultima partita con video */}
+      {conVideo && highlights && (
+        <section aria-label="Highlights" className={SPAZIO_SEZIONE}>
+          <Contenitore>
+            <TitoloSezione titolo="Highlights" link="Scheda partita" href={`/partite/${conVideo.slug}`} className="mb-3" />
+            <p data-rivela className="etichetta mb-6 md:mb-10">
+              {squadra(conVideo.casa).breve}-{squadra(conVideo.ospite).breve} {conVideo.gol?.join("-")}, {fmt.breve(conVideo.data)}
+            </p>
+            <div data-rivela className="md:max-w-[880px]">
+              <VideoYouTube v={highlights} />
+            </div>
+          </Contenitore>
+        </section>
+      )}
+
       {/* La squadra: su foto a tutta larghezza, per cambiare ritmo rispetto alle altre sezioni */}
       {inEvidenza.length > 0 && (
       <section aria-label="La squadra" className="relative isolate mt-20 overflow-hidden py-20 md:mt-32 md:py-32">
@@ -110,7 +144,7 @@ export default async function Home() {
       {conFoto && foto.length >= 3 && (
         <section aria-label="Dal campo" className={SPAZIO_SEZIONE}>
           <Contenitore>
-            <TitoloSezione titolo="Dal campo" link="Galleria" href={`/partite/${conFoto.slug}#galleria`} className="mb-8 md:mb-10" />
+            <TitoloSezione titolo="Dal campo" link="Tutte le foto" href="/foto" className="mb-8 md:mb-10" />
             <Link data-rivela href={`/partite/${conFoto.slug}#galleria`} className="grid auto-rows-[120px] grid-cols-2 gap-1.5 md:auto-rows-[220px] md:grid-cols-4 md:gap-3">
               {foto.slice(0, 4).map((f, i) => (
                 <span key={f.src} className={`relative overflow-hidden ${i === 0 ? "col-span-2 row-span-2" : i === 3 ? "hidden md:col-span-2 md:block" : ""}`}>

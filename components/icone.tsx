@@ -29,3 +29,11 @@ export function IconaFreccia({ verso = "destra" }: { verso?: "destra" | "sinistr
     </svg>
   );
 }
+
+export function IconaCalendario({ className = "" }: { className?: string }) {
+  return (
+    <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true" className={className}>
+      <path d="M1.5 3h10v8.5h-10zM1.5 5.5h10M4 1.5V4M9 1.5V4" fill="none" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  );
+}
