@@ -103,7 +103,7 @@ export default async function Home() {
       <section aria-label="Classifica" className={`relative isolate ${SPAZIO_SEZIONE}`}>
         <Contenitore>
           <TitoloSezione titolo="Classifica" link="Completa" href="/classifica" className="mb-3" />
-          <p data-rivela className="etichetta mb-6 md:mb-10">{classifica.girone}, dopo la {classifica.dopoGiornata}ª giornata</p>
+          <p data-rivela className="didascalia mb-6 md:mb-10">{classifica.girone}, dopo la {classifica.dopoGiornata}ª giornata</p>
           <div data-rivela>
             <Classifica />
           </div>
@@ -115,7 +115,7 @@ export default async function Home() {
         <section aria-label="Highlights" className={SPAZIO_SEZIONE}>
           <Contenitore>
             <TitoloSezione titolo="Highlights" link="Scheda partita" href={`/partite/${conVideo.slug}`} className="mb-3" />
-            <p data-rivela className="etichetta mb-6 md:mb-10">
+            <p data-rivela className="didascalia mb-6 md:mb-10">
               {squadra(conVideo.casa).breve}-{squadra(conVideo.ospite).breve} {conVideo.gol?.join("-")}, {fmt.breve(conVideo.data)}
             </p>
             <div data-rivela className="md:max-w-[880px]">
@@ -160,7 +160,7 @@ export default async function Home() {
                 </span>
               ))}
             </Link>
-            <p className="mt-4 flex justify-between gap-4 text-xs font-light text-white/70 md:text-sm">
+            <p className="didascalia mt-4 flex justify-between gap-4">
               <span>
                 {squadra(conFoto.casa).breve}-{squadra(conFoto.ospite).breve} {conFoto.gol?.join("-")}
               </span>

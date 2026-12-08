@@ -90,7 +90,7 @@ export default async function SchedaPartita({ params }: Props) {
             href={`#${primaSezione.id}`}
             className="group absolute bottom-[calc(1.25rem+100lvh-100svh)] left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 whitespace-nowrap text-white md:bottom-9"
           >
-            <span className="text-[11px] font-medium uppercase tracking-[.2em] text-white/80 transition-colors group-hover:text-oro md:text-xs">{primaSezione.testo}</span>
+            <span className="text-xs font-semibold uppercase tracking-[.14em] text-white/85 transition-colors group-hover:text-oro md:text-xs">{primaSezione.testo}</span>
             <svg className="freccia-giu" width="18" height="24" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 1v24M2 17l9 9 9-9" stroke="currentColor" strokeWidth="1.6" fill="none" /></svg>
           </a>
         )}

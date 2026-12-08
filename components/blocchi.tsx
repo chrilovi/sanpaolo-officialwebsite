@@ -54,9 +54,9 @@ export function Testata({ occhiello, titolo, children }: { occhiello: string; ti
   );
 }
 
-/** Sottotitolo delle testate: Montserrat Light */
+/** Sottotitolo delle testate: una frase in minuscolo, come le didascalie dei post */
 export function Sottotitolo({ children }: { children: ReactNode }) {
-  return <p className="max-w-[560px] text-[13px] font-normal leading-relaxed tracking-[.1em] text-white/90 uppercase md:text-[15px] md:font-light md:tracking-[.12em]">{children}</p>;
+  return <p className="max-w-[560px] text-[15px] font-normal leading-normal text-white/90 md:text-lg">{children}</p>;
 }
 
 /** Titolo di sezione con link testuale a destra */
@@ -65,7 +65,7 @@ export function TitoloSezione({ titolo, link, href, className = "" }: { titolo: 
     <div data-rivela className={`flex items-end justify-between gap-3 ${className}`}>
       <h2 className="titolo sfumato text-[46px] md:text-[72px]">{titolo}</h2>
       {link && href && (
-        <Link href={href} className="link-oro pb-1.5 md:text-xs">
+        <Link href={href} className="link-oro pb-1.5 md:text-[13px]">
           {link} →
         </Link>
       )}

@@ -12,7 +12,7 @@ export function Classifica({ completa = false, dati = classifica }: { completa?:
   return (
     <div className="flex flex-col gap-4">
       <div role="table" aria-label={`Classifica ${dati.girone}`} className="flex flex-col bg-notte/55 text-[13px] md:text-[15px]">
-        <div role="row" className={`grid ${colonne} gap-1.5 py-2.5 md:gap-2 pr-2.5 text-[10px] font-bold tracking-[.1em] text-white/55 md:text-[11px]`}>
+        <div role="row" className={`grid ${colonne} gap-1.5 py-2.5 md:gap-2 pr-2.5 text-[11px] font-semibold tracking-[.1em] text-white/75 md:text-xs`}>
           <span />
           <span role="columnheader">#</span>
           <span role="columnheader">SQUADRA</span>
@@ -72,7 +72,7 @@ export function Classifica({ completa = false, dati = classifica }: { completa?:
         })}
       </div>
       {(dati.zone.promozione.length > 0 || dati.zone.playoff.length > 0) && (
-        <p className="flex flex-col gap-2.5 text-[13px] text-white/75">
+        <p className="flex flex-col gap-2.5 text-[13px] font-normal text-white/82 md:text-sm">
           {dati.zone.promozione.length > 0 && <span className="flex items-center gap-2.5"><span className="h-3 w-[3px] bg-promo" />Promozione in Seconda Categoria</span>}
           {dati.zone.playoff.length > 0 && <span className="flex items-center gap-2.5"><span className="h-3 w-[3px] bg-playoff" />Playoff</span>}
         </p>

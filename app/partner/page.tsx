@@ -19,7 +19,7 @@ export default function PaginaPartner() {
                 <span className="flex h-28 items-center justify-center text-[13px] md:h-40 md:text-[19px]">
                   <LogoPartner p={p} className="opacity-95 transition-opacity duration-300 group-hover:opacity-100" />
                 </span>
-                <span className="text-center text-xs font-light leading-snug text-white/70 md:text-sm">{p.nome}</span>
+                <span className="text-center text-[13px] font-normal leading-snug text-white/82 md:text-sm">{p.nome}</span>
               </>
             );
             return p.url ? (

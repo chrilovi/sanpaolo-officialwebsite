@@ -79,12 +79,12 @@ export function SchedaPartita({ p, ordine = 0, className = "w-[260px] shrink-0 m
         <RigaSquadra id={p.casa} gol={p.gol?.[0]} s={s} />
         <RigaSquadra id={p.ospite} gol={p.gol?.[1]} s={s} />
       </span>
-      <span className={`flex items-center justify-between gap-2 border-t pt-3 text-[11px] font-light tracking-[.04em] ${s.linea}`}>
+      <span className={`flex items-center justify-between gap-2 border-t pt-3 text-[12.5px] font-normal md:text-[13px] ${s.linea}`}>
         <span className="flex min-w-0 items-center gap-1.5">
           <IconaPin className={`shrink-0 ${s.pin}`} />
           <span className="truncate">{p.campo.nome}</span>
         </span>
-        <span className={`text-[10px] font-bold uppercase tracking-[.16em] whitespace-nowrap ${s.azione}`}>{azione}</span>
+        <span className={`text-[11px] font-bold uppercase tracking-[.12em] whitespace-nowrap md:text-xs ${s.azione}`}>{azione}</span>
       </span>
     </Link>
   );

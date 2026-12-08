@@ -24,7 +24,7 @@ export function SchedeClassifica({ schede }: { schede: { nome: string; nota: str
         ))}
       </div>
       <div key={attiva} role="tabpanel" className="flex flex-col gap-4">
-        <p className="etichetta">{s.nota}</p>
+        <p className="didascalia">{s.nota}</p>
         {s.contenuto}
       </div>
     </>

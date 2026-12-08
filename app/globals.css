@@ -7,7 +7,8 @@
    - .titolo + .sfumato  Vanguard con la sfumatura gialla di Figma: titoli di pagina e di sezione
    - .cifra              Montserrat Bold: punteggi, numeri di maglia, date grandi
    - .squadra            Zolina: solo i nomi delle squadre
-   - testo               Montserrat Light; etichette e link in Montserrat SemiBold maiuscolo */
+   - testo               Montserrat Light; etichette e link in Montserrat SemiBold maiuscolo;
+     le frasi sotto i titoli (.didascalia) in minuscolo, mai sotto i 14px */
 @theme inline {
   --color-navy: #04123a;
   --color-notte: #020b26;
@@ -95,18 +96,31 @@ body {
     height: 1px;
     background: currentColor;
   }
+  /* Etichetta: il dato breve dentro schede e tabelle (giornata, data, ruolo). Mai sotto gli 11px */
   .etichetta {
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 600;
     line-height: 1.4;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgb(255 255 255 / 0.62);
+    color: rgb(255 255 255 / 0.8);
+  }
+  /* Didascalia: la frase sotto un titolo o una foto. Minuscola, come le didascalie dei post */
+  .didascalia {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgb(255 255 255 / 0.82);
+    text-wrap: pretty;
+  }
+  @media (min-width: 768px) {
+    .etichetta { font-size: 12px; }
+    .didascalia { font-size: 16px; }
   }
   .link-oro {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.12em;
     color: var(--color-oro);
     white-space: nowrap;
     text-transform: uppercase;

@@ -45,7 +45,7 @@ export function PiePagina() {
             )}
           </div>
         </div>
-        <div className="flex flex-wrap justify-between gap-3 border-t border-white/10 pt-5 text-[11px] text-white/55 md:text-xs">
+        <div className="flex flex-wrap justify-between gap-3 border-t border-white/10 pt-5 text-xs font-normal text-white/70 md:text-[13px]">
           <span>© {new Date().getFullYear()} ASD Atletico San Paolo</span>
           {credito && (
             <a href={credito.url} className="text-white/80 hover:text-oro">
