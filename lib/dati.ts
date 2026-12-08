@@ -51,6 +51,9 @@ export function iniziali(nome: string) {
 }
 
 export const partite = (partiteJson as Partita[]).slice().sort((a, b) => a.data.localeCompare(b.data));
+/** Foto della hero della home (2560 px); fanno da riserva anche per le partite senza foto */
+export const FOTO_HERO = ["/img/foto/hero-1.jpg", "/img/foto/hero-2.jpg", "/img/foto/hero-3.jpg", "/img/foto/hero-4.jpg", "/img/foto/hero-5.jpg"];
+
 export const giocate = partite.filter((p) => p.gol !== null);
 export const prossima = partite.find((p) => p.gol === null) ?? null;
 export const daGiocare = partite.filter((p) => p.gol === null);

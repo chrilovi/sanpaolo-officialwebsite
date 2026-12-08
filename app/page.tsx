@@ -8,10 +8,8 @@ import { NastroPartner } from "@/components/Partner";
 import { SchedaPartita } from "@/components/partite";
 import { Stemma } from "@/components/Stemma";
 import { galleriaPartita } from "@/lib/drive";
-import { classifica, fmt, giocate, partner, perCalendario, prossima, rosa, squadra, ultimaConFoto } from "@/lib/dati";
+import { FOTO_HERO, classifica, fmt, giocate, partner, perCalendario, prossima, rosa, squadra, ultimaConFoto } from "@/lib/dati";
 
-// Foto in alta risoluzione del fotografo (2560 px)
-const DIAPOSITIVE = ["/img/foto/hero-1.jpg", "/img/foto/hero-2.jpg", "/img/foto/hero-3.jpg", "/img/foto/hero-4.jpg", "/img/foto/hero-5.jpg"];
 
 export default async function Home() {
   const casa = prossima ? squadra(prossima.casa) : null;
@@ -33,7 +31,7 @@ export default async function Home() {
       {/* Hero a tutto schermo: prossima partita su foto che si alternano */}
       <section aria-label="Prossima partita" className="relative isolate flex h-[100lvh] min-h-[600px] flex-col justify-end">
         <div aria-hidden="true" className="absolute inset-0 -z-20 overflow-hidden">
-          {DIAPOSITIVE.map((src, i) => (
+          {FOTO_HERO.map((src, i) => (
             <div key={src} className="diapositiva absolute inset-0" style={{ animationDelay: `${i * 6}s` }}>
               <Image src={src} alt="" fill priority={i === 0} quality={85} sizes="100vw" className="object-cover object-[center_35%]" />
             </div>

@@ -2,38 +2,20 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Banner, Contenitore, Sottotitolo } from "@/components/blocchi";
 import { Classifica } from "@/components/Classifica";
-import { RigaPartita, SchedaPartita } from "@/components/partite";
-import { classifica, daGiocare, giocate, type Partita } from "@/lib/dati";
+import { SchedaPartita } from "@/components/partite";
+import { classifica, partite } from "@/lib/dati";
 import { SchedePartite } from "./SchedePartite";
 
 export const metadata: Metadata = { title: "Partite", description: "Calendario, risultati e classifica dell’ASD Atletico San Paolo." };
 
-/** Telefono: elenco con la data grande. PC: griglia di schede, tre per riga */
-function Gruppo({ titolo, partite }: { titolo: string; partite: Partita[] }) {
-  if (!partite.length) return null;
-  return (
-    <section aria-label={titolo} className="flex flex-col gap-4 md:gap-6">
-      <h2 data-rivela className="etichetta">{titolo}</h2>
-      <div className="flex flex-col md:hidden">
-        {partite.map((p) => (
-          <RigaPartita key={p.slug} p={p} />
-        ))}
-      </div>
-      <div className="hidden gap-4 md:grid md:grid-cols-2 lg:grid-cols-3">
-        {partite.map((p, i) => (
-          <SchedaPartita key={p.slug} p={p} ordine={i % 3} />
-        ))}
-      </div>
-    </section>
-  );
-}
-
 export default function PaginaPartite() {
   const calendario = (
-    <div className="flex flex-col gap-12 md:gap-16">
-      <Gruppo titolo="Da giocare" partite={daGiocare} />
-      <Gruppo titolo="Risultati" partite={giocate.slice().reverse()} />
-    </div>
+    // tutte le partite in ordine: giocate (gialle), la prossima (blu), poi quelle da giocare (contorno)
+    <section aria-label="Calendario" className="grid gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
+      {partite.map((p, i) => (
+        <SchedaPartita key={p.slug} p={p} ordine={i % 3} className="w-full" />
+      ))}
+    </section>
   );
   const tabella = (
     <section aria-label="Classifica" className="flex flex-col gap-4 md:gap-6">

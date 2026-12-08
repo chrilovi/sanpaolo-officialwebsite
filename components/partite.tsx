@@ -3,74 +3,88 @@ import { fmt, mappa, prossima, squadra, type Partita } from "@/lib/dati";
 import { Stemma } from "./Stemma";
 import { IconaPin } from "./icone";
 
+/**
+ * Tre aspetti per le schede del calendario:
+ * - giocata: piena, gialla, col risultato
+ * - prossima: piena, blu, con giorno e ora in giallo
+ * - da giocare: solo contorno
+ */
+type Stato = "giocata" | "prossima" | "futura";
+const stato = (p: Partita): Stato => (p.gol ? "giocata" : prossima?.slug === p.slug ? "prossima" : "futura");
+
+const STILE: Record<Stato, { scheda: string; etichetta: string; testo: string; gol: string; linea: string; pin: string; azione: string }> = {
+  giocata: {
+    scheda: "border-oro bg-oro text-navy hover:bg-[#ffd23d]",
+    etichetta: "!text-navy/70",
+    testo: "text-navy",
+    gol: "text-navy",
+    linea: "border-navy/15 text-navy/75",
+    pin: "text-navy",
+    azione: "text-navy",
+  },
+  prossima: {
+    scheda: "border-royal bg-royal shadow-[0_18px_50px_rgb(0_71_217/.35)] hover:bg-[#0a52ea]",
+    etichetta: "!text-oro",
+    testo: "text-white",
+    gol: "text-oro",
+    linea: "border-white/20 text-white/90",
+    pin: "text-oro",
+    azione: "text-oro",
+  },
+  futura: {
+    scheda: "border-white/18 bg-navy/40 hover:border-white/40",
+    etichetta: "",
+    testo: "text-white",
+    gol: "text-oro",
+    linea: "border-white/10 text-white/75",
+    pin: "text-oro",
+    azione: "text-oro",
+  },
+};
+
 function href(p: Partita) {
   return p.gol ? `/partite/${p.slug}` : mappa(p.campo.nome, p.campo.citta);
 }
-
-function RigaSquadra({ id, gol, grande = false }: { id: string; gol: number | null | undefined; grande?: boolean }) {
-  const s = squadra(id);
-  return (
-    <span className="flex items-center gap-2.5">
-      <Stemma squadra={s} />
-      <span className={`squadra flex-1 pt-0.5 ${grande ? "text-sm md:text-base" : "text-[13px] md:text-[15px]"}`}>{s.nome}</span>
-      <span className={`cifra text-oro ${grande ? "text-[26px] md:text-[30px]" : "text-2xl md:text-[28px]"}`}>{gol ?? ""}</span>
-    </span>
-  );
-}
-
-function RigaCampo({ p }: { p: Partita }) {
-  const azione = p.gol ? (p.video?.length ? "Video →" : p.drive || p.galleria?.length ? "Foto →" : "") : "Mappa →";
-  return (
-    <span className="flex items-center justify-between gap-2 border-t border-white/10 pt-3 text-[11px] font-light tracking-[.04em] text-white/80">
-      <span className="flex min-w-0 items-center gap-1.5">
-        <IconaPin className="shrink-0" />
-        <span className="truncate">{p.campo.nome}</span>
-      </span>
-      {azione && <span className="link-oro text-[10px]">{azione}</span>}
-    </span>
-  );
-}
-
 const esterno = (p: Partita) => (p.gol ? {} : { target: "_blank", rel: "noreferrer" });
 
-/** Scheda del calendario in home: scorre di lato sul telefono, griglia su desktop */
-export function SchedaPartita({ p, ordine = 0 }: { p: Partita; ordine?: number }) {
-  const ePross = prossima?.slug === p.slug;
+function RigaSquadra({ id, gol, s }: { id: string; gol: number | null | undefined; s: (typeof STILE)[Stato] }) {
+  const sq = squadra(id);
+  return (
+    <span className="flex items-center gap-2.5">
+      <Stemma squadra={sq} />
+      <span className={`squadra flex-1 pt-0.5 text-[13px] md:text-[15px] ${s.testo}`}>{sq.nome}</span>
+      <span className={`cifra text-2xl md:text-[28px] ${s.gol}`}>{gol ?? ""}</span>
+    </span>
+  );
+}
+
+/** Scheda del calendario: in home scorre di lato sul telefono; nella pagina Partite è in griglia */
+export function SchedaPartita({ p, ordine = 0, className = "w-[260px] shrink-0 md:w-auto" }: { p: Partita; ordine?: number; className?: string }) {
+  const st = stato(p);
+  const s = STILE[st];
+  const azione = p.gol ? (p.video?.length ? "Video →" : p.drive || p.galleria?.length ? "Foto →" : "Risultato →") : "Mappa →";
   return (
     <Link
       href={href(p)}
       {...esterno(p)}
       data-rivela
       style={{ "--r": ordine } as React.CSSProperties}
-      className={`flex w-[260px] shrink-0 flex-col gap-4 border p-4 transition-colors md:w-auto md:p-6 ${ePross ? "border-oro bg-oro/10" : "border-white/16 bg-navy/55 hover:border-white/35"}`}
+      className={`flex flex-col gap-4 border p-4 transition-colors md:p-6 ${s.scheda} ${className}`}
     >
       <span className="flex justify-between gap-2">
-        <span className={`etichetta ${ePross ? "text-oro" : ""}`}>{ePross ? "Prossima" : `${p.giornata}ª giornata`}</span>
-        <span className={`etichetta ${ePross ? "text-oro" : ""}`}>{ePross ? `${fmt.settimana(p.data)} ${fmt.breve(p.data)} | ${fmt.ora(p.data)}` : fmt.breve(p.data)}</span>
+        <span className={`etichetta ${s.etichetta}`}>{st === "prossima" ? "Prossima" : `${p.giornata}ª giornata`}</span>
+        <span className={`etichetta ${s.etichetta}`}>{st === "giocata" ? fmt.breve(p.data) : `${fmt.settimana(p.data)} ${fmt.breve(p.data)} | ${fmt.ora(p.data)}`}</span>
       </span>
       <span className="flex flex-col gap-2.5">
-        <RigaSquadra id={p.casa} gol={p.gol?.[0]} />
-        <RigaSquadra id={p.ospite} gol={p.gol?.[1]} />
+        <RigaSquadra id={p.casa} gol={p.gol?.[0]} s={s} />
+        <RigaSquadra id={p.ospite} gol={p.gol?.[1]} s={s} />
       </span>
-      <RigaCampo p={p} />
-    </Link>
-  );
-}
-
-/** Riga del calendario completo, con la data grande a sinistra */
-export function RigaPartita({ p }: { p: Partita }) {
-  const ePross = prossima?.slug === p.slug;
-  return (
-    <Link href={href(p)} {...esterno(p)} data-rivela className="grid grid-cols-[48px_1fr] gap-4 border-b border-white/10 py-5">
-      <span className="flex flex-col items-center gap-1.5 pt-0.5">
-        <span className={`cifra text-[32px] ${ePross ? "text-oro" : ""}`}>{fmt.giorno(p.data)}</span>
-        <span className="etichetta">{fmt.mese(p.data)}</span>
-      </span>
-      <span className="flex min-w-0 flex-col gap-3">
-        <span className={`etichetta ${ePross ? "text-oro" : ""}`}>{ePross ? `Prossima | ${fmt.settimana(p.data)} ${fmt.ora(p.data)}` : p.gol ? `${p.giornata}ª giornata` : `${p.giornata}ª giornata | ${fmt.settimana(p.data)} ${fmt.ora(p.data)}`}</span>
-        <RigaSquadra id={p.casa} gol={p.gol?.[0]} grande />
-        <RigaSquadra id={p.ospite} gol={p.gol?.[1]} grande />
-        <RigaCampo p={p} />
+      <span className={`flex items-center justify-between gap-2 border-t pt-3 text-[11px] font-light tracking-[.04em] ${s.linea}`}>
+        <span className="flex min-w-0 items-center gap-1.5">
+          <IconaPin className={`shrink-0 ${s.pin}`} />
+          <span className="truncate">{p.campo.nome}</span>
+        </span>
+        <span className={`text-[10px] font-bold uppercase tracking-[.16em] whitespace-nowrap ${s.azione}`}>{azione}</span>
       </span>
     </Link>
   );
