@@ -1,36 +1,23 @@
-type Props = { className?: string; size?: number };
-
-/** La freccia dei post: in alto a destra, piena */
-export function IconaSu({ className = "", size = 13 }: Props) {
+export function IconaPin({ className = "" }: { className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 14 14" aria-hidden="true" className={className}>
-      <path d="M3 1h10v10h-2.6V5.4L2.8 13 1 11.2 8.6 3.6H3z" fill="currentColor" />
+    <svg width="9" height="12" viewBox="0 0 9 12" aria-hidden="true" className={className}>
+      <path d="M4.5 0A4.5 4.5 0 0 0 0 4.5C0 8 4.5 12 4.5 12S9 8 9 4.5A4.5 4.5 0 0 0 4.5 0Zm0 6.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Z" fill="currentColor" />
     </svg>
   );
 }
 
-/** In casa: la casetta del post "Calendario" */
-export function IconaCasa({ className = "", size = 14 }: Props) {
+export function IconaMenu() {
   return (
-    <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" className={className}>
-      <path d="M8 1.2 1 7.4h2V14.5h3.8v-4.2h2.4v4.2H13V7.4h2z" fill="currentColor" />
+    <svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true">
+      <path d="M0 1h20M6 6h14M0 11h20" stroke="currentColor" strokeWidth="1.6" />
     </svg>
   );
 }
 
-/** In trasferta: l'aereo del post "Calendario" */
-export function IconaAereo({ className = "", size = 14 }: Props) {
+export function IconaChiudi() {
   return (
-    <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" className={className}>
-      <path d="M15.2.8c-.9-.9-2.6-.3-3.6.7L9.3 3.8 2.2 2 .9 3.3l5.6 3.3-2.3 2.6-2.3-.4-.9.9 2.8 1.5 1.5 2.8.9-.9-.4-2.3 2.6-2.3 3.3 5.6 1.3-1.3-1.8-7.1 2.3-2.3c1-1 1.6-2.7.7-3.6z" fill="currentColor" />
-    </svg>
-  );
-}
-
-export function IconaChiudi({ className = "", size = 18 }: Props) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" className={className}>
-      <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" strokeWidth="2" />
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" strokeWidth="1.6" />
     </svg>
   );
 }
@@ -38,7 +25,15 @@ export function IconaChiudi({ className = "", size = 18 }: Props) {
 export function IconaFreccia({ verso = "destra" }: { verso?: "destra" | "sinistra" }) {
   return (
     <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true" className={verso === "sinistra" ? "rotate-180" : ""}>
-      <path d="M11 1l6 6-6 6M17 7H1" stroke="currentColor" strokeWidth="1.8" fill="none" />
+      <path d="M11 1l6 6-6 6M17 7H1" stroke="currentColor" strokeWidth="1.6" fill="none" />
+    </svg>
+  );
+}
+
+export function IconaCalendario({ className = "" }: { className?: string }) {
+  return (
+    <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true" className={className}>
+      <path d="M1.5 3h10v8.5h-10zM1.5 5.5h10M4 1.5V4M9 1.5V4" fill="none" stroke="currentColor" strokeWidth="1.4" />
     </svg>
   );
 }

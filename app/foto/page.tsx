@@ -21,41 +21,44 @@ export default async function PaginaFoto() {
 
   return (
     <>
-      <Testata righe={["Dal", "campo"]} sinistra="Le foto delle partite" />
+      <Testata occhiello="Stagione 2026/2027" titolo="Foto" />
       <Contenitore className="pb-20 md:pb-32">
         {gallerie.length > 0 ? (
-          <ul className="grid gap-8 md:grid-cols-2 md:gap-x-6 md:gap-y-12">
+          <section aria-label="Gallerie" className="grid gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
             {gallerie.map(({ p, foto, copertina }, i) => {
               const cop = copertina ?? foto[0].src;
               return (
-                <li key={p.slug}>
-                  <Link href={`/partite/${p.slug}#galleria`} className="group flex flex-col gap-3">
-                    <span className="relative block aspect-[3/2] overflow-hidden rounded-lg bg-blu">
-                      {cop.startsWith("https://") ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={cop} alt="" loading={i < 2 ? "eager" : "lazy"} referrerPolicy="no-referrer" className="absolute inset-0 size-full object-cover" />
-                      ) : (
-                        <Image src={cop} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-                      )}
-                    </span>
-                    <span className="flex items-start justify-between gap-4">
-                      <span className="flex flex-col gap-1">
-                        <span className="squadra text-[18px] group-hover:text-oro md:text-[21px]">
-                          {squadra(p.casa).breve} {p.gol?.[0]}-{p.gol?.[1]} {squadra(p.ospite).breve}
-                        </span>
-                        <span className="didascalia">
-                          {turno(p)} | {fmt.breve(p.data)}
-                        </span>
+                <Link
+                  key={p.slug}
+                  href={`/partite/${p.slug}#galleria`}
+                  data-rivela
+                  style={{ "--r": i % 3 } as React.CSSProperties}
+                  className="group relative block aspect-[4/3] overflow-hidden bg-carta"
+                >
+                  {cop.startsWith("https://") ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={cop} alt="" loading={i < 2 ? "eager" : "lazy"} className="absolute inset-0 size-full object-cover" />
+                  ) : (
+                    <Image src={cop} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover" />
+                  )}
+                  <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgb(4_18_58/.92))]" />
+                  <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 md:p-5">
+                    <span className="flex flex-col gap-1.5">
+                      <span className="etichetta !text-white/80">
+                        {turno(p)} | {fmt.breve(p.data)}
                       </span>
-                      <span className="cifra shrink-0 pt-0.5 text-[17px]">{foto.length} foto</span>
+                      <span className="squadra text-[17px] leading-tight md:text-[19px]">
+                        {squadra(p.casa).breve} {p.gol?.[0]}-{p.gol?.[1]} {squadra(p.ospite).breve}
+                      </span>
                     </span>
-                  </Link>
-                </li>
+                    <span className="etichetta shrink-0 !text-oro">{foto.length} foto</span>
+                  </span>
+                </Link>
               );
             })}
-          </ul>
+          </section>
         ) : (
-          <p className="max-w-[46ch]">Le foto delle partite arrivano qui appena il fotografo le carica.</p>
+          <p className="text-[15px] font-light text-white/85">Le foto delle partite arrivano qui appena il fotografo le carica.</p>
         )}
       </Contenitore>
     </>

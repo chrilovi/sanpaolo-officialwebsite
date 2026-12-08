@@ -67,6 +67,9 @@ export const partite = (partiteJson as Partita[])
     fotografo: compilato(p.fotografo),
   }))
   .sort((a, b) => a.data.localeCompare(b.data));
+/** Foto della hero della home (2560 px); fanno da riserva anche per le partite senza foto */
+export const FOTO_HERO = ["/img/foto/hero-1.jpg", "/img/foto/hero-2.jpg", "/img/foto/hero-3.jpg", "/img/foto/hero-4.jpg", "/img/foto/hero-5.jpg"];
+
 /** Etichetta breve della partita: "3ª giornata" per il campionato, il nome della coppa per le coppe */
 export const turno = (p: Partita) => (p.competizione ? p.competizione : `${p.giornata}ª giornata`);
 
@@ -76,25 +79,6 @@ export const daGiocare = partite.filter((p) => p.gol === null);
 /** Prossima partita in testa, poi i risultati dal più recente */
 export const perCalendario = [...(prossima ? [prossima] : []), ...giocate.slice().reverse()];
 export const ultimaConFoto = giocate.slice().reverse().find((p) => p.drive || p.galleria?.length) ?? null;
-
-/** Giochiamo in casa? E contro chi */
-export const inCasa = (p: Partita) => p.casa === NOI;
-export const avversaria = (p: Partita) => squadra(inCasa(p) ? p.ospite : p.casa);
-/** La prossima allo Scatà */
-export const prossimaInCasa = daGiocare.find(inCasa) ?? null;
-/** Esito visto da noi: V, N o P */
-export function esito(p: Partita) {
-  if (!p.gol) return null;
-  const [nostri, loro] = inCasa(p) ? p.gol : [p.gol[1], p.gol[0]];
-  return nostri > loro ? "V" : nostri < loro ? "P" : "N";
-}
-
-/**
- * Vanguard CF in versione demo ha solo lettere senza accento, cifre (tranne il 4) e , . : ; ?
- * I testi che arrivano dai dati passano di qui prima di finire in un titolo: se non si possono
- * scrivere, torna null e si usa un testo di riserva.
- */
-export const perTitolo = (s: string) => (/^[A-Za-z0-35-9 ,.:;?]+$/.test(s) ? s.toUpperCase() : null);
 
 export function partita(slug: string) {
   return partite.find((p) => p.slug === slug) ?? null;
@@ -115,15 +99,6 @@ export const fmt = {
   giorno: (iso: string) => d(iso).toLocaleDateString("it-IT", { day: "2-digit", timeZone: TZ }),
   mese: (iso: string) => d(iso).toLocaleDateString("it-IT", { month: "short", timeZone: TZ }).replace(".", "").toUpperCase(),
   settimana: (iso: string) => d(iso).toLocaleDateString("it-IT", { weekday: "short", timeZone: TZ }).replace(".", "").toUpperCase(),
-  /** "domenica 20 dicembre" */
-  giornoTesto: (iso: string) => d(iso).toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long", timeZone: TZ }),
-  /** "Dicembre 2026" */
-  meseAnno: (iso: string) => {
-    const t = d(iso).toLocaleDateString("it-IT", { month: "long", year: "numeric", timeZone: TZ });
-    return t[0].toUpperCase() + t.slice(1);
-  },
-  /** chiave del mese, per raggruppare: "2026-12" */
-  chiaveMese: (iso: string) => d(iso).toLocaleDateString("sv-SE", { year: "numeric", month: "2-digit", timeZone: TZ }).slice(0, 7),
 };
 
 export function mappa(nome: string, citta: string) {
@@ -143,8 +118,7 @@ export function zona(pos: number, dati: DatiClassifica = classifica) {
 }
 
 export type Ruolo = "portiere" | "difensore" | "centrocampista" | "attaccante";
-/** foto: ritratto scontornato (webp trasparente, 4:5) in public/img/rosa/ */
-export type Giocatore = { numero: number | null; nome?: string | null; cognome: string; ruolo: Ruolo; foto: string | null };
+export type Giocatore = { numero: number | null; cognome: string; ruolo: Ruolo; foto: string | null };
 const rosaDati = rosaJson as { allenatore: string; giocatori: Giocatore[]; staff: { nome: string; ruolo: string }[] };
 /** Rosa senza i giocatori e lo staff ancora da compilare */
 export const rosa = {

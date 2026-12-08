@@ -1,36 +1,23 @@
 {
   "allenatore": "Antonino Cannamela",
   "giocatori": [
-    {"numero": 1, "nome": "Federico", "cognome": "Bazzano", "ruolo": "portiere", "foto": "/img/rosa/1-bazzano.webp"},
-    {"numero": 99, "nome": "Rosario", "cognome": "Sudano", "ruolo": "portiere", "foto": "/img/rosa/99-sudano.webp"},
-    {"numero": null, "nome": null, "cognome": "Serino", "ruolo": "portiere", "foto": null},
-    {"numero": 2, "nome": "Concetto", "cognome": "Caccamo", "ruolo": "difensore", "foto": "/img/rosa/2-caccamo.webp"},
-    {"numero": 3, "nome": "Salvo", "cognome": "Amenta", "ruolo": "difensore", "foto": "/img/rosa/3-amenta.webp"},
-    {"numero": 4, "nome": "Dario", "cognome": "Vasques", "ruolo": "difensore", "foto": null},
-    {"numero": 6, "nome": "Giuseppe", "cognome": "Amore", "ruolo": "difensore", "foto": "/img/rosa/6-amore.webp"},
-    {"numero": 12, "nome": "Fabrizio", "cognome": "Romano", "ruolo": "difensore", "foto": "/img/rosa/12-romano.webp"},
-    {"numero": 13, "nome": "Alessandro", "cognome": "Buonconsiglio", "ruolo": "difensore", "foto": "/img/rosa/13-buonconsiglio.webp"},
-    {"numero": 23, "nome": "Giorgio", "cognome": "Partesano", "ruolo": "difensore", "foto": "/img/rosa/23-partesano.webp"},
-    {"numero": 32, "nome": "Giuseppe", "cognome": "Salamone", "ruolo": "difensore", "foto": "/img/rosa/32-salamone.webp"},
-    {"numero": 8, "nome": "Salvo", "cognome": "Carrabino", "ruolo": "centrocampista", "foto": "/img/rosa/8-carrabino-s.webp"},
-    {"numero": 20, "nome": "Giorgio", "cognome": "Leone", "ruolo": "centrocampista", "foto": "/img/rosa/20-leone-g.webp"},
-    {"numero": 21, "nome": "Lorenzo", "cognome": "Latina", "ruolo": "centrocampista", "foto": "/img/rosa/21-latina.webp"},
-    {"numero": 22, "nome": "Giovanni", "cognome": "Floriddia", "ruolo": "centrocampista", "foto": "/img/rosa/22-floriddia.webp"},
-    {"numero": 27, "nome": "Paolo", "cognome": "Leone", "ruolo": "centrocampista", "foto": "/img/rosa/27-leone-p.webp"},
-    {"numero": 7, "nome": "Paolo", "cognome": "Serrantino", "ruolo": "attaccante", "foto": "/img/rosa/7-serrantino.webp"},
-    {"numero": 9, "nome": "Matteo", "cognome": "Garofalo", "ruolo": "attaccante", "foto": "/img/rosa/9-garofalo.webp"},
-    {"numero": 10, "nome": "Giovanni", "cognome": "Guardo", "ruolo": "attaccante", "foto": null},
-    {"numero": 11, "nome": "Giuseppe", "cognome": "Carrubba", "ruolo": "attaccante", "foto": "/img/rosa/11-carrubba.webp"},
-    {"numero": 15, "nome": "Seby", "cognome": "Greco", "ruolo": "attaccante", "foto": "/img/rosa/15-greco.webp"},
-    {"numero": 17, "nome": "Aleandro", "cognome": "Carrabino", "ruolo": "attaccante", "foto": "/img/rosa/17-carrabino-a.webp"},
-    {"numero": 18, "nome": "Alessandro", "cognome": "Fichera", "ruolo": "attaccante", "foto": "/img/rosa/18-fichera.webp"},
-    {"numero": null, "nome": null, "cognome": "Carpinteri", "ruolo": "attaccante", "foto": null},
-    {"numero": null, "nome": null, "cognome": "Gozzo", "ruolo": "attaccante", "foto": null}
+    { "numero": 12, "cognome": "Romano", "ruolo": "portiere", "foto": "/img/rosa/p1.jpg" },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "portiere", "foto": null },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "difensore", "foto": "/img/rosa/p2.jpg" },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "difensore", "foto": null },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "difensore", "foto": null },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "difensore", "foto": null },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "centrocampista", "foto": "/img/rosa/p3.jpg" },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "centrocampista", "foto": null },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "centrocampista", "foto": null },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "centrocampista", "foto": null },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "attaccante", "foto": "/img/rosa/p4.jpg" },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "attaccante", "foto": null },
+    { "numero": null, "cognome": "[Cognome]", "ruolo": "attaccante", "foto": null }
   ],
   "staff": [
-    {"nome": "Antonino Cannamela", "ruolo": "Allenatore"},
-    {"nome": "Marco Torcasso", "ruolo": "Allenatore in seconda"},
-    {"nome": "Angelo Guardo", "ruolo": "Team manager"},
-    {"nome": "Rosario Amico", "ruolo": "Direttore sportivo"}
+    { "nome": "Antonino Cannamela", "ruolo": "Allenatore" },
+    { "nome": "[Nome Cognome]", "ruolo": "[Ruolo]" },
+    { "nome": "[Nome Cognome]", "ruolo": "[Ruolo]" }
   ]
 }

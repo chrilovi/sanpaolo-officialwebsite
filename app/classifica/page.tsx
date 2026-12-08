@@ -11,27 +11,25 @@ export default function PaginaClassifica() {
   const primaTrofeo = partite.find((p) => p.competizione && !p.gol);
   return (
     <>
-      <Testata righe={["La", "classifica"]} sinistra={classifica.girone} />
+      <Testata occhiello="Stagione 2026/2027" titolo="Classifica" />
       <Contenitore className="pb-20 md:pb-32">
-        <div className="md:max-w-[860px]">
         <SchedeClassifica
           schede={[
             {
               nome: "Terza Categoria",
-              nota: `Girone A | Dopo la ${classifica.dopoGiornata}ª giornata`,
+              nota: `Girone A, dopo la ${classifica.dopoGiornata}ª giornata`,
               contenuto: <Classifica completa dati={classifica} />,
             },
             {
-              nome: "Trofeo delle Province",
+              nome: "Trofeo",
               nota:
                 classificaTrofeo.dopoGiornata > 0
-                  ? `Fase a gironi | Dopo la ${classificaTrofeo.dopoGiornata}ª giornata`
-                  : `Fase a gironi${primaTrofeo ? ` | Si parte ${fmt.giornoTesto(primaTrofeo.data)}` : ""}`,
+                  ? `Trofeo delle Province, dopo la ${classificaTrofeo.dopoGiornata}ª giornata`
+                  : `Trofeo delle Province, fase a gironi${primaTrofeo ? `. Si parte ${fmt.giornoLungo(primaTrofeo.data).toLowerCase()}` : ""}`,
               contenuto: <Classifica completa dati={classificaTrofeo} />,
             },
           ]}
         />
-        </div>
       </Contenitore>
     </>
   );

@@ -1,9 +1,8 @@
-/** Le pagine del sito, nell'ordine del menu. "anche" = percorsi che tengono accesa la voce (es. la scheda di una partita) */
-export const VOCI: { href: string; nome: string; anche?: string[] }[] = [
-  { href: "/", nome: "Home" },
-  { href: "/calendario", nome: "Calendario", anche: ["/partite/"] },
-  { href: "/classifica", nome: "Classifica" },
-  { href: "/squadra", nome: "Squadra" },
-  { href: "/foto", nome: "Foto" },
-  { href: "/partner", nome: "Partner" },
+export const VOCI = [
+  { href: "/", nome: "Home", descrizione: "La prossima partita" },
+  { href: "/calendario", nome: "Calendario", descrizione: "Partite e risultati", anche: ["/partite/"] },
+  { href: "/classifica", nome: "Classifica", descrizione: "Campionato e Trofeo" },
+  { href: "/squadra", nome: "Squadra", descrizione: "Rosa, staff e organigramma" },
+  { href: "/foto", nome: "Foto", descrizione: "Le gallerie delle partite" },
+  { href: "/partner", nome: "Partner", descrizione: "Chi ci sostiene" },
 ];
