@@ -1,259 +1,337 @@
 @import "tailwindcss";
 
-/* Colori e font del brand. Le classi Tailwind sono mobile-first:
-   gli stili senza prefisso valgono per il telefono, md: e lg: solo per schermi più larghi.
+/* Lo stile viene dai post del club (file Figma, pagina "Brand e template").
+   Le classi Tailwind sono mobile-first: senza prefisso valgono per il telefono, md: e lg: per gli schermi più larghi.
 
-   Gerarchia (come nei post):
-   - .titolo + .sfumato  Vanguard con la sfumatura gialla di Figma: titoli di pagina e di sezione
-   - .cifra              Montserrat Bold: punteggi, numeri di maglia, date grandi
-   - .squadra            Zolina: solo i nomi delle squadre
-   - testo               Montserrat Light; etichette e link in Montserrat SemiBold maiuscolo */
+   Caratteri, come nei post:
+   - .titolo            Vanguard CF: solo titoli. Due trattamenti, .vuoto (contorno) e .pieno (sfumatura gialla),
+                        di solito su due righe sfalsate: è la firma del club ("COMUNICATO / UFFICIALE")
+   - .squadra           Zolina: i nomi delle squadre e dei giocatori
+   - .cifra             Inter Bold Italic giallo: numeri di maglia, risultati, date, punti (come in "Squad Numbers")
+   - .didascalia        Inter chiaro color sabbia: le scritte piccole negli angoli dei post ("Terza Categoria", "2026/2027")
+   - testo              Inter */
 @theme inline {
-  --color-navy: #04123a;
-  --color-notte: #020b26;
-  --color-royal: #0047d9;
+  --color-notte: #040e2c;
+  --color-navy: #081a48;
+  --color-blu: #00288f;
+  --color-campo: #0b3cc0;
   --color-oro: #ffc400;
-  --color-carta: #0a2460;
-  --color-promo: #ffc400;
-  --color-playoff: rgb(255 255 255 / 0.45);
-  --color-cielo: #8fb3ff;
+  --color-sabbia: #dccc93;
+  --color-promo: #3ecf7a;
+  --color-playoff: #86b8ff;
 
-  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-vanguard), "Arial Narrow", sans-serif;
-  --font-squadra: var(--font-zolina), sans-serif;
+  --font-squadra: var(--font-zolina), var(--font-inter), sans-serif;
+}
+
+:root {
+  /* larghezza utile per i titoli che si adattano (vedi .titolo-adatto) */
+  --spazio: calc(100vw - 2.5rem);
 }
 
 html {
-  background: var(--color-notte);
+  background: var(--color-navy);
   color: #fff;
-  font-weight: 300;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   min-height: 100vh;
-  /* Sfondo dei post: macchie di blu royal alternate a destra e sinistra, grana sopra */
-  background:
-    url(/img/grana.png),
-    radial-gradient(90% 900px at 100% 900px, rgb(0 71 217 / 0.55), transparent 70%),
-    radial-gradient(80% 800px at 0% 1900px, rgb(0 71 217 / 0.4), transparent 70%),
-    radial-gradient(100% 900px at 90% 3000px, rgb(0 71 217 / 0.45), transparent 70%),
-    linear-gradient(180deg, #04123a 0%, #03103a 40%, #020b26 100%);
-  background-color: var(--color-notte);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-oro);
+  outline-offset: 3px;
+}
+.su-giallo :focus-visible {
+  outline-color: var(--color-blu);
 }
 
 @layer components {
-  /* Titoli in Vanguard: il font demo non ha le maiuscole accentate né la barra "/" */
+  /* ---------- Titoli ---------- */
   .titolo {
     font-family: var(--font-display);
     font-weight: 800;
     font-style: italic;
     text-transform: uppercase;
-    line-height: 0.9;
+    line-height: 0.88;
   }
-  /* Sfumatura gialla dei titoli in Figma: #FFC400 → #C1AF74 dall'alto in basso */
-  .sfumato {
-    background: linear-gradient(180deg, #ffc400 0%, #c1af74 100%);
+  /* il corsivo sporge a destra e in alto: un po' di margine interno evita che la sfumatura venga tagliata */
+  .pieno,
+  .vuoto {
+    display: block;
+    padding: 0.05em 0.12em 0.03em 0;
+    margin: -0.05em -0.12em -0.03em 0;
+  }
+  .pieno {
+    background: linear-gradient(180deg, #ffc400 18%, #c8b574 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    /* spazio per la pendenza del corsivo e per le lettere alte, così non vengono tagliate */
-    padding: 0.06em 0.14em 0.06em 0;
-    margin: -0.06em -0.14em -0.06em 0;
   }
-  /* Numeri in Montserrat Bold: la versione demo di Vanguard ha il "4" sostituito da un segno,
-     con la licenza si può tornare a var(--font-display) */
-  .cifra {
-    font-family: var(--font-sans);
-    font-weight: 700;
-    line-height: 0.95;
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
+  .vuoto {
+    color: transparent;
+    -webkit-text-stroke: 0.02em var(--color-oro);
   }
+  /* seconda riga spostata a destra, come nei post */
+  .sfalsata {
+    margin-left: 0.5em;
+  }
+  /* titolo che riempie la larghezza disponibile: --em è la larghezza del testo in em, calcolata in lib/titoli.ts */
+  .titolo-adatto {
+    font-size: min(calc(var(--spazio) / var(--em)), var(--max, 9.5rem));
+  }
+  /* su fondo giallo i titoli diventano blu, come nel post del sorteggio */
+  .su-giallo .pieno {
+    background: none;
+    color: var(--color-blu);
+  }
+  .su-giallo .vuoto {
+    -webkit-text-stroke-color: var(--color-blu);
+  }
+
+  /* ---------- Testi ---------- */
   .squadra {
     font-family: var(--font-squadra);
     font-weight: 400;
     text-transform: uppercase;
-    letter-spacing: 0.03em;
-    line-height: 1.15;
+    letter-spacing: 0.02em;
+    line-height: 1.12;
   }
-  /* Occhiello sopra i titoli: giallo, con una linea sottile */
-  .occhiello {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-size: 11px;
-    font-weight: 500;
+  .cifra {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-style: italic;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
     line-height: 1;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
     color: var(--color-oro);
   }
-  .occhiello::before {
-    content: "";
-    width: 28px;
-    height: 1px;
-    background: currentColor;
+  .didascalia {
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--color-sabbia);
   }
-  .etichetta {
-    font-size: 10px;
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: rgb(255 255 255 / 0.62);
-  }
-  .link-oro {
-    font-size: 11px;
+  /* intestazioni di gruppo, come "Portieri" nelle Squad List */
+  .gruppo {
+    font-size: 21px;
     font-weight: 700;
-    letter-spacing: 0.16em;
+    font-style: italic;
+    line-height: 1.2;
     color: var(--color-oro);
-    white-space: nowrap;
-    text-transform: uppercase;
   }
-  .link-oro:hover {
-    color: #ffd84d;
-  }
-  .contorno {
-    color: transparent;
-    -webkit-text-stroke: 1px rgb(255 196 0 / 0.55);
-  }
-  /* Velo leggero sulle foto: scurisce solo in alto (navbar) e in basso (testi), il resto resta com'è */
-  .velo {
-    background: linear-gradient(180deg, rgb(2 11 38 / 0.72) 0%, rgb(2 11 38 / 0.3) 20%, rgb(2 11 38 / 0) 34%, rgb(4 18 58 / 0) 50%, rgb(4 18 58 / 0.5) 78%, #04123a 100%);
-  }
-  .ombra-testo {
-    text-shadow: 0 2px 18px rgb(2 11 38 / 0.45);
-  }
-  /* Slider orizzontali da telefono: partono dalla stessa linea dei titoli,
-     si agganciano a quella linea e scorrono solo di lato */
-  .scorrevole {
-    scrollbar-width: none;
-    scroll-snap-type: x mandatory;
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-x: contain;
-    touch-action: pan-x pan-y;
-    padding-inline: 20px;
-    scroll-padding-inline: 20px;
+  .su-giallo .gruppo,
+  .su-giallo .cifra {
+    color: var(--color-blu);
   }
 
+  /* ---------- Azioni ---------- */
+  .bottone {
+    display: inline-flex;
+    height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 6px;
+    padding: 0 1.1rem;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--color-oro);
+    color: var(--color-blu);
+    transition: background-color 0.15s;
+  }
+  .bottone:hover {
+    background: #ffd54a;
+  }
+  .bottone-vuoto {
+    background: transparent;
+    color: #fff;
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.55);
+  }
+  .bottone-vuoto:hover {
+    background: rgb(255 255 255 / 0.1);
+  }
+  .su-giallo .bottone {
+    background: var(--color-blu);
+    color: #fff;
+  }
+  /* link con la freccia dei post */
+  .link-freccia {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .link-freccia svg {
+    color: var(--color-oro);
+    flex: none;
+    transition: transform 0.15s;
+  }
+  .link-freccia:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .su-giallo .link-freccia,
+  .su-giallo .link-freccia svg {
+    color: var(--color-blu);
+  }
+
+  /* ---------- Righe: partite e classifica, come le barre del post "Classifica" ---------- */
+  .barra {
+    border-radius: 8px;
+    background: rgb(0 40 143 / 0.6);
+  }
+  a.barra {
+    transition: background-color 0.15s;
+  }
+  a.barra:hover {
+    background: rgb(0 40 143 / 0.95);
+  }
+  .barra-nostra {
+    background: rgb(0 40 143 / 0.95);
+    box-shadow: inset 0 0 0 1.5px var(--color-oro);
+  }
+
+  /* ---------- Foto "lavata" di blu, come gli sfondi dei post ---------- */
+  .lavata {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    isolation: isolate;
+    background: #082c93;
+  }
+  .lavata img {
+    mix-blend-mode: luminosity;
+    opacity: 0.42;
+    filter: contrast(1.2);
+  }
+
+  /* ---------- Biglietto: il "Next Match" delle partite in casa ---------- */
+  .biglietto {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--matrice, 3.25rem);
+    filter: drop-shadow(0 18px 28px rgb(2 8 30 / 0.5));
+  }
+  .biglietto-corpo,
+  .biglietto-matrice {
+    --tacca: 9px;
+    position: relative;
+    background-image: url(/img/grana.png);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .biglietto-corpo {
+    background-color: var(--color-blu);
+    border-radius: 5px 0 0 5px;
+    -webkit-mask-image:
+      radial-gradient(circle at 0 24%, transparent var(--tacca), #000 calc(var(--tacca) + 0.5px)),
+      radial-gradient(circle at 0 82%, transparent var(--tacca), #000 calc(var(--tacca) + 0.5px)),
+      radial-gradient(circle at 100% 0, transparent 6px, #000 6.5px),
+      radial-gradient(circle at 100% 100%, transparent 6px, #000 6.5px);
+    mask-image:
+      radial-gradient(circle at 0 24%, transparent var(--tacca), #000 calc(var(--tacca) + 0.5px)),
+      radial-gradient(circle at 0 82%, transparent var(--tacca), #000 calc(var(--tacca) + 0.5px)),
+      radial-gradient(circle at 100% 0, transparent 6px, #000 6.5px),
+      radial-gradient(circle at 100% 100%, transparent 6px, #000 6.5px);
+  }
+  .biglietto-matrice {
+    background-color: #fbbc02;
+    border-radius: 0 5px 5px 0;
+    -webkit-mask-image:
+      radial-gradient(circle at 100% 24%, transparent var(--tacca), #000 calc(var(--tacca) + 0.5px)),
+      radial-gradient(circle at 100% 82%, transparent var(--tacca), #000 calc(var(--tacca) + 0.5px)),
+      radial-gradient(circle at 0 0, transparent 6px, #000 6.5px),
+      radial-gradient(circle at 0 100%, transparent 6px, #000 6.5px);
+    mask-image:
+      radial-gradient(circle at 100% 24%, transparent var(--tacca), #000 calc(var(--tacca) + 0.5px)),
+      radial-gradient(circle at 100% 82%, transparent var(--tacca), #000 calc(var(--tacca) + 0.5px)),
+      radial-gradient(circle at 0 0, transparent 6px, #000 6.5px),
+      radial-gradient(circle at 0 100%, transparent 6px, #000 6.5px);
+  }
+  /* la linea tratteggiata dello strappo */
+  .biglietto-matrice::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: -1.5px;
+    border-left: 3px dotted rgb(255 255 255 / 0.9);
+  }
+
+  /* ---------- Scorrimento orizzontale da telefono ---------- */
+  .scorrevole {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-inline: 1.25rem;
+    scroll-padding-inline: 1.25rem;
+  }
   .scorrevole::-webkit-scrollbar {
     display: none;
   }
   .scorrevole > * {
     scroll-snap-align: start;
   }
-}
 
-/* Foto dell'hero che si alternano */
-@keyframes dissolvi {
-  0% { opacity: 0; transform: scale(1.1); }
-  5% { opacity: 1; }
-  25% { opacity: 1; }
-  31% { opacity: 0; transform: scale(1); }
-  100% { opacity: 0; }
-}
-.diapositiva {
-  opacity: 0;
-  animation: dissolvi 24s ease-in-out infinite;
-}
-
-/* Loghi dei partner che scorrono */
-@keyframes scorri {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.nastro {
-  animation: scorri 45s linear infinite;
-}
-
-/* Freccia in fondo all'hero che invita a scorrere */
-@keyframes rimbalza {
-  0%, 100% { transform: translateY(0); opacity: 0.6; }
-  50% { transform: translateY(5px); opacity: 1; }
-}
-.freccia-giu {
-  animation: rimbalza 3s ease-in-out infinite;
-}
-.nastro:hover {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .diapositiva { animation: none; }
-  .diapositiva:first-child { opacity: 1; }
-  .nastro { animation: none; }
-  .freccia-giu { animation: none; }
-}
-
-/* Entrata degli elementi allo scroll: nasconde solo se JavaScript è attivo (classe js-anim su <html>) */
-.js-anim [data-rivela] {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: calc(var(--r, 0) * 70ms);
-}
-.js-anim [data-rivela].visibile {
-  opacity: 1;
-  transform: none;
-}
-/* dentro gli slider le schede entrano solo in dissolvenza, senza spostarsi in verticale */
-.js-anim .scorrevole [data-rivela] {
-  transform: none;
-}
-
-/* Entrata dei testi dell'hero al caricamento */
-@keyframes sali {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: none; }
-}
-.entra {
-  animation: sali 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--r, 0) * 120ms + 150ms);
-}
-
-/* Menu da telefono che si apre */
-@keyframes appare {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-.menu-aperto {
-  animation: appare 0.25s ease-out both;
-}
-
-/* Voci della navbar: linea gialla sotto la pagina attiva, che si apre al passaggio del mouse sulle altre */
-.voce-nav {
-  position: relative;
-  padding: 6px 0;
-}
-.voce-nav::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--color-oro);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.voce-nav:hover::after,
-.voce-nav[aria-current="page"]::after {
-  transform: scaleX(1);
-}
-
-@media (min-width: 768px) {
-  .scorrevole {
-    overflow: visible;
-    padding-inline: 32px;
-    scroll-padding-inline: 0;
+  /* ---------- Nastro di parole, come i fondi "GOAL GOAL" e "SPONSOR" ---------- */
+  .nastro {
+    display: flex;
+    width: max-content;
+    animation: scorri 38s linear infinite;
   }
 }
 
+@keyframes scorri {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* L'unico movimento all'apertura: le due righe del titolo entrano dai lati opposti */
+@keyframes entra-da-sinistra {
+  from {
+    opacity: 0;
+    transform: translateX(-0.35em);
+  }
+}
+@keyframes entra-da-destra {
+  from {
+    opacity: 0;
+    transform: translateX(0.35em);
+  }
+}
+.entra .vuoto {
+  animation: entra-da-sinistra 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.entra .pieno {
+  animation: entra-da-destra 0.55s 0.08s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes apri-menu {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+.menu-aperto {
+  animation: apri-menu 0.22s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .js-anim [data-rivela] { opacity: 1; transform: none; transition: none; }
-  .entra, .menu-aperto { animation: none; }
-  .voce-nav::after { transition: none; }
+  .nastro,
+  .entra .vuoto,
+  .entra .pieno,
+  .menu-aperto {
+    animation: none;
+  }
+  .link-freccia svg {
+    transition: none;
+  }
 }

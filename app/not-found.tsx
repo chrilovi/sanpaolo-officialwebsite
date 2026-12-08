@@ -1,12 +1,17 @@
-import Link from "next/link";
+import { Contenitore, Didascalie, LinkFreccia, Titolo } from "@/components/blocchi";
 
 export default function NonTrovata() {
   return (
-    <section className="flex min-h-[70vh] flex-col items-start justify-end gap-5 px-5 pb-16 md:mx-auto md:max-w-[1240px] md:px-8">
-      <p className="occhiello">Errore 404</p>
-      <h1 className="titolo sfumato text-[58px] md:text-[96px]">Fuori gioco</h1>
-      <p className="text-white/80">Questa pagina non esiste.</p>
-      <Link href="/" className="link-oro">Torna alla home →</Link>
-    </section>
+    <Contenitore className="flex min-h-[78vh] flex-col gap-9 pb-20 pt-24 md:gap-14 md:pt-32">
+      <Didascalie sinistra="Pagina non trovata" destra="404" />
+      <div className="flex flex-col gap-5">
+        <Titolo come="h1" righe={["Fuori", "gioco"]} entra className="[--max:5rem] md:[--max:9rem]" />
+        <p className="max-w-[40ch]">Questa pagina non esiste, o è stata spostata.</p>
+        <LinkFreccia href="/">Torna alla prossima partita</LinkFreccia>
+        <LinkFreccia href="/calendario" className="-mt-4">
+          Vai al calendario
+        </LinkFreccia>
+      </div>
+    </Contenitore>
   );
 }

@@ -1,21 +1,31 @@
 import Image from "next/image";
 import type { Giocatore } from "@/lib/dati";
 
-/** Carta del giocatore: foto (o stemma in filigrana), numero grande a contorno e cognome */
+/**
+ * Carta del giocatore: ritratto scontornato sul blu sfumato delle "Starting XI",
+ * numero di maglia grande a contorno dietro la figura, nome e cognome sotto.
+ * Senza foto resta lo stemma in filigrana.
+ */
 export function CartaGiocatore({ g, className = "" }: { g: Giocatore; className?: string }) {
-  const numero = g.numero ?? "00";
   return (
-    <div className={`relative block aspect-[3/4] overflow-hidden bg-carta ${className}`}>
-      <span aria-hidden="true" className="cifra contorno absolute right-3 top-3 z-10 text-[92px] md:text-[150px]">{numero}</span>
+    <div className={`relative isolate aspect-[4/5] overflow-hidden rounded-lg bg-[radial-gradient(120%_85%_at_50%_28%,#0d42c9_0%,#00288f_48%,#061a57_100%)] ${className}`}>
+      {g.numero !== null && (
+        <span aria-hidden="true" className="cifra absolute right-2.5 top-2 -z-10 text-[76px] !text-transparent [-webkit-text-stroke:1.5px_rgb(255_196_0/.55)] md:text-[104px]">
+          {g.numero}
+        </span>
+      )}
       {g.foto ? (
-        <Image src={g.foto} alt={`Ritratto di ${g.cognome}`} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
+        <Image src={g.foto} alt="" fill sizes="(min-width: 1024px) 220px, (min-width: 768px) 25vw, 46vw" className="object-cover object-bottom" />
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src="/img/stemmi/san-paolo.svg" alt="" className="absolute left-1/2 top-[42%] w-[46%] -translate-x-1/2 -translate-y-1/2 opacity-15" />
+        <img src="/img/stemmi/san-paolo.svg" alt="" className="absolute left-1/2 top-[44%] w-[44%] -translate-x-1/2 -translate-y-1/2 opacity-20 grayscale" />
       )}
-      <span className="absolute inset-x-0 bottom-0 z-10 flex items-baseline gap-2 bg-gradient-to-b from-navy/0 to-navy px-3 pb-3 pt-8 md:gap-3 md:px-5 md:pb-5 md:pt-14">
-        <span className="cifra text-2xl text-oro md:text-[38px]">{numero}</span>
-        <span className="text-[11px] font-semibold leading-tight tracking-[.08em] uppercase md:text-[15px]">{g.cognome}</span>
+      <span className="absolute inset-x-0 bottom-0 flex items-end gap-2.5 bg-[linear-gradient(180deg,transparent,#051646_62%)] px-3 pb-3 pt-12 md:px-4 md:pb-4">
+        {g.numero !== null && <span className="cifra pb-0.5 text-[24px] md:text-[30px]">{g.numero}</span>}
+        <span className="flex min-w-0 flex-col">
+          {g.nome && <span className="didascalia text-[12px] leading-tight md:text-[13px]">{g.nome}</span>}
+          <span className="squadra truncate text-[15px] md:text-[18px]">{g.cognome}</span>
+        </span>
       </span>
     </div>
   );

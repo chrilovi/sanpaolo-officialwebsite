@@ -1,91 +1,96 @@
 import Link from "next/link";
-import { fmt, mappa, prossima, squadra, turno, type Partita } from "@/lib/dati";
+import { fmt, inCasa, mappa, NOI, prossima, squadra, turno, type Partita } from "@/lib/dati";
 import { Stemma } from "./Stemma";
-import { IconaPin } from "./icone";
+import { IconaAereo, IconaCasa, IconaSu } from "./icone";
 
 /**
- * Tre aspetti per le schede del calendario:
- * - giocata: blu pieno, col risultato in giallo
- * - prossima: sfumatura blu acceso, con giorno e ora in giallo
- * - da giocare: solo contorno
+ * Una partita su una riga, come nel post "Calendario": a sinistra il giorno, al centro le due squadre,
+ * a destra il risultato (giocata) oppure l'ora con la casetta / l'aereo (da giocare).
+ * Le partite giocate portano alla scheda; la prossima ha il bordo giallo, come la nostra riga in classifica.
  */
-type Stato = "giocata" | "prossima" | "futura";
-const stato = (p: Partita): Stato => (p.gol ? "giocata" : prossima?.slug === p.slug ? "prossima" : "futura");
+export function RigaPartita({ p, dettagli = false }: { p: Partita; dettagli?: boolean }) {
+  const giocata = p.gol !== null;
+  const eProssima = prossima?.slug === p.slug;
+  const casa = inCasa(p);
+  const campo = `${p.campo.nome}${p.campo.nome !== p.campo.citta ? `, ${p.campo.citta}` : ""}`;
+  const etichetta = `${squadra(p.casa).nome} - ${squadra(p.ospite).nome}${giocata ? ` ${p.gol![0]}-${p.gol![1]}` : `, ${fmt.giornoTesto(p.data)} alle ${fmt.ora(p.data)}`}`;
 
-const STILE: Record<Stato, { scheda: string; etichetta: string; testo: string; gol: string; linea: string; pin: string; azione: string }> = {
-  giocata: {
-    scheda: "border-transparent bg-[linear-gradient(135deg,#123583_0%,#0a2460_55%,#071b4d_100%)] hover:brightness-110",
-    etichetta: "",
-    testo: "text-white",
-    gol: "text-oro",
-    linea: "border-white/12 text-white/75",
-    pin: "text-oro",
-    azione: "text-oro",
-  },
-  prossima: {
-    scheda: "border-transparent bg-[radial-gradient(130%_120%_at_100%_0%,#1f63ff_0%,#0047D9_30%,#0a2a8a_65%,#04123A_100%)] hover:brightness-110",
-    etichetta: "!text-oro",
-    testo: "text-white",
-    gol: "text-oro",
-    linea: "border-white/20 text-white/90",
-    pin: "text-oro",
-    azione: "text-oro",
-  },
-  futura: {
-    scheda: "border-white/18 bg-navy/40 hover:border-white/40",
-    etichetta: "",
-    testo: "text-white",
-    gol: "text-oro",
-    linea: "border-white/10 text-white/75",
-    pin: "text-oro",
-    azione: "text-oro",
-  },
-};
+  const corpo = (
+    <>
+      <span className="flex w-[46px] shrink-0 flex-col gap-1 md:w-[58px]">
+        <span className="cifra text-[17px] md:text-[20px]">{fmt.breve(p.data)}</span>
+        <span className="didascalia text-[12px] capitalize">{fmt.settimana(p.data).toLowerCase()}</span>
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+        {[p.casa, p.ospite].map((id) => {
+          const s = squadra(id);
+          return (
+            <span key={id} className="flex items-center gap-2.5">
+              <Stemma squadra={s} size={22} />
+              <span className={`squadra min-w-0 truncate pt-px text-[15px] md:text-[17px] ${id === NOI ? "text-white" : "text-white/90"}`}>
+                <span className="md:hidden">{s.breve}</span>
+                <span className="hidden md:inline">{s.nome}</span>
+              </span>
+            </span>
+          );
+        })}
+        {dettagli && (
+          <span className="didascalia mt-1 text-[12px] md:text-[13px]">
+            {turno(p)} | {campo}
+            {!giocata && <IconaSu size={9} className="ml-1.5 inline-block text-oro" />}
+          </span>
+        )}
+      </span>
+      {giocata ? (
+        <span className="flex shrink-0 items-center gap-3">
+          <span className="flex flex-col items-end gap-1.5">
+            {p.gol!.map((g, i) => (
+              <span key={i} className={`cifra text-[19px] leading-[22px] md:text-[21px] ${(i === 0) === casa ? "" : "!text-white/75"}`}>
+                {g}
+              </span>
+            ))}
+          </span>
+          <IconaSu className="text-oro" size={11} />
+        </span>
+      ) : (
+        <span className="flex shrink-0 flex-col items-end gap-1.5">
+          <span className="cifra text-[17px] leading-[22px] md:text-[19px]">{fmt.ora(p.data)}</span>
+          <span className="didascalia flex h-[22px] items-center gap-1.5 text-[12px]">
+            {casa ? <IconaCasa size={13} /> : <IconaAereo size={13} />}
+            {casa ? "In casa" : "Fuori"}
+          </span>
+        </span>
+      )}
+    </>
+  );
 
-function href(p: Partita) {
-  return p.gol ? `/partite/${p.slug}` : mappa(p.campo.nome, p.campo.citta);
-}
-const esterno = (p: Partita) => (p.gol ? {} : { target: "_blank", rel: "noreferrer" });
-
-function RigaSquadra({ id, gol, s }: { id: string; gol: number | null | undefined; s: (typeof STILE)[Stato] }) {
-  const sq = squadra(id);
-  return (
-    <span className="flex items-center gap-2.5">
-      <Stemma squadra={sq} />
-      <span className={`squadra min-w-0 flex-1 pt-0.5 text-[14px] leading-snug md:text-[15px] ${s.testo}`}>{sq.nome}</span>
-      <span className={`cifra text-2xl md:text-[28px] ${s.gol}`}>{gol ?? ""}</span>
-    </span>
+  const classi = `barra flex items-start gap-3 px-3.5 py-3.5 md:gap-5 md:px-5 md:py-4 ${eProssima ? "barra-nostra" : ""}`;
+  if (giocata) {
+    return (
+      <Link href={`/partite/${p.slug}`} aria-label={`${etichetta}. Apri la scheda`} className={classi}>
+        {corpo}
+      </Link>
+    );
+  }
+  // da giocare: nell'elenco completo la riga porta alla mappa del campo, altrove è solo informazione
+  return dettagli ? (
+    <a href={mappa(p.campo.nome, p.campo.citta)} target="_blank" rel="noreferrer" aria-label={`${etichetta}, ${campo}. Apri la mappa`} className={classi}>
+      {corpo}
+    </a>
+  ) : (
+    <div className={classi}>{corpo}</div>
   );
 }
 
-/** Scheda del calendario: in home scorre di lato sul telefono; nella pagina Partite è in griglia */
-export function SchedaPartita({ p, ordine = 0, className = "w-[260px] shrink-0 md:w-auto" }: { p: Partita; ordine?: number; className?: string }) {
-  const st = stato(p);
-  const s = STILE[st];
-  const azione = p.gol ? "Scopri di più →" : "Mappa →";
+/** Elenco di partite, una sotto l'altra */
+export function ElencoPartite({ partite, dettagli = false, className = "" }: { partite: Partita[]; dettagli?: boolean; className?: string }) {
   return (
-    <Link
-      href={href(p)}
-      {...esterno(p)}
-      data-rivela
-      style={{ "--r": ordine } as React.CSSProperties}
-      className={`flex flex-col gap-4 border bg-origin-border p-4 transition-colors md:p-6 ${s.scheda} ${className}`}
-    >
-      <span className="flex items-start justify-between gap-3">
-        <span className={`etichetta min-w-0 ${s.etichetta}`}>{st === "prossima" ? (p.competizione ? `Prossima | ${p.competizione}` : "Prossima") : turno(p)}</span>
-        <span className={`etichetta shrink-0 whitespace-nowrap ${s.etichetta}`}>{st === "giocata" ? fmt.breve(p.data) : `${fmt.settimana(p.data)} ${fmt.breve(p.data)} | ${fmt.ora(p.data)}`}</span>
-      </span>
-      <span className="flex flex-col gap-2.5">
-        <RigaSquadra id={p.casa} gol={p.gol?.[0]} s={s} />
-        <RigaSquadra id={p.ospite} gol={p.gol?.[1]} s={s} />
-      </span>
-      <span className={`flex items-center justify-between gap-2 border-t pt-3 text-[11px] font-light tracking-[.04em] ${s.linea}`}>
-        <span className="flex min-w-0 items-center gap-1.5">
-          <IconaPin className={`shrink-0 ${s.pin}`} />
-          <span className="truncate">{p.campo.nome}</span>
-        </span>
-        <span className={`text-[10px] font-bold uppercase tracking-[.16em] whitespace-nowrap ${s.azione}`}>{azione}</span>
-      </span>
-    </Link>
+    <ul className={`flex flex-col gap-1.5 ${className}`}>
+      {partite.map((p) => (
+        <li key={p.slug}>
+          <RigaPartita p={p} dettagli={dettagli} />
+        </li>
+      ))}
+    </ul>
   );
 }

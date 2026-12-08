@@ -1,58 +1,53 @@
 import Link from "next/link";
 import { club, mappa } from "@/lib/dati";
 import { VOCI } from "@/lib/navigazione";
+import { LinkFreccia, Titolo } from "./blocchi";
 
 export function PiePagina() {
-  const { contatti, campo, credito } = club;
+  const { contatti, campo, credito, motto } = club;
+  // il motto del club, senza la virgola finale della prima riga
+  const righe: [string, string] = [motto[0].replace(/,\s*$/, ""), motto[1]];
   return (
-    <footer className="border-t border-white/12">
-      <div className="mx-auto flex max-w-[1240px] flex-col gap-9 px-5 pb-9 pt-12 text-sm font-light leading-relaxed text-white/85 md:gap-12 md:px-8 md:pt-16">
-        <div className="flex flex-wrap items-start justify-between gap-10">
+    <footer className="bg-notte">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-12 px-5 pb-8 pt-14 md:gap-16 md:px-8 md:pt-20">
+        <Titolo come="p" righe={righe} className="[--max:2.6rem] md:[--max:5.5rem]" />
+        <div className="grid grid-cols-2 gap-x-5 gap-y-10 text-[15px] md:grid-cols-[auto_1fr_1fr_1fr] md:gap-x-16">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/stemmi/san-paolo.svg" alt="Stemma ASD Atletico San Paolo" className="h-[72px] w-auto md:h-24" />
-          <div className="grid w-full grid-cols-2 gap-x-5 gap-y-7 md:flex md:w-auto md:gap-16">
-            <nav aria-label="Menu del sito" className="flex flex-col gap-2.5">
-              <p className="etichetta mb-1">Sito</p>
-              {VOCI.map((v) => (
-                <Link key={v.href} href={v.href} className="squadra text-sm tracking-[.1em] text-white hover:text-oro">
-                  {v.nome}
-                </Link>
-              ))}
-            </nav>
-            <div className="flex flex-col gap-2.5">
-              <p className="etichetta mb-1">Il campo</p>
-              <span>
-                {campo.nome}
-                <br />
-                {campo.citta}
-              </span>
-              <a href={mappa(campo.nome, campo.citta)} target="_blank" rel="noreferrer" className="link-oro">
-                Indicazioni →
-              </a>
-            </div>
-            {(contatti.instagram.url || contatti.facebook.url) && (
-              <div className="flex flex-col gap-2.5">
-                <p className="etichetta mb-1">Seguici</p>
-                {contatti.instagram.url && <a href={contatti.instagram.url} target="_blank" rel="noreferrer" className="text-white hover:text-oro">Instagram</a>}
-                {contatti.facebook.url && <a href={contatti.facebook.url} target="_blank" rel="noreferrer" className="text-white hover:text-oro">Facebook</a>}
-              </div>
-            )}
-            {contatti.email && (
-              <div className="flex flex-col gap-2.5">
-                <p className="etichetta mb-1">Contatti</p>
-                <a href={`mailto:${contatti.email}`} className="break-all text-white hover:text-oro">{contatti.email}</a>
-              </div>
-            )}
+          <img src="/img/stemmi/san-paolo.svg" alt="Stemma dell’ASD Atletico San Paolo" className="col-span-2 h-[84px] w-auto md:col-span-1 md:h-[104px]" />
+          <div className="flex flex-col gap-1">
+            <p className="gruppo mb-2 text-[17px]">Il campo</p>
+            <p>
+              {campo.nome}
+              <br />
+              {campo.citta}
+            </p>
+            <LinkFreccia href={mappa(campo.nome, campo.citta)}>Come arrivare</LinkFreccia>
           </div>
+          <nav aria-label="Pagine del sito" className="flex flex-col gap-1">
+            <p className="gruppo mb-2 text-[17px]">Il sito</p>
+            {VOCI.map((v) => (
+              <Link key={v.href} href={v.href} className="py-1 hover:text-oro">
+                {v.nome}
+              </Link>
+            ))}
+          </nav>
+          {(contatti.instagram.url || contatti.facebook.url || contatti.email) && (
+            <div className="col-span-2 flex flex-col gap-1 md:col-span-1">
+              <p className="gruppo mb-2 text-[17px]">Seguici</p>
+              {contatti.instagram.url && <LinkFreccia href={contatti.instagram.url}>Instagram</LinkFreccia>}
+              {contatti.facebook.url && <LinkFreccia href={contatti.facebook.url}>Facebook</LinkFreccia>}
+              {contatti.email && <a href={`mailto:${contatti.email}`} className="break-all py-1 hover:text-oro">{contatti.email}</a>}
+            </div>
+          )}
         </div>
-        <div className="flex flex-wrap justify-between gap-3 border-t border-white/10 pt-5 text-[11px] text-white/55 md:text-xs">
-          <span>© {new Date().getFullYear()} ASD Atletico San Paolo</span>
+        <p className="didascalia flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-white/15 pt-5">
+          <span>ASD Atletico San Paolo | Solarino, dal {club.fondazione}</span>
           {credito && (
-            <a href={credito.url} className="text-white/80 hover:text-oro">
+            <a href={credito.url} className="hover:text-oro">
               Sito di {credito.nome}
             </a>
           )}
-        </div>
+        </p>
       </div>
     </footer>
   );

@@ -12,7 +12,7 @@ function Immagine({ f, grande = false, sizes }: { f: Foto; grande?: boolean; siz
   const src = grande ? (f.srcGrande ?? f.src) : f.src;
   if (f.esterna) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt={f.alt} loading={grande ? "eager" : "lazy"} decoding="async" className={`absolute inset-0 size-full ${grande ? "object-contain" : "object-cover"}`} />;
+    return <img src={src} alt={f.alt} loading={grande ? "eager" : "lazy"} decoding="async" referrerPolicy="no-referrer" className={`absolute inset-0 size-full ${grande ? "object-contain" : "object-cover"}`} />;
   }
   return <Image src={src} alt={f.alt} fill sizes={sizes} className={grande ? "object-contain" : "object-cover"} />;
 }
@@ -66,7 +66,7 @@ export function Galleria({ foto }: { foto: Foto[] }) {
             type="button"
             onClick={() => setAperta(i)}
             aria-label={`Apri foto ${i + 1}: ${f.alt}`}
-            className={`group relative cursor-zoom-in overflow-hidden bg-carta ${forma(f, i)}`}
+            className={`relative cursor-zoom-in overflow-hidden rounded-md bg-blu ${forma(f, i)}`}
           >
             <Immagine f={f} sizes="(min-width: 768px) 50vw, 100vw" />
           </button>
@@ -74,7 +74,7 @@ export function Galleria({ foto }: { foto: Foto[] }) {
       </div>
       {!tutte && n > PRIME && (
         <div className="mt-8 flex justify-center md:mt-10">
-          <button type="button" onClick={() => setTutte(true)} className="voce-nav squadra text-[15px] tracking-[.1em] text-white hover:text-oro">
+          <button type="button" onClick={() => setTutte(true)} className="bottone bottone-vuoto">
             Mostra tutte le {n} foto
           </button>
         </div>
@@ -85,7 +85,7 @@ export function Galleria({ foto }: { foto: Foto[] }) {
           role="dialog"
           aria-modal="true"
           aria-label="Foto ingrandita"
-          className="menu-aperto fixed inset-0 z-50 flex flex-col justify-center gap-4 bg-[#02091e]/96 p-5"
+          className="menu-aperto fixed inset-0 z-50 flex flex-col justify-center gap-4 bg-notte/97 p-5"
           onTouchStart={(e) => setTocco(e.touches[0].clientX)}
           onTouchEnd={(e) => {
             if (tocco === null) return;
@@ -104,7 +104,7 @@ export function Galleria({ foto }: { foto: Foto[] }) {
             <button type="button" onClick={() => vai(-1)} aria-label="Foto precedente" className="flex size-12 items-center justify-center">
               <IconaFreccia verso="sinistra" />
             </button>
-            <span className="text-sm font-light tracking-[.1em]">{aperta + 1} / {n}</span>
+            <span className="cifra text-[15px]">{aperta + 1} / {n}</span>
             <button type="button" onClick={() => vai(1)} aria-label="Foto successiva" className="flex size-12 items-center justify-center">
               <IconaFreccia />
             </button>
