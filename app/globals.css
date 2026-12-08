@@ -5,9 +5,9 @@
 
    Gerarchia (come nei post):
    - .titolo + .sfumato  Vanguard con la sfumatura gialla di Figma: titoli di pagina e di sezione
-   - .cifra              Montserrat Bold: punteggi, numeri di maglia, date grandi
+   - .cifra              Inter Bold corsivo: punteggi, numeri di maglia, conto alla rovescia (come in Squad Numbers e Formazione)
    - .squadra            Zolina: solo i nomi delle squadre
-   - testo               Montserrat Light; etichette e link in Montserrat SemiBold maiuscolo;
+   - testo               Inter Regular; etichette e link in Inter SemiBold maiuscolo;
      le frasi sotto i titoli (.didascalia) in minuscolo, mai sotto i 14px */
 @theme inline {
   --color-navy: #04123a;
@@ -19,7 +19,7 @@
   --color-playoff: rgb(255 255 255 / 0.45);
   --color-cielo: #8fb3ff;
 
-  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-vanguard), "Arial Narrow", sans-serif;
   --font-squadra: var(--font-zolina), sans-serif;
 }
@@ -27,7 +27,7 @@
 html {
   background: var(--color-notte);
   color: #fff;
-  font-weight: 300;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -62,11 +62,12 @@ body {
     padding: 0.06em 0.14em 0.06em 0;
     margin: -0.06em -0.14em -0.06em 0;
   }
-  /* Numeri in Montserrat Bold: la versione demo di Vanguard ha il "4" sostituito da un segno,
+  /* Numeri in Inter Bold corsivo, come nei post: la versione demo di Vanguard ha il "4" sostituito da un segno,
      con la licenza si può tornare a var(--font-display) */
   .cifra {
     font-family: var(--font-sans);
     font-weight: 700;
+    font-style: italic;
     line-height: 0.95;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
