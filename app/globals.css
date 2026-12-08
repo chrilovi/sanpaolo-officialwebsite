@@ -137,6 +137,19 @@ body {
         linear-gradient(180deg, rgb(4 18 58 / 0) 60%, rgb(4 18 58 / 0.7) 86%, #04123a 100%);
     }
   }
+  /* Velo della hero nella scheda partita: il risultato è centrato e sta in basso, quindi il blu sale solo dal basso */
+  .velo-partita {
+    background:
+      linear-gradient(180deg, rgb(2 11 38 / 0.5) 0%, rgb(2 11 38 / 0.14) 11%, rgb(2 11 38 / 0) 20%),
+      linear-gradient(180deg, rgb(4 18 58 / 0) 27%, rgb(4 18 58 / 0.4) 39%, rgb(4 18 58 / 0.74) 50%, rgb(4 18 58 / 0.92) 62%, #04123a 75%);
+  }
+  @media (min-width: 768px) {
+    .velo-partita {
+      background:
+        linear-gradient(180deg, rgb(2 11 38 / 0.6) 0%, rgb(2 11 38 / 0.16) 14%, rgb(2 11 38 / 0) 26%),
+        linear-gradient(180deg, rgb(4 18 58 / 0) 26%, rgb(4 18 58 / 0.4) 44%, rgb(4 18 58 / 0.78) 62%, rgb(4 18 58 / 0.94) 82%, #04123a 100%);
+    }
+  }
   /* due ombre: una stretta che stacca il bordo delle lettere, una larga che le solleva dalla foto */
   .ombra-testo {
     text-shadow: 0 1px 2px rgb(2 11 38 / 0.5), 0 2px 20px rgb(2 11 38 / 0.5);

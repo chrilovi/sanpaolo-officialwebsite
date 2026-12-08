@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
  * Foto a tutto schermo che si alternano con una dissolvenza e uno zoom lento.
  * Funziona con qualsiasi numero di foto; con le animazioni ridotte resta ferma sulla prima.
  */
-export function Diapositive({ foto, intervallo = 6000 }: { foto: string[]; intervallo?: number }) {
+export function Diapositive({ foto, intervallo = 6000, className = "absolute inset-0" }: { foto: string[]; intervallo?: number; className?: string }) {
   const [attiva, setAttiva] = useState(0);
 
   useEffect(() => {
@@ -23,7 +23,7 @@ export function Diapositive({ foto, intervallo = 6000 }: { foto: string[]; inter
   }, [attiva, foto]);
 
   return (
-    <div aria-hidden="true" className="absolute inset-0 -z-20 overflow-hidden bg-navy">
+    <div aria-hidden="true" className={`-z-20 overflow-hidden bg-navy ${className}`}>
       {foto.map((src, i) => {
         const qui = i === attiva;
         const classi = `absolute inset-0 size-full object-cover object-[center_35%] transition-[opacity,transform] ease-out ${qui ? "scale-100 opacity-100 duration-[1600ms,7000ms]" : "scale-[1.08] opacity-0 duration-[1600ms,0ms]"}`;
