@@ -70,43 +70,44 @@ export async function Instagram() {
         <div className="mb-8 flex flex-col gap-3 md:sticky md:top-10 md:mb-0 md:gap-5">
           <TitoloSezione titolo="Instagram" />
           <p className="didascalia max-w-[340px]">Formazioni, risultati e dietro le quinte di ogni partita.</p>
-          {instagram && (
+          {instagram && altri.length === 0 && (
             <a href={instagram.url} target="_blank" rel="noreferrer" className="link-oro normal-case tracking-[.06em] md:text-sm">
               {instagram.nome} →
             </a>
           )}
         </div>
         {posts.length > 0 ? (
-          <div>
+          // una sola griglia per tutti i post, così gli spazi tra le righe sono uguali; la sfocatura parte
+          // sopra l'ultima riga e cresce verso il basso, senza un taglio netto
+          <div className="relative">
             <div className="grid grid-cols-3 gap-1 md:gap-1.5">
-              {posts.map((p) => (
-                <a key={p.id} href={p.link} target="_blank" rel="noreferrer" className="group relative block aspect-[4/5] overflow-hidden bg-carta">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.immagine} alt={p.didascalia.slice(0, 120) || "Post Instagram del San Paolo"} loading="lazy" className="size-full object-cover" />
-                  <span aria-hidden="true" className="absolute inset-0 hidden items-end bg-gradient-to-t from-navy/85 via-navy/10 to-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100 md:flex">
-                    <span className="line-clamp-3 text-xs font-light leading-relaxed text-white">{p.didascalia}</span>
-                  </span>
-                </a>
-              ))}
+              {[...posts, ...(instagram ? altri : [])].map((p, i) => {
+                const sfocato = i >= posts.length;
+                const immagine = (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={p.immagine} alt={sfocato ? "" : p.didascalia.slice(0, 120) || "Post Instagram del San Paolo"} loading="lazy" className="size-full object-cover" />
+                );
+                return sfocato ? (
+                  <div key={p.id} aria-hidden="true" className="aspect-[4/5] overflow-hidden bg-carta">
+                    {immagine}
+                  </div>
+                ) : (
+                  <a key={p.id} href={p.link} target="_blank" rel="noreferrer" className="group relative block aspect-[4/5] overflow-hidden bg-carta">
+                    {immagine}
+                    <span aria-hidden="true" className="absolute inset-0 hidden items-end bg-gradient-to-t from-navy/85 via-navy/10 to-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100 md:flex">
+                      <span className="line-clamp-3 text-xs font-light leading-relaxed text-white">{p.didascalia}</span>
+                    </span>
+                  </a>
+                );
+              })}
             </div>
             {instagram && altri.length > 0 && (
-              <a href={instagram.url} target="_blank" rel="noreferrer" className="group relative mt-1 block overflow-hidden md:mt-1.5">
-                <div aria-hidden="true" className="grid grid-cols-3 gap-1 md:gap-1.5">
-                  {altri.map((p) => (
-                    <div key={p.id} className="aspect-[4/5] bg-carta">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.immagine} alt="" loading="lazy" className="size-full object-cover" />
-                    </div>
-                  ))}
-                </div>
-                {/* la sfocatura cresce verso il basso: in alto i post si vedono, in fondo spariscono nel blu */}
-                <span aria-hidden="true" className="absolute inset-0 backdrop-blur-[10px] [mask-image:linear-gradient(180deg,transparent_0%,#000_55%)]" />
-                <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_0%,rgb(2_11_38/.55)_45%,#020b26_100%)]" />
-                <span className="absolute inset-x-0 bottom-5 flex flex-col items-center gap-3 md:bottom-10">
-                  <span className="squadra text-[17px] tracking-[.08em] text-white md:text-[22px]">Seguici su Instagram</span>
-                  <span className="flex h-11 items-center border border-oro px-5 text-[11px] font-bold uppercase tracking-[.14em] text-oro transition-colors group-hover:bg-oro group-hover:text-navy">
-                    {instagram.nome}
-                  </span>
+              <a href={instagram.url} target="_blank" rel="noreferrer" className="group absolute inset-x-0 bottom-0 flex h-[54%] flex-col items-center justify-end gap-3 pb-6 md:pb-10">
+                <span aria-hidden="true" className="absolute inset-0 backdrop-blur-[12px] [mask-image:linear-gradient(180deg,transparent_0%,rgb(0_0_0/.7)_28%,#000_50%)]" />
+                <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_0%,rgb(2_11_38/.15)_22%,rgb(2_11_38/.6)_55%,rgb(2_11_38/.92)_85%,#020b26_100%)]" />
+                <span className="squadra relative text-[17px] tracking-[.08em] text-white md:text-[22px]">Seguici su Instagram</span>
+                <span className="relative flex h-11 items-center border border-oro px-5 text-[13px] font-semibold tracking-[.04em] text-oro transition-colors group-hover:bg-oro group-hover:text-navy">
+                  {instagram.nome.toLowerCase()}
                 </span>
               </a>
             )}

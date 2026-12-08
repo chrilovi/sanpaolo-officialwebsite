@@ -22,6 +22,28 @@
         "tipo": "intervista",
         "youtube": "https://youtu.be/MXR3Sl8npwc"
       }
+    ],
+    "marcatori": [
+      {
+        "nome": "P. Serrantino",
+        "minuto": "28",
+        "squadra": "casa"
+      },
+      {
+        "nome": "M. Garofalo",
+        "minuto": "41",
+        "squadra": "casa"
+      },
+      {
+        "nome": "G. Carrubba",
+        "minuto": "44",
+        "squadra": "casa"
+      },
+      {
+        "nome": "A. Fichera",
+        "minuto": "45+2",
+        "squadra": "casa"
+      }
     ]
   },
   {
@@ -35,7 +57,7 @@
       7
     ],
     "campo": {
-      "nome": "[Campo Sportland]",
+      "nome": "Campo “Fontana”",
       "citta": "Augusta"
     },
     "marcatori": [
@@ -95,7 +117,7 @@
       "nome": "Stadio “Pippo Scatà”",
       "citta": "Solarino"
     },
-    "fotografo": "[Nome fotografo]",
+    "fotografo": "Antonio Stella",
     "galleria": [
       {
         "src": "/img/partite/priolo/ant04831.jpg",
@@ -194,6 +216,28 @@
         "tipo": "intervista",
         "youtube": "https://youtu.be/KLICvr8S4qY"
       }
+    ],
+    "marcatori": [
+      {
+        "nome": "M. Garofalo",
+        "minuto": "12",
+        "squadra": "casa"
+      },
+      {
+        "nome": "A. Fichera",
+        "minuto": "30",
+        "squadra": "casa"
+      },
+      {
+        "nome": "F. Romano",
+        "minuto": "67",
+        "squadra": "casa"
+      },
+      {
+        "nome": "P. Serrantino",
+        "minuto": "90",
+        "squadra": "casa"
+      }
     ]
   },
   {
@@ -221,7 +265,7 @@
       ]
     },
     "copertina": "/img/foto/mister.jpg",
-    "fotografo": "[Nome fotografo]",
+    "fotografo": "Antonio Stella",
     "galleria": [
       {
         "src": "/img/foto/mister.jpg",
@@ -269,7 +313,19 @@
       }
     ],
     "drive": "1zqXVOI9Ws7waXu5gezSaRzJBrEtmyYSD",
-    "driveHero": "1k2oqpYeJGYP8jXDS4DLl1JCAE-cQQuMR"
+    "driveHero": "1k2oqpYeJGYP8jXDS4DLl1JCAE-cQQuMR",
+    "marcatori": [
+      {
+        "nome": "M. Garofalo",
+        "minuto": "48",
+        "squadra": "ospite"
+      },
+      {
+        "nome": "A. Fichera",
+        "minuto": "67",
+        "squadra": "ospite"
+      }
+    ]
   },
   {
     "slug": "2026-11-29-san-paolo-carlentini",
@@ -287,7 +343,7 @@
     },
     "drive": "1uTXN-n2UwPfyUa6ecaB1ZsMdHJDN_0cz",
     "copertinaDrive": "ANT06473.JPG",
-    "fotografo": "[Nome fotografo]",
+    "fotografo": "Antonio Stella",
     "heroFoto": [
       "ANT06473.JPG",
       "ANT06447.JPG",
@@ -453,8 +509,8 @@
     "ospite": "atletico-san-paolo",
     "gol": null,
     "campo": {
-      "nome": "Campo da definire",
-      "citta": "Marina di Ragusa"
+      "nome": "Campo “Ottaviano”",
+      "citta": "Ragusa"
     }
   },
   {
