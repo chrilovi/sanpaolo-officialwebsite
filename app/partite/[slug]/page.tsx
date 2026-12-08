@@ -35,13 +35,12 @@ export default async function SchedaPartita({ params }: Props) {
   const hero = fotoPartita.length ? fotoPartita : FOTO_HERO;
 
   // invito a scorrere: verso la prima sezione che c'è
-  const primaSezione = highlights.length
-    ? { id: "highlights", testo: "Guarda gli highlights" }
+  const video = [...highlights, ...interviste];
+  const primaSezione = video.length
+    ? { id: "video", testo: highlights.length ? "Guarda gli highlights" : "Guarda le interviste" }
     : foto.length
       ? { id: "galleria", testo: "Guarda le foto" }
-      : interviste.length
-        ? { id: "interviste", testo: "Guarda le interviste" }
-        : null;
+      : null;
 
   return (
     <>
@@ -98,7 +97,7 @@ export default async function SchedaPartita({ params }: Props) {
         )}
       </section>
 
-      {highlights.length > 0 && <SezioneVideo id="highlights" titolo="Highlights" video={highlights} />}
+      {video.length > 0 && <SezioneVideo video={video} foto={hero} />}
 
       {foto.length > 0 && (
         <section id="galleria" aria-label="Galleria fotografica" className="scroll-mt-6 pt-16 md:pt-28">
@@ -113,7 +112,6 @@ export default async function SchedaPartita({ params }: Props) {
         </section>
       )}
 
-      {interviste.length > 0 && <SezioneVideo id="interviste" titolo="Interviste" video={interviste} />}
 
       <Contenitore className="grid grid-cols-2 gap-3 pb-20 pt-16 md:gap-4 md:pb-32 md:pt-24">
         {prima ? <PartitaVicina p={prima} verso="prima" /> : <span />}
@@ -136,18 +134,28 @@ function perMarcatore(gol: { nome: string; minuto: string }[]) {
   return righe;
 }
 
-function SezioneVideo({ id, titolo, video }: { id: string; titolo: string; video: Video[] }) {
+/** Highlights e interviste sulla stessa riga da PC, uno sotto l'altro da telefono.
+    Ogni video ha per copertina una foto diversa della partita */
+function SezioneVideo({ video, foto }: { video: Video[]; foto: string[] }) {
   return (
-    <section id={id} aria-label={titolo} className="scroll-mt-6 pt-16 md:pt-28">
+    <section id="video" aria-label="Video" className="scroll-mt-6 pt-16 md:pt-28">
       <Contenitore>
         <div className="mb-6 md:mb-10">
-          <h2 className="titolo sfumato text-[46px] md:text-[72px]">{titolo}</h2>
+          <h2 className="titolo sfumato text-[46px] md:text-[72px]">Video</h2>
         </div>
-        <div className={`grid gap-8 md:gap-6 ${video.length > 1 ? "md:grid-cols-2" : "md:max-w-[880px]"}`}>
+        <div className={`grid gap-4 md:gap-6 ${video.length > 1 ? "md:grid-cols-2" : "md:max-w-[880px]"}`}>
           {video.map((v, i) => (
-            <div key={i}>
-              <VideoYouTube v={v} />
-            </div>
+            <VideoYouTube
+              key={i}
+              v={v}
+              copertina={v.copertina ?? foto[(i + 1) % foto.length]}
+              sotto={
+                <span className="flex flex-col gap-1">
+                  <span className="titolo sfumato text-[30px] leading-none md:text-[40px]">{v.tipo === "intervista" ? "Interviste" : "Highlights"}</span>
+                  <span className="etichetta !text-white/85">{v.titolo ?? (v.tipo === "intervista" ? "Post partita" : "La sintesi della partita")}</span>
+                </span>
+              }
+            />
           ))}
         </div>
       </Contenitore>
