@@ -19,7 +19,7 @@ Tutto quello che cambia durante la stagione sta in `data/`, non nel codice:
 | `data/partite.json` | Calendario e risultati. Per una partita giocata si compila `gol: [casa, ospite]`; marcatori, racconto, copertina e galleria sono facoltativi. La prossima partita è la prima senza risultato. Foto: `drive` = id della cartella Google Drive (condivisa "chiunque abbia il link"), `copertinaDrive` = nome del file da usare come copertina. Video: `video: [{ "tipo": "Highlights", "titolo": "...", "youtube": "link o id" }]`. |
 | `data/classifica.json` | Classifica del girone (punti, partite, V/N/P, gol fatti/subiti, differenza reti) e zone promozione/playoff. Fonte: Tuttocampo. |
 | `data/squadre.json` | Squadre del girone: nome, nome breve, stemma (in `public/img/stemmi/`). |
-| `data/rosa.json` | Giocatori (numero, cognome, ruolo, foto), allenatore e staff. |
+| `data/rosa.json` | Giocatori (numero, nome, cognome, ruolo, foto), allenatore e staff. I ritratti sono scontornati su fondo trasparente, 720×900, in `public/img/rosa/`. |
 | `data/partner.json` | Sponsor: nome, logo, colore di sfondo della card, link. |
 | `data/club.json` | Storia, organigramma, campo, contatti e credito del sito. |
 

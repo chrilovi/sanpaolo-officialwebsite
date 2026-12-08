@@ -126,7 +126,7 @@ export function zona(pos: number, dati: DatiClassifica = classifica) {
 }
 
 export type Ruolo = "portiere" | "difensore" | "centrocampista" | "attaccante";
-export type Giocatore = { numero: number | null; cognome: string; ruolo: Ruolo; foto: string | null };
+export type Giocatore = { numero: number | null; nome?: string | null; cognome: string; ruolo: Ruolo; foto: string | null };
 const rosaDati = rosaJson as { allenatore: string; giocatori: Giocatore[]; staff: { nome: string; ruolo: string }[] };
 /** Rosa senza i giocatori e lo staff ancora da compilare */
 export const rosa = {

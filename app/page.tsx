@@ -11,13 +11,15 @@ import { ContoAllaRovescia } from "@/components/ContoAllaRovescia";
 import { VideoYouTube } from "@/components/VideoYouTube";
 import { IconaCalendario, IconaPin } from "@/components/icone";
 import { galleriaPartita } from "@/lib/drive";
-import { FOTO_HERO, FUOCO_HERO, classifica, fmt, mappa, giocate, partner, perCalendario, prossima, rosa, squadra, turno, ultimaConFoto } from "@/lib/dati";
+import { FOTO_HERO, FUOCO_HERO, RUOLI, classifica, fmt, mappa, giocate, partner, perCalendario, prossima, rosa, squadra, turno, ultimaConFoto } from "@/lib/dati";
 
 
 export default async function Home() {
   const casa = prossima ? squadra(prossima.casa) : null;
   const ospite = prossima ? squadra(prossima.ospite) : null;
-  const inEvidenza = rosa.giocatori.filter((g) => g.foto).slice(0, 4);
+  // La squadra in home: otto ritratti, alternando i ruoli (da PC se ne vedono quattro, uno per ruolo)
+  const conRitratto = RUOLI.map((r) => rosa.giocatori.filter((g) => g.ruolo === r.id && g.foto));
+  const inEvidenza = [0, 1].flatMap((i) => conRitratto.map((gruppo) => gruppo[i])).filter(Boolean);
   // Dal campo: quattro foto dell'ultima partita con foto, prese a distanza (inizio, metà, fine)
   // se Drive non risponde, si ripiega sulla partita più recente con foto salvate nel sito
   let conFoto = ultimaConFoto;
@@ -131,9 +133,9 @@ export default async function Home() {
         <Contenitore>
           <TitoloSezione titolo="La squadra" link="Rosa" href="/squadra" className="mb-8 md:mb-12" />
         </Contenitore>
-        <div className="scorrevole flex gap-3 md:mx-auto md:grid md:max-w-[1240px] md:grid-cols-4 md:gap-4">
+        <div className="scorrevole flex gap-3 md:mx-auto md:grid md:max-w-[1240px] md:grid-cols-4 md:gap-4 md:[&>*:nth-child(n+5)]:hidden">
           {inEvidenza.map((g, i) => (
-            <Link key={i} href="/squadra" data-rivela style={{ "--r": i } as React.CSSProperties} className="w-[230px] shrink-0 shadow-[0_20px_50px_rgb(2_11_38/.45)] md:w-auto">
+            <Link key={i} href="/squadra" data-rivela style={{ "--r": i } as React.CSSProperties} className="w-[200px] shrink-0 shadow-[0_20px_50px_rgb(2_11_38/.45)] md:w-auto">
               <CartaGiocatore g={g} />
             </Link>
           ))}
