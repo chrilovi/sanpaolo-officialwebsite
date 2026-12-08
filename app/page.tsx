@@ -137,7 +137,7 @@ export default async function Home() {
       {/* Partner */}
       <section aria-label="Partner" className={`${SPAZIO_SEZIONE} pb-16 md:pb-28`}>
         <Contenitore>
-          <TitoloSezione titolo="Partner" link="Tutti" href="/partner" className="mb-8 md:mb-10" />
+          <TitoloSezione titolo="Partner" link="Tutti" href="/partner" className="mb-14 md:mb-20" />
         </Contenitore>
         <div data-rivela>
           <NastroPartner partner={partner} />

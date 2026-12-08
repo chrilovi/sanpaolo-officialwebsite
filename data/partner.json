@@ -5,7 +5,8 @@
     "sfondo": "#FCCA18",
     "url": null,
     "bianco": "/img/partner/bianco/angeloguardo.png",
-    "rapporto": 2.515
+    "colore": "/img/partner/colori/angeloguardo.webp",
+    "rapporto": 2.494
   },
   {
     "nome": "Arrusti e Mancia da Sebastian",
@@ -13,6 +14,7 @@
     "sfondo": "#FFFFFF",
     "url": null,
     "bianco": "/img/partner/bianco/arrusti.png",
+    "colore": "/img/partner/colori/arrusti.webp",
     "rapporto": 1.085
   },
   {
@@ -21,6 +23,7 @@
     "sfondo": "#EFEEF3",
     "url": null,
     "bianco": "/img/partner/bianco/sostebrevi.png",
+    "colore": "/img/partner/colori/sostebrevi.webp",
     "rapporto": 2.485
   },
   {
@@ -29,7 +32,8 @@
     "sfondo": "#F0EFF4",
     "url": null,
     "bianco": "/img/partner/bianco/giuffrida.png",
-    "rapporto": 2.515
+    "colore": "/img/partner/colori/giuffrida.webp",
+    "rapporto": 2.506
   },
   {
     "nome": "Point Way",
@@ -37,7 +41,8 @@
     "sfondo": "#FFFFFF",
     "url": null,
     "bianco": "/img/partner/bianco/pointway.png",
-    "rapporto": 1.51
+    "colore": "/img/partner/colori/pointway.webp",
+    "rapporto": 1.507
   },
   {
     "nome": "Romano Gomme",
@@ -45,7 +50,8 @@
     "sfondo": "#FFFFFF",
     "url": null,
     "bianco": "/img/partner/bianco/romano.png",
-    "rapporto": 1.421
+    "colore": "/img/partner/colori/romano.webp",
+    "rapporto": 1.425
   },
   {
     "nome": "Sapone & Saponi",
@@ -53,6 +59,7 @@
     "sfondo": "#FFFFFF",
     "url": null,
     "bianco": "/img/partner/bianco/sapone.png",
+    "colore": "/img/partner/colori/sapone.webp",
     "rapporto": 1.91
   },
   {
@@ -61,7 +68,8 @@
     "sfondo": "#000000",
     "url": null,
     "bianco": "/img/partner/bianco/boero.png",
-    "rapporto": 1.242
+    "colore": "/img/partner/colori/boero.webp",
+    "rapporto": 1.244
   },
   {
     "nome": "Edil Giorgia",
@@ -69,6 +77,7 @@
     "sfondo": "#FFFFFF",
     "url": null,
     "bianco": "/img/partner/bianco/edilgiorgia.png",
+    "colore": "/img/partner/colori/edilgiorgia.webp",
     "rapporto": 1.855
   },
   {
@@ -77,7 +86,8 @@
     "sfondo": "#004D91",
     "url": null,
     "bianco": "/img/partner/bianco/scdecorazioni.png",
-    "rapporto": 2.006
+    "colore": "/img/partner/colori/scdecorazioni.webp",
+    "rapporto": 2.017
   },
   {
     "nome": "Acqua World",
@@ -85,7 +95,8 @@
     "sfondo": "#FDFEFF",
     "url": null,
     "bianco": "/img/partner/bianco/acquaworld.png",
-    "rapporto": 3.372
+    "colore": "/img/partner/colori/acquaworld.webp",
+    "rapporto": 3.452
   },
   {
     "nome": "Top Paint",
@@ -93,7 +104,8 @@
     "sfondo": "#F7F7F7",
     "url": null,
     "bianco": "/img/partner/bianco/toppaint.png",
-    "rapporto": 1.474
+    "colore": "/img/partner/colori/toppaint.webp",
+    "rapporto": 1.481
   },
   {
     "nome": "Studio Tecnico Di Caro",
@@ -101,7 +113,8 @@
     "sfondo": "#C1C2C4",
     "url": null,
     "bianco": "/img/partner/bianco/dicaro.png",
-    "rapporto": 2.571
+    "colore": "/img/partner/colori/dicaro.webp",
+    "rapporto": 2.896
   },
   {
     "nome": "Salumeria F.lli Pavano",
@@ -109,7 +122,8 @@
     "sfondo": "#FFFFFF",
     "url": null,
     "bianco": "/img/partner/bianco/pavano.png",
-    "rapporto": 1.978
+    "colore": "/img/partner/colori/pavano.webp",
+    "rapporto": 1.986
   },
   {
     "nome": "Ficostation",
@@ -117,6 +131,7 @@
     "sfondo": "#FFFFFF",
     "url": null,
     "bianco": "/img/partner/bianco/ficostation.png",
+    "colore": "/img/partner/colori/ficostation.webp",
     "rapporto": 0.67
   },
   {
@@ -125,6 +140,7 @@
     "sfondo": "#FFFFFF",
     "url": null,
     "bianco": "/img/partner/bianco/russo.png",
-    "rapporto": 1.065
+    "colore": "/img/partner/colori/russo.webp",
+    "rapporto": 1.059
   }
 ]

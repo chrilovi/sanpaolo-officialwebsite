@@ -101,7 +101,7 @@ export const RUOLI: { id: Ruolo; titolo: string }[] = [
   { id: "attaccante", titolo: "Attaccanti" },
 ];
 
-export type Partner = { nome: string; logo: string; bianco: string; rapporto: number; sfondo: string; url: string | null };
+export type Partner = { nome: string; logo: string; bianco: string; colore: string; rapporto: number; sfondo: string; url: string | null };
 export const partner = partnerJson as Partner[];
 export const club = clubJson;
 

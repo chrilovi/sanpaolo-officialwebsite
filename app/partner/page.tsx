@@ -17,7 +17,7 @@ export default function PaginaPartner() {
             const contenuto = (
               <>
                 <span className="flex h-28 items-center justify-center text-[13px] md:h-40 md:text-[19px]">
-                  <LogoPartner p={p} className="opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
+                  <LogoPartner p={p} className="opacity-95 transition-opacity duration-300 group-hover:opacity-100" />
                 </span>
                 <span className="text-center text-xs font-light leading-snug text-white/70 md:text-sm">{p.nome}</span>
               </>

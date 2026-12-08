@@ -12,7 +12,13 @@
     "campo": {
       "nome": "Stadio “Pippo Scatà”",
       "citta": "Solarino"
-    }
+    },
+    "video": [
+      {
+        "tipo": "highlights",
+        "youtube": "https://youtu.be/Cxx9kMacqKk"
+      }
+    ]
   },
   {
     "slug": "2026-11-07-sportland-san-paolo",

@@ -29,7 +29,18 @@ export function Diapositive({ foto, intervallo = 6000 }: { foto: string[]; inter
         const classi = `absolute inset-0 size-full object-cover object-[center_35%] transition-[opacity,transform] ease-out ${qui ? "scale-100 opacity-100 duration-[1600ms,7000ms]" : "scale-[1.08] opacity-0 duration-[1600ms,0ms]"}`;
         return src.startsWith("https://") ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={src} src={src} alt="" loading={i === 0 ? "eager" : "lazy"} decoding="async" className={classi} />
+          <img
+            key={src}
+            src={src}
+            alt=""
+            loading={i === 0 ? "eager" : "lazy"}
+            decoding="async"
+            className={classi}
+            // la copertina YouTube in alta risoluzione non esiste per tutti i video: si ripiega su quella standard
+            onError={(e) => {
+              if (src.includes("maxresdefault")) e.currentTarget.src = src.replace("maxresdefault", "hqdefault");
+            }}
+          />
         ) : (
           <Image key={src} src={src} alt="" fill priority={i === 0} quality={85} sizes="100vw" className={classi} />
         );

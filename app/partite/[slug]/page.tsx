@@ -7,6 +7,7 @@ import { Galleria } from "@/components/Galleria";
 import { Stemma } from "@/components/Stemma";
 import { VideoYouTube } from "@/components/VideoYouTube";
 import { galleriaPartita, heroPartita } from "@/lib/drive";
+import { idYoutube } from "@/lib/youtube";
 import { fmt, giocate, partita, squadra, vicine, type Video } from "@/lib/dati";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -28,9 +29,11 @@ export default async function SchedaPartita({ params }: Props) {
   const ospite = squadra(p.ospite);
   const { prima, dopo } = vicine(p.slug);
   const { foto, copertina } = await galleriaPartita(p);
-  const hero = await heroPartita(p, copertina);
   const highlights = (p.video ?? []).filter((v) => v.tipo !== "intervista");
   const interviste = (p.video ?? []).filter((v) => v.tipo === "intervista");
+  // senza foto, la copertina degli highlights fa da sfondo
+  let hero = await heroPartita(p, copertina);
+  if (!hero.length && highlights.length) hero = [`https://i.ytimg.com/vi/${idYoutube(highlights[0].youtube)}/maxresdefault.jpg`];
 
   // invito a scorrere: verso la prima sezione che c'è
   const primaSezione = highlights.length

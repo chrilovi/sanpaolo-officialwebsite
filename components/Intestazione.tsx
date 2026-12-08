@@ -22,12 +22,9 @@ export function Intestazione() {
   return (
     <>
       <header className="absolute inset-x-0 top-0 z-30">
-        <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-4 md:px-8 md:py-7">
-          <Link href="/" aria-label="Home">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/stemmi/san-paolo.svg" alt="Stemma ASD Atletico San Paolo" className="h-[50px] w-auto md:h-16" />
-          </Link>
-          <nav aria-label="Menu principale" className="squadra hidden gap-10 text-[15px] tracking-[.12em] md:flex">
+        {/* niente stemma in alto: c'è già nella hero. Voci al centro (PC), solo il menu a destra (telefono) */}
+        <div className="mx-auto flex max-w-[1240px] items-center justify-end px-5 py-4 md:justify-center md:px-8 md:py-8">
+          <nav aria-label="Menu principale" className="squadra hidden gap-12 text-[15px] tracking-[.12em] md:flex">
             {VOCI.map((v) => {
               const qui = attiva(v.href, percorso);
               return (
