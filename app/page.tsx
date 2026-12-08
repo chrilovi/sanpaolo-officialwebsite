@@ -11,7 +11,7 @@ import { CarosselloHighlights } from "@/components/CarosselloHighlights";
 import { Fila } from "@/components/Fila";
 import { FrecciaGiu } from "@/components/FrecciaGiu";
 import { galleriaPartita, heroPartita } from "@/lib/drive";
-import { FOTO_HERO, FUOCO_HERO, RUOLI, classifica, fmt, giocate, partner, perCalendario, prossima, rosa, squadra, turno, ultimaConFoto } from "@/lib/dati";
+import { FOTO_HERO, FUOCO_HERO, RUOLI, classifica, fmt, giocate, partner, perCalendario, prossima, rosa, squadra, turno, } from "@/lib/dati";
 
 
 export default async function Home() {
@@ -24,14 +24,16 @@ export default async function Home() {
       .sort((a, b) => (a.numero ?? 999) - (b.numero ?? 999))
       .map((g, i) => ({ g, ruolo: i === 0 ? r.titolo : null })),
   );
-  // Dal campo: quattro foto dell'ultima partita con foto, prese a distanza (inizio, metà, fine)
-  // se Drive non risponde, si ripiega sulla partita più recente con foto salvate nel sito
-  let conFoto = ultimaConFoto;
-  let tutte = conFoto ? (await galleriaPartita(conFoto)).foto : [];
-  if (tutte.length < 3) {
-    conFoto = giocate.slice().reverse().find((p) => (p.galleria?.length ?? 0) >= 3) ?? null;
-    tutte = conFoto?.galleria ?? [];
-  }
+  // Dal campo: scatti misti da tutte le partite con foto, dalle più recenti. Per ogni partita si usano le foto
+  // scelte per la hero (quelle del post Instagram), prendendone una a turno da ogni partita
+  const conFotoTutte = giocate.slice().reverse().filter((p) => p.drive || p.galleria?.length || p.hero?.length);
+  const perPartita = await Promise.all(
+    conFotoTutte.map(async (p) => ({ p, foto: (await heroPartita(p, (await galleriaPartita(p)).copertina)).map((u) => u.replace(/=w2400$/, "=w1200")) })),
+  );
+  const scatti: { src: string; p: (typeof giocate)[number] }[] = [];
+  for (let giro = 0; scatti.length < 5 && perPartita.some((x) => x.foto[giro]); giro++)
+    for (const x of perPartita) if (x.foto[giro] && scatti.length < 5) scatti.push({ src: x.foto[giro], p: x.p });
+  const fotografi = [...new Set(conFotoTutte.map((p) => p.fotografo).filter(Boolean))];
   // Highlights di tutte le partite che ne hanno, dalla più recente. Copertina: quella scelta nel video,
   // altrimenti la prima foto della partita, altrimenti una delle foto della home
   const highlights = await Promise.all(
@@ -52,8 +54,6 @@ export default async function Home() {
         };
       }),
   );
-  const passo = tutte.length > 8 ? Math.floor(tutte.length / 4) : 1;
-  const foto = [0, 1, 2, 3].map((i) => tutte[i * passo]).filter(Boolean);
 
   return (
     <>
@@ -150,29 +150,38 @@ export default async function Home() {
       </section>
       )}
 
-      {/* Dal campo: le foto dell'ultima partita */}
-      {conFoto && foto.length >= 3 && (
+      {/* Dal campo: scatti misti delle partite, la CTA porta alla pagina Foto */}
+      {scatti.length >= 3 && (
         <section aria-label="Dal campo" className={SPAZIO_SEZIONE}>
           <Contenitore>
-            <TitoloSezione titolo="Dal campo" link="Tutte le foto" href="/foto" className="mb-8 md:mb-10" />
-            <Link href={`/partite/${conFoto.slug}#galleria`} className="grid auto-rows-[120px] grid-cols-2 gap-1.5 md:auto-rows-[220px] md:grid-cols-4 md:gap-3">
-              {foto.slice(0, 4).map((f, i) => (
-                <span key={f.src} className={`relative overflow-hidden ${i === 0 ? "col-span-2 row-span-2" : i === 3 ? "hidden md:col-span-2 md:block" : ""}`}>
-                  {f.esterna ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={i === 0 ? (f.srcGrande ?? f.src) : f.src} alt={f.alt} loading="lazy" referrerPolicy="no-referrer" className="assesta absolute inset-0 size-full object-cover" />
-                  ) : (
-                    <Image src={f.src} alt={f.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="assesta object-cover" />
-                  )}
-                </span>
-              ))}
-            </Link>
-            <p className="didascalia mt-4 flex justify-between gap-4">
-              <span>
-                {squadra(conFoto.casa).breve}-{squadra(conFoto.ospite).breve} {conFoto.gol?.join("-")}
-              </span>
-              {conFoto.fotografo && <span>Foto di {conFoto.fotografo}</span>}
+            <TitoloSezione titolo="Dal campo" className="mb-3" />
+            <p className="didascalia mb-6 max-w-[560px] md:mb-10">
+              Gol, abbracci e spogliatoio: la stagione del San Paolo partita dopo partita{fotografi.length ? `, negli scatti di ${fotografi.join(" e ")}` : ""}.
             </p>
+            <div className="grid auto-rows-[120px] grid-cols-2 gap-1.5 md:auto-rows-[210px] md:grid-cols-4 md:gap-3">
+              {scatti.map(({ src, p }, i) => (
+                <Link
+                  key={src}
+                  href={`/partite/${p.slug}#galleria`}
+                  className={`group relative overflow-hidden bg-carta ${i === 0 ? "col-span-2 row-span-2" : ""}`}
+                >
+                  {src.startsWith("https://") ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={src} alt={`${squadra(p.casa).nome}-${squadra(p.ospite).nome}`} loading="lazy" referrerPolicy="no-referrer" className="assesta absolute inset-0 size-full object-cover" />
+                  ) : (
+                    <Image src={src} alt={`${squadra(p.casa).nome}-${squadra(p.ospite).nome}`} fill sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"} className="assesta object-cover" />
+                  )}
+                  <span aria-hidden="true" className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/85 to-transparent px-3 pb-2.5 pt-8 text-[12px] text-white/90 md:px-4 md:pb-3 md:text-[13px]">
+                    {squadra(p.casa).breve}–{squadra(p.ospite).breve} {p.gol?.join("-")}
+                  </span>
+                </Link>
+              ))}
+            </div>
+            <div className="mt-6 md:mt-8">
+              <Link href="/foto" className="inline-flex h-12 items-center gap-2 border border-oro px-5 text-[12px] font-bold uppercase text-oro transition-colors hover:bg-oro hover:text-navy">
+                Vai a tutte le foto →
+              </Link>
+            </div>
           </Contenitore>
         </section>
       )}
