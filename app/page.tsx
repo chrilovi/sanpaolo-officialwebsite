@@ -52,10 +52,10 @@ export default function Home() {
       {/* Calendario */}
       <section id="calendario" aria-label="Calendario" className={`scroll-mt-4 ${SPAZIO_SEZIONE}`}>
         <Contenitore>
-          <TitoloSezione titolo="Calendario" link="Partite" href="/partite" className="mb-6 md:mb-10" />
+          <TitoloSezione titolo="Calendario" link="Partite" href="/partite" className="mb-8 md:mb-10" />
         </Contenitore>
         {/* Telefono: scorre di lato. PC: una riga con la prossima e gli ultimi due risultati */}
-        <div className="scorrevole flex gap-3 overflow-x-auto px-5 md:mx-auto md:grid md:max-w-[1240px] md:grid-cols-3 md:gap-4 md:overflow-visible md:px-8 md:[&>*:nth-child(n+4)]:hidden">
+        <div className="scorrevole flex gap-3 md:mx-auto md:grid md:max-w-[1240px] md:grid-cols-3 md:gap-4 md:[&>*:nth-child(n+4)]:hidden">
           {perCalendario.slice(0, 6).map((p, i) => (
             <SchedaPartita key={p.slug} p={p} ordine={i} />
           ))}
@@ -74,14 +74,17 @@ export default function Home() {
         </Contenitore>
       </section>
 
-      {/* La squadra */}
-      <section aria-label="La squadra" className={SPAZIO_SEZIONE}>
+      {/* La squadra: su foto a tutta larghezza, per cambiare ritmo rispetto alle altre sezioni */}
+      <section aria-label="La squadra" className="relative isolate mt-28 overflow-hidden py-24 md:mt-32 md:py-32">
+        <Image src="/img/foto/club-squadra.jpg" alt="" fill quality={85} sizes="100vw" className="-z-20 object-cover object-[center_30%]" />
+        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#04123a_0%,rgb(4_18_58/.55)_22%,rgb(4_18_58/.35)_50%,rgb(4_18_58/.7)_80%,#04123a_100%)]" />
         <Contenitore>
-          <TitoloSezione titolo="La squadra" link="Rosa" href="/squadra" className="mb-6 md:mb-10" />
+          <p data-rivela className="occhiello ombra-testo mb-4">{club.motto[0]} {club.motto[1]}</p>
+          <TitoloSezione titolo="La squadra" link="Rosa" href="/squadra" className="mb-8 md:mb-12" />
         </Contenitore>
-        <div className="scorrevole flex gap-3 overflow-x-auto px-5 md:mx-auto md:grid md:max-w-[1240px] md:grid-cols-4 md:gap-4 md:overflow-visible md:px-8">
+        <div className="scorrevole flex gap-3 md:mx-auto md:grid md:max-w-[1240px] md:grid-cols-4 md:gap-4">
           {inEvidenza.map((g, i) => (
-            <Link key={i} href="/squadra" data-rivela style={{ "--r": i } as React.CSSProperties} className="w-[230px] shrink-0 md:w-auto">
+            <Link key={i} href="/squadra" data-rivela style={{ "--r": i } as React.CSSProperties} className="w-[230px] shrink-0 shadow-[0_20px_50px_rgb(2_11_38/.45)] md:w-auto">
               <CartaGiocatore g={g} />
             </Link>
           ))}
@@ -92,7 +95,7 @@ export default function Home() {
       {ultimaConFoto && foto.length >= 3 && (
         <section aria-label="Dal campo" className={SPAZIO_SEZIONE}>
           <Contenitore>
-            <TitoloSezione titolo="Dal campo" link="Gallery" href={`/partite/${ultimaConFoto.slug}`} className="mb-6 md:mb-10" />
+            <TitoloSezione titolo="Dal campo" link="Gallery" href={`/partite/${ultimaConFoto.slug}`} className="mb-8 md:mb-10" />
             <Link data-rivela href={`/partite/${ultimaConFoto.slug}#galleria`} className="grid auto-rows-[120px] grid-cols-2 gap-1.5 md:auto-rows-[220px] md:grid-cols-4 md:gap-3">
               {foto.slice(0, 4).map((f, i) => (
                 <span key={f.src} className={`relative overflow-hidden ${i === 0 ? "col-span-2 row-span-2" : i === 3 ? "hidden md:col-span-2 md:block" : ""}`}>
@@ -110,27 +113,13 @@ export default function Home() {
         </section>
       )}
 
-      {/* Il club */}
-      <section aria-label="Il club" className="relative isolate mt-16 md:mt-28">
-        <Image src="/img/foto/club-squadra.jpg" alt="" fill quality={85} sizes="100vw" className="-z-20 object-cover object-[center_30%]" />
-        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,transparent_20%,rgb(4_18_58/.6)_55%,#04123a_85%)] md:bg-[linear-gradient(90deg,rgb(4_18_58/.9),rgb(4_18_58/.5)_45%,transparent_75%)]" />
-        <Contenitore className="flex flex-col gap-[18px] pb-12 pt-[280px] md:gap-7 md:py-28">
-          <p data-rivela className="occhiello">Il club</p>
-          <h2 data-rivela className="titolo sfumato max-w-[760px] text-[42px] md:text-[76px]">
-            {club.motto[0]} {club.motto[1]}
-          </h2>
-          <p data-rivela className="max-w-[520px] text-[15px] font-light leading-[1.75] text-white/90 md:text-[17px]">{club.intro}</p>
-          <Link href="/squadra#organigramma" className="link-oro md:text-xs">Chi siamo →</Link>
-        </Contenitore>
-      </section>
-
       {/* Ultimi post Instagram */}
       <Instagram />
 
       {/* Partner */}
       <section aria-label="Partner" className={`${SPAZIO_SEZIONE} pb-16 md:pb-28`}>
         <Contenitore>
-          <TitoloSezione titolo="Partner" link="Tutti" href="/partner" className="mb-6 md:mb-10" />
+          <TitoloSezione titolo="Partner" link="Tutti" href="/partner" className="mb-8 md:mb-10" />
         </Contenitore>
         <div data-rivela>
           <NastroPartner partner={partner} />

@@ -11,7 +11,7 @@ export function Contenitore({ children, className = "" }: { children: ReactNode;
 }
 
 /** Spaziatura verticale standard tra le sezioni */
-export const SPAZIO_SEZIONE = "pt-16 md:pt-28";
+export const SPAZIO_SEZIONE = "pt-28 md:pt-32";
 
 /** Testata delle pagine interne: foto, velo blu e titolo in Vanguard */
 export function Banner({ foto, occhiello, titolo, children }: { foto: string; occhiello: string; titolo: ReactNode; children?: ReactNode }) {

@@ -130,10 +130,19 @@ body {
   .ombra-testo {
     text-shadow: 0 2px 18px rgb(2 11 38 / 0.45);
   }
+  /* Slider orizzontali da telefono: partono dalla stessa linea dei titoli,
+     si agganciano a quella linea e scorrono solo di lato */
   .scorrevole {
     scrollbar-width: none;
     scroll-snap-type: x mandatory;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    padding-inline: 20px;
+    scroll-padding-inline: 20px;
   }
+
   .scorrevole::-webkit-scrollbar {
     display: none;
   }
@@ -194,6 +203,10 @@ body {
   opacity: 1;
   transform: none;
 }
+/* dentro gli slider le schede entrano solo in dissolvenza, senza spostarsi in verticale */
+.js-anim .scorrevole [data-rivela] {
+  transform: none;
+}
 
 /* Entrata dei testi dell'hero al caricamento */
 @keyframes sali {
@@ -234,6 +247,14 @@ body {
 .voce-nav:hover::after,
 .voce-nav[aria-current="page"]::after {
   transform: scaleX(1);
+}
+
+@media (min-width: 768px) {
+  .scorrevole {
+    overflow: visible;
+    padding-inline: 32px;
+    scroll-padding-inline: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
