@@ -42,7 +42,7 @@ export function Classifica({ completa = false, dati = classifica }: { completa?:
             <div
               role="row"
               key={r.squadra}
-              className={`grid ${colonne} items-center gap-1.5 border-t md:gap-2 border-white/9 py-3 pr-2.5 md:py-3.5 ${noi ? "bg-oro/12 font-semibold text-white" : "font-normal text-white/86"}`}
+              className={`grid ${colonne} items-center gap-1.5 border-t md:gap-2 border-white/9 py-3 pr-2.5 md:py-3.5 ${noi ? "bg-royal/25 font-semibold text-white" : "font-normal text-white/86"}`}
             >
               <span className={`self-stretch ${z ? coloreZona[z] : ""}`} />
               <span role="cell">{pos}</span>
@@ -73,8 +73,8 @@ export function Classifica({ completa = false, dati = classifica }: { completa?:
       </div>
       {(dati.zone.promozione.length > 0 || dati.zone.playoff.length > 0) && (
         <p className="flex flex-col gap-2.5 text-[13px] text-white/75">
-          {dati.zone.promozione.length > 0 && <span className="flex items-center gap-2.5"><span className="size-3 bg-promo" />Promozione in Seconda Categoria</span>}
-          {dati.zone.playoff.length > 0 && <span className="flex items-center gap-2.5"><span className="size-3 bg-playoff" />Playoff</span>}
+          {dati.zone.promozione.length > 0 && <span className="flex items-center gap-2.5"><span className="h-3 w-[3px] bg-promo" />Promozione in Seconda Categoria</span>}
+          {dati.zone.playoff.length > 0 && <span className="flex items-center gap-2.5"><span className="h-3 w-[3px] bg-playoff" />Playoff</span>}
         </p>
       )}
     </div>

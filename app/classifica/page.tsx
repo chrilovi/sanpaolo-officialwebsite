@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Contenitore, Sottotitolo, Testata } from "@/components/blocchi";
+import { Contenitore, Testata } from "@/components/blocchi";
 import { Classifica } from "@/components/Classifica";
 import { classifica, classificaTrofeo, fmt, partite } from "@/lib/dati";
 import { SchedeClassifica } from "./SchedeClassifica";
@@ -11,9 +11,7 @@ export default function PaginaClassifica() {
   const primaTrofeo = partite.find((p) => p.competizione && !p.gol);
   return (
     <>
-      <Testata occhiello="Stagione 2026/2027" titolo="Classifica">
-        <Sottotitolo>Campionato e Trofeo delle Province</Sottotitolo>
-      </Testata>
+      <Testata occhiello="Stagione 2026/2027" titolo="Classifica" />
       <Contenitore className="pb-20 md:pb-32">
         <SchedeClassifica
           schede={[

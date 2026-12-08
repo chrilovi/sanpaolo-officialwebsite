@@ -79,7 +79,6 @@ export default async function Home() {
 
       {/* Classifica */}
       <section aria-label="Classifica" className={`relative isolate ${SPAZIO_SEZIONE}`}>
-        <span aria-hidden="true" className="puntini absolute inset-0 -z-10" />
         <Contenitore>
           <TitoloSezione titolo="Classifica" link="Completa" href="/classifica" className="mb-3" />
           <p data-rivela className="etichetta mb-6 md:mb-10">{classifica.girone}, dopo la {classifica.dopoGiornata}ª giornata</p>
@@ -117,9 +116,9 @@ export default async function Home() {
                 <span key={f.src} className={`relative overflow-hidden ${i === 0 ? "col-span-2 row-span-2" : i === 3 ? "hidden md:col-span-2 md:block" : ""}`}>
                   {f.esterna ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={i === 0 ? (f.srcGrande ?? f.src) : f.src} alt={f.alt} loading="lazy" className="absolute inset-0 size-full object-cover transition duration-500 hover:scale-[1.04]" />
+                    <img src={i === 0 ? (f.srcGrande ?? f.src) : f.src} alt={f.alt} loading="lazy" className="absolute inset-0 size-full object-cover" />
                   ) : (
-                    <Image src={f.src} alt={f.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition duration-500 hover:scale-[1.04]" />
+                    <Image src={f.src} alt={f.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
                   )}
                 </span>
               ))}

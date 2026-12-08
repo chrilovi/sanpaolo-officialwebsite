@@ -100,7 +100,7 @@ export async function Instagram() {
                   className={`group relative block aspect-[4/5] overflow-hidden bg-carta ${i >= pari ? "max-md:hidden" : ""}`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.immagine} alt={p.didascalia.slice(0, 120) || "Post Instagram del San Paolo"} loading="lazy" className="size-full object-cover transition duration-700 group-hover:scale-[1.05]" />
+                  <img src={p.immagine} alt={p.didascalia.slice(0, 120) || "Post Instagram del San Paolo"} loading="lazy" className="size-full object-cover" />
                   <span aria-hidden="true" className="absolute inset-0 flex items-end bg-gradient-to-t from-navy/85 via-navy/10 to-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100">
                     <span className="line-clamp-3 text-xs font-light leading-relaxed text-white">{p.didascalia}</span>
                   </span>

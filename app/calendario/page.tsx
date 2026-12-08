@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Contenitore, Sottotitolo, Testata } from "@/components/blocchi";
+import { Contenitore, Testata } from "@/components/blocchi";
 import { SchedaPartita } from "@/components/partite";
 import { partite } from "@/lib/dati";
 
@@ -8,9 +8,7 @@ export const metadata: Metadata = { title: "Calendario", description: "Calendari
 export default function PaginaCalendario() {
   return (
     <>
-      <Testata occhiello="Stagione 2026/2027" titolo="Calendario">
-        <Sottotitolo>Terza Categoria e Trofeo delle Province</Sottotitolo>
-      </Testata>
+      <Testata occhiello="Stagione 2026/2027" titolo="Calendario" />
       {/* tutte le partite in ordine: giocate (blu pieno), la prossima (blu acceso), poi quelle da giocare (contorno) */}
       <Contenitore className="pb-20 md:pb-32">
         <section aria-label="Calendario" className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-3 [&>*]:min-w-0">

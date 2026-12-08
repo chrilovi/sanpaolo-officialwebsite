@@ -25,7 +25,7 @@ export function VideoYouTube({ v }: { v: Video }) {
         ) : (
           <button type="button" onClick={() => setAttivo(true)} aria-label={`Guarda: ${v.titolo ?? v.tipo}`} className="group absolute inset-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" className="size-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+            <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" className="size-full object-cover" />
             <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/10 to-transparent" />
             <span aria-hidden="true" className="absolute left-1/2 top-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-oro text-navy transition group-hover:scale-110 md:size-20">
               <svg width="22" height="24" viewBox="0 0 22 24"><path d="M2 2l18 10L2 22z" fill="currentColor" /></svg>
