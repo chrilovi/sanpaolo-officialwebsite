@@ -150,9 +150,29 @@ body {
         linear-gradient(180deg, rgb(4 18 58 / 0) 26%, rgb(4 18 58 / 0.4) 44%, rgb(4 18 58 / 0.78) 62%, rgb(4 18 58 / 0.94) 82%, #04123a 100%);
     }
   }
+  /* Velo delle testate con foto (Squadra, Partner): stesso principio della hero */
+  .velo-testata {
+    background:
+      linear-gradient(180deg, rgb(2 11 38 / 0.5) 0%, rgb(2 11 38 / 0.12) 16%, rgb(2 11 38 / 0) 28%),
+      linear-gradient(180deg, rgb(4 18 58 / 0) 34%, rgb(4 18 58 / 0.34) 46%, rgb(4 18 58 / 0.78) 57%, #04123a 66%, #04123a 80%, rgb(4 18 58 / 0) 100%);
+  }
+  @media (min-width: 768px) {
+    .velo-testata {
+      background:
+        linear-gradient(180deg, rgb(2 11 38 / 0.6) 0%, rgb(2 11 38 / 0.16) 18%, rgb(2 11 38 / 0) 32%),
+        linear-gradient(90deg, rgb(4 18 58 / 0.82) 0%, rgb(4 18 58 / 0.6) 30%, rgb(4 18 58 / 0.2) 52%, rgb(4 18 58 / 0) 66%),
+        linear-gradient(180deg, rgb(4 18 58 / 0) 45%, rgb(4 18 58 / 0.7) 80%, #04123a 100%);
+    }
+  }
   /* due ombre: una stretta che stacca il bordo delle lettere, una larga che le solleva dalla foto */
   .ombra-testo {
     text-shadow: 0 1px 2px rgb(2 11 38 / 0.5), 0 2px 20px rgb(2 11 38 / 0.5);
+  }
+  /* i titoli con la sfumatura hanno le lettere trasparenti: l'ombra del testo si vedrebbe attraverso e spegnerebbe il giallo.
+     Per loro l'ombra è un filtro, che resta dietro */
+  .ombra-testo .sfumato {
+    text-shadow: none;
+    filter: drop-shadow(0 2px 12px rgb(2 11 38 / 0.55));
   }
   /* Slider orizzontali da telefono: partono dalla stessa linea dei titoli,
      si agganciano a quella linea e scorrono solo di lato */

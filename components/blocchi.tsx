@@ -13,16 +13,17 @@ export function Contenitore({ children, className = "" }: { children: ReactNode;
 /** Spaziatura verticale standard tra le sezioni */
 export const SPAZIO_SEZIONE = "pt-20 md:pt-32";
 
-/** Testata delle pagine interne: foto, velo blu e titolo in Vanguard */
+/** Testata delle pagine interne: foto, velo blu e titolo in Vanguard.
+ *  Da telefono la foto sta nella parte alta, quasi intera, e sfuma nel blu: il titolo giallo sta sul blu e non sulle maglie gialle */
 export function Banner({ foto, occhiello, titolo, children }: { foto: string; occhiello: string; titolo: ReactNode; children?: ReactNode }) {
   return (
-    <section className="relative isolate flex h-[380px] flex-col justify-end md:h-[520px]">
-      <Image src={foto} alt="" fill priority quality={85} sizes="100vw" className="-z-20 object-cover object-[center_35%]" />
-      <span aria-hidden="true" className="velo absolute inset-0 -z-10" />
-      {/* leggera ombra dietro al titolo, in basso */}
-      <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgb(4_18_58/.5),rgb(4_18_58/.35)_45%,transparent_70%)]" />
-      <Contenitore className="ombra-testo flex flex-col gap-4 pb-10 md:gap-6 md:pb-16">
-        <p className="occhiello entra">{occhiello}</p>
+    <section className="relative isolate flex h-[424px] flex-col justify-end md:h-[520px]">
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-20 h-[66%] md:h-full">
+        <Image src={foto} alt="" fill priority quality={85} sizes="100vw" className="object-cover object-[center_35%]" />
+      </div>
+      <span aria-hidden="true" className="velo-testata absolute inset-0 -z-10" />
+      <Contenitore className="ombra-testo flex flex-col gap-3.5 pb-7 md:gap-6 md:pb-16">
+        <p className="occhiello entra font-semibold">{occhiello}</p>
         <h1 className="titolo sfumato entra text-[58px] md:text-[104px]" style={{ "--r": 1 } as React.CSSProperties}>
           {titolo}
         </h1>
@@ -55,7 +56,7 @@ export function Testata({ occhiello, titolo, children }: { occhiello: string; ti
 
 /** Sottotitolo delle testate: Montserrat Light */
 export function Sottotitolo({ children }: { children: ReactNode }) {
-  return <p className="max-w-[560px] text-[13px] font-light leading-relaxed tracking-[.12em] text-white/90 uppercase md:text-[15px]">{children}</p>;
+  return <p className="max-w-[560px] text-[13px] font-normal leading-relaxed tracking-[.1em] text-white/90 uppercase md:text-[15px] md:font-light md:tracking-[.12em]">{children}</p>;
 }
 
 /** Titolo di sezione con link testuale a destra */
