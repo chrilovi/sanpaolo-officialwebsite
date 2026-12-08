@@ -138,6 +138,15 @@ body {
   .link-oro:hover {
     color: #ffd84d;
   }
+  /* Titolo "vuoto": solo il bordo giallo, come COMUNICATO nei post */
+  .titolo-vuoto {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-oro);
+    padding-right: 0.14em;
+  }
+  @media (min-width: 768px) {
+    .titolo-vuoto { -webkit-text-stroke-width: 2px; }
+  }
   .contorno {
     color: transparent;
     -webkit-text-stroke: 1px rgb(255 196 0 / 0.55);
