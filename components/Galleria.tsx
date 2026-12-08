@@ -12,9 +12,9 @@ function Immagine({ f, grande = false, sizes }: { f: Foto; grande?: boolean; siz
   const src = grande ? (f.srcGrande ?? f.src) : f.src;
   if (f.esterna) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt={f.alt} loading={grande ? "eager" : "lazy"} decoding="async" referrerPolicy="no-referrer" className={`absolute inset-0 size-full ${grande ? "object-contain" : "object-cover"}`} />;
+    return <img src={src} alt={f.alt} loading={grande ? "eager" : "lazy"} decoding="async" referrerPolicy="no-referrer" className={`absolute inset-0 size-full ${grande ? "object-contain" : "assesta object-cover"}`} />;
   }
-  return <Image src={src} alt={f.alt} fill sizes={sizes} className={grande ? "object-contain" : "object-cover"} />;
+  return <Image src={src} alt={f.alt} fill sizes={sizes} className={grande ? "object-contain" : "assesta object-cover"} />;
 }
 
 /** Forma della cella: per le foto di Drive un ritmo fisso (una grande ogni 10, una larga ogni 10) */

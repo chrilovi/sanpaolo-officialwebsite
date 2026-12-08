@@ -41,9 +41,9 @@ export function VideoYouTube({
         <button type="button" onClick={() => setAttivo(true)} aria-label={`Guarda: ${titolo}`} className="group absolute inset-0 text-left">
           {foto.startsWith("https://") ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={foto} alt="" loading="lazy" referrerPolicy="no-referrer" className="absolute inset-0 size-full object-cover" />
+            <img src={foto} alt="" loading="lazy" referrerPolicy="no-referrer" className="assesta absolute inset-0 size-full object-cover" />
           ) : (
-            <Image src={foto} alt="" fill sizes={sizes} className="object-cover" />
+            <Image src={foto} alt="" fill sizes={sizes} className="assesta object-cover" />
           )}
           <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgb(4_18_58/.55)_0%,rgb(4_18_58/.05)_30%,rgb(4_18_58/.1)_50%,rgb(4_18_58/.92)_100%)]" />
           {sopra && <span className="absolute left-4 top-4 pr-20 md:left-5 md:top-5">{sopra}</span>}

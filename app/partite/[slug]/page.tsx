@@ -100,7 +100,7 @@ export default async function SchedaPartita({ params }: Props) {
       {video.length > 0 && <SezioneVideo video={video} foto={hero} />}
 
       {foto.length > 0 && (
-        <section id="galleria" aria-label="Galleria fotografica" className="scroll-mt-6 pt-16 md:pt-28">
+        <section id="galleria" aria-label="Galleria fotografica" className="scroll-mt-6 pt-24 md:pt-36">
           <Contenitore>
             <div className="mb-6 flex items-end justify-between gap-3 md:mb-10">
               <h2 className="titolo sfumato text-[46px] md:text-[72px]">Galleria</h2>
@@ -138,7 +138,7 @@ function perMarcatore(gol: { nome: string; minuto: string }[]) {
     Ogni video ha per copertina una foto diversa della partita */
 function SezioneVideo({ video, foto }: { video: Video[]; foto: string[] }) {
   return (
-    <section id="video" aria-label="Video" className="scroll-mt-6 pt-16 md:pt-28">
+    <section id="video" aria-label="Video" className="scroll-mt-6 pt-24 md:pt-36">
       <Contenitore>
         <div className="mb-6 md:mb-10">
           <h2 className="titolo sfumato text-[46px] md:text-[72px]">Video</h2>

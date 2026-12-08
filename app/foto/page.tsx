@@ -35,9 +35,9 @@ export default async function PaginaFoto() {
                 >
                   {cop.startsWith("https://") ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={cop} alt="" loading={i < 2 ? "eager" : "lazy"} referrerPolicy="no-referrer" className="absolute inset-0 size-full object-cover" />
+                    <img src={cop} alt="" loading={i < 2 ? "eager" : "lazy"} referrerPolicy="no-referrer" className="assesta absolute inset-0 size-full object-cover" />
                   ) : (
-                    <Image src={cop} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover" />
+                    <Image src={cop} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="assesta object-cover" />
                   )}
                   <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgb(4_18_58/.92))]" />
                   <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 md:p-5">

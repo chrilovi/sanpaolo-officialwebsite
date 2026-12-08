@@ -60,7 +60,7 @@ export function Intestazione() {
       </header>
 
       {aperto && (
-        <div role="dialog" aria-modal="true" aria-label="Menu" className="menu-aperto fixed inset-0 z-50 flex flex-col bg-navy bg-[radial-gradient(90%_55%_at_100%_0%,rgb(0_71_217/.75),transparent_70%),radial-gradient(80%_50%_at_0%_100%,rgb(0_71_217/.55),transparent_70%),linear-gradient(180deg,#04123a,#020b26)] md:hidden">
+        <div role="dialog" aria-modal="true" aria-label="Menu" className="menu-aperto sfondo-menu fixed inset-0 z-50 flex flex-col md:hidden">
           <div className="flex items-center justify-between px-5 py-4">
             <Link href="/" aria-label="Home">
               {/* eslint-disable-next-line @next/next/no-img-element */}

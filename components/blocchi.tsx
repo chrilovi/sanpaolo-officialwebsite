@@ -11,7 +11,7 @@ export function Contenitore({ children, className = "" }: { children: ReactNode;
 }
 
 /** Spaziatura verticale standard tra le sezioni */
-export const SPAZIO_SEZIONE = "pt-20 md:pt-32";
+export const SPAZIO_SEZIONE = "pt-28 md:pt-40";
 
 /** Testata delle pagine interne: foto, velo blu e titolo in Vanguard.
  *  Da telefono la foto sta nella parte alta, quasi intera, e sfuma nel blu: il titolo giallo sta sul blu e non sulle maglie gialle */

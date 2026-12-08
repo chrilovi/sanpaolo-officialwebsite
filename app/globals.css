@@ -33,9 +33,10 @@ html {
 
 body {
   min-height: 100vh;
-  /* Sfondo: blu notte liscio, senza grana. Luci di blu royal alternate a destra e sinistra lungo la pagina,
+  /* Sfondo: blu notte con una grana appena percettibile. Luci di blu royal alternate a destra e sinistra lungo la pagina,
      e accanto a ognuna un riflesso caldo d'oro, tenue, come la luce dei riflettori sul campo */
   background:
+    url(/img/grana-leggera.png),
     radial-gradient(45% 360px at 0% 1250px, rgb(255 196 0 / 0.3), rgb(255 196 0 / 0.1) 40%, transparent 72%),
     radial-gradient(45% 320px at 100% 2550px, rgb(255 196 0 / 0.3), rgb(255 196 0 / 0.1) 40%, transparent 72%),
     radial-gradient(45% 360px at 0% 4100px, rgb(255 196 0 / 0.3), rgb(255 196 0 / 0.1) 40%, transparent 72%),
@@ -324,4 +325,47 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .entra, .menu-aperto { animation: none; }
   .voce-nav::after { transition: none; }
+}
+
+/* Scorrimento: due movimenti minimi, legati alla posizione nella pagina e non a un timer.
+   - i titoli in Vanguard si scoprono dal basso, come una scritta che sale da dietro una linea;
+   - le foto si "assestano": entrano appena ingrandite e tornano alla misura giusta mentre arrivano in vista.
+   Dove il browser non li supporta, o con "riduci movimento", la pagina resta ferma. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes scopri {
+      from { clip-path: inset(0 -0.3em 100% -0.3em); transform: translateY(0.35em); }
+      to { clip-path: inset(0 -0.3em -0.3em -0.3em); transform: none; }
+    }
+    @keyframes assesta {
+      from { scale: 1.08; }
+      to { scale: 1; }
+    }
+    main section h2.titolo {
+      animation: scopri linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 70%;
+    }
+    .assesta {
+      animation: assesta linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+/* Menu aperto da telefono: un fondo a "macchie" di luce, come quello dei post, invece di due sfumature semplici.
+   Un fascio royal in diagonale dall'alto a destra, una luce oro calda in basso a sinistra, un alone ciano
+   lontano e un cono di luce che gira piano intorno allo stemma; sopra, la grana leggera */
+.sfondo-menu {
+  background-color: #020b26;
+  background-image:
+    url(/img/grana-leggera.png),
+    radial-gradient(70% 38% at 108% 4%, rgb(31 99 255 / 0.85), transparent 70%),
+    radial-gradient(55% 30% at 78% 30%, rgb(0 71 217 / 0.45), transparent 72%),
+    radial-gradient(60% 34% at -12% 104%, rgb(255 196 0 / 0.32), rgb(255 196 0 / 0.08) 45%, transparent 75%),
+    radial-gradient(45% 26% at 22% 78%, rgb(0 71 217 / 0.4), transparent 75%),
+    radial-gradient(40% 22% at 96% 92%, rgb(143 179 255 / 0.16), transparent 75%),
+    conic-gradient(from 210deg at 0% 0%, rgb(4 18 58 / 0) 0deg, rgb(0 71 217 / 0.22) 40deg, rgb(4 18 58 / 0) 80deg),
+    linear-gradient(160deg, #061a55 0%, #04123a 45%, #020b26 100%);
 }

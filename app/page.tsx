@@ -99,7 +99,8 @@ export default async function Home() {
       </section>
 
       {/* Calendario */}
-      <section id="calendario" aria-label="Calendario" className={`scroll-mt-4 ${SPAZIO_SEZIONE}`}>
+      {/* la hero lascia già spazio sotto il conto alla rovescia: qui ne serve meno, così la distanza è uguale alle altre sezioni */}
+      <section id="calendario" aria-label="Calendario" className="scroll-mt-4 pt-10 md:pt-20">
         <Contenitore>
           <TitoloSezione titolo="Calendario" link="Tutte" linkLungo="Tutte le partite" href="/calendario" className="mb-8 md:mb-10" />
         </Contenitore>
@@ -132,7 +133,7 @@ export default async function Home() {
 
       {/* La squadra: su foto a tutta larghezza, per cambiare ritmo rispetto alle altre sezioni */}
       {inEvidenza.length > 0 && (
-      <section aria-label="La squadra" className="relative isolate mt-20 overflow-hidden py-20 md:mt-32 md:py-32">
+      <section aria-label="La squadra" className="relative isolate mt-28 overflow-hidden py-24 md:mt-40 md:py-36">
         <div aria-hidden="true" className="sfuma-su-giu absolute inset-0 -z-10">
           <Image src="/img/foto/club-squadra.jpg" alt="" fill quality={85} sizes="100vw" className="object-cover object-[center_30%]" />
           <span className="absolute inset-0 bg-[linear-gradient(180deg,rgb(4_18_58/.8)_0%,rgb(4_18_58/.55)_22%,rgb(4_18_58/.35)_50%,rgb(4_18_58/.7)_80%,rgb(4_18_58/.85)_100%)]" />
@@ -164,9 +165,9 @@ export default async function Home() {
                 <span key={f.src} className={`relative overflow-hidden ${i === 0 ? "col-span-2 row-span-2" : i === 3 ? "hidden md:col-span-2 md:block" : ""}`}>
                   {f.esterna ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={i === 0 ? (f.srcGrande ?? f.src) : f.src} alt={f.alt} loading="lazy" referrerPolicy="no-referrer" className="absolute inset-0 size-full object-cover" />
+                    <img src={i === 0 ? (f.srcGrande ?? f.src) : f.src} alt={f.alt} loading="lazy" referrerPolicy="no-referrer" className="assesta absolute inset-0 size-full object-cover" />
                   ) : (
-                    <Image src={f.src} alt={f.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+                    <Image src={f.src} alt={f.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="assesta object-cover" />
                   )}
                 </span>
               ))}
@@ -185,7 +186,7 @@ export default async function Home() {
       <Instagram />
 
       {/* Partner */}
-      <section aria-label="Partner" className={`${SPAZIO_SEZIONE} pb-16 md:pb-28`}>
+      <section aria-label="Partner" className={`${SPAZIO_SEZIONE} pb-24 md:pb-36`}>
         <Contenitore>
           <TitoloSezione titolo="Partner" link="Tutti" linkLungo="Tutti i partner" href="/partner" className="mb-14 md:mb-20" />
         </Contenitore>
