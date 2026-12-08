@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import type { Foto } from "@/lib/dati";
-import { IconaChiudi, IconaFreccia } from "./icone";
+import { IconaChiudi, IconaFreccia, IconaScarica } from "./icone";
 
 const PRIME = 24;
 
@@ -98,6 +98,17 @@ export function Galleria({ foto }: { foto: Foto[] }) {
             setTocco(null);
           }}
         >
+          {/* scarica la foto: quelle del sito direttamente, quelle di Drive nel file originale a piena risoluzione */}
+          <a
+            href={corrente.scarica ?? corrente.srcGrande ?? corrente.src}
+            download={`san-paolo-foto-${aperta + 1}.jpg`}
+            target={corrente.esterna ? "_blank" : undefined}
+            rel="noreferrer"
+            className="absolute left-4 top-4 flex h-11 items-center gap-2.5 px-1 text-[12px] font-semibold uppercase tracking-[.12em] text-white transition-colors hover:text-oro"
+          >
+            <IconaScarica />
+            Scarica
+          </a>
           <button type="button" onClick={() => setAperta(null)} aria-label="Chiudi" className="absolute right-4 top-4 flex size-11 items-center justify-center text-white">
             <IconaChiudi />
           </button>

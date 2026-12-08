@@ -45,18 +45,6 @@ async function ultimiPost(quanti: number): Promise<{ posts: Post[]; utente?: str
   return { posts: [] };
 }
 
-/**
- * Quanti post mostrare per riempire la griglia senza buchi:
- * su PC 4 colonne (o 3 se i post sono 6 o 9), al massimo 2 righe; da telefono 2 colonne.
- */
-function impagina(n: number) {
-  if (n >= 8) return { colonne: 4, quanti: 8 };
-  if (n >= 6) return { colonne: 3, quanti: 6 };
-  if (n >= 4) return { colonne: 4, quanti: 4 };
-  if (n >= 3) return { colonne: 3, quanti: 3 };
-  return { colonne: 2, quanti: n };
-}
-
 export async function Instagram() {
   const feed = await ultimiPost(12);
   // Nome dell'account: quello del feed, se c'è, altrimenti quello in data/club.json
@@ -66,59 +54,44 @@ export async function Instagram() {
       ? { nome: club.contatti.instagram.nome.startsWith("[") ? "Seguici" : club.contatti.instagram.nome, url: club.contatti.instagram.url }
       : null;
   const tutti = feed.posts.filter((p) => p.immagine && p.link);
-  const { colonne, quanti } = impagina(tutti.length);
-  const posts = tutti.slice(0, quanti);
-  // una riga in più, sfocata e sfumata, per far capire che i post continuano su Instagram
-  const altri = tutti.slice(quanti, quanti + colonne);
-  // da telefono al massimo 6 post (3 righe da 2); i successivi diventano la riga sfocata
-  const pari = Math.min(6, posts.length - (posts.length % 2));
-  const anteprimaTelefono = posts.length > pari ? posts.slice(pari, pari + 2) : altri.slice(0, 2);
-  const griglia = colonne === 4 ? "md:grid-cols-4" : colonne === 3 ? "md:grid-cols-3" : "md:grid-cols-2";
+  // Griglia da 3 come il profilo Instagram: sei post nitidi e una riga di tre che sfuma nella sfocatura,
+  // con l'invito a seguire. Con meno di 9 post (il piano gratuito di Behold ne dà 6) i nitidi sono 3.
+  const nitidi = tutti.length >= 9 ? 6 : tutti.length >= 6 ? 3 : tutti.length - (tutti.length % 3);
+  const posts = tutti.slice(0, nitidi);
+  const altri = tutti.length >= 6 ? tutti.slice(nitidi, nitidi + 3) : [];
 
   // senza post e senza l'indirizzo dell'account la sezione inviterebbe a seguire un profilo che non si può aprire: non si mostra
   if (posts.length === 0 && !instagram) return null;
 
   return (
     <section aria-label="Instagram" className={SPAZIO_SEZIONE}>
-      <Contenitore>
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 md:mb-12">
+      {/* da PC: titolo a sinistra, griglia a destra, come un profilo; da telefono uno sotto l'altro */}
+      <Contenitore className="md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,720px)] md:items-start md:gap-16">
+        <div className="mb-8 flex flex-col gap-3 md:sticky md:top-10 md:mb-0 md:gap-5">
           <TitoloSezione titolo="Instagram" />
+          <p className="didascalia max-w-[340px]">Formazioni, risultati e dietro le quinte di ogni partita.</p>
           {instagram && (
-            <a href={instagram.url} target="_blank" rel="noreferrer" className="link-oro pb-1.5 normal-case tracking-[.06em] md:text-sm">
+            <a href={instagram.url} target="_blank" rel="noreferrer" className="link-oro normal-case tracking-[.06em] md:text-sm">
               {instagram.nome} →
             </a>
           )}
         </div>
         {posts.length > 0 ? (
-          <div className="relative">
-            <div className={`grid grid-cols-2 ${griglia}`}>
-              {posts.map((p, i) => (
-                <a
-                  key={p.id}
-                  href={p.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`group relative block aspect-[4/5] overflow-hidden bg-carta ${i >= pari ? "max-md:hidden" : ""}`}
-                >
+          <div>
+            <div className="grid grid-cols-3 gap-1 md:gap-1.5">
+              {posts.map((p) => (
+                <a key={p.id} href={p.link} target="_blank" rel="noreferrer" className="group relative block aspect-[4/5] overflow-hidden bg-carta">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={p.immagine} alt={p.didascalia.slice(0, 120) || "Post Instagram del San Paolo"} loading="lazy" className="size-full object-cover" />
-                  <span aria-hidden="true" className="absolute inset-0 flex items-end bg-gradient-to-t from-navy/85 via-navy/10 to-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100">
+                  <span aria-hidden="true" className="absolute inset-0 hidden items-end bg-gradient-to-t from-navy/85 via-navy/10 to-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100 md:flex">
                     <span className="line-clamp-3 text-xs font-light leading-relaxed text-white">{p.didascalia}</span>
                   </span>
                 </a>
               ))}
             </div>
-            {instagram && (altri.length > 0 || anteprimaTelefono.length > 0) && (
-              <a href={instagram.url} target="_blank" rel="noreferrer" aria-label={`Altri post su Instagram: ${instagram.nome}`} className="group relative block h-[38vw] max-h-[260px] overflow-hidden md:h-[16vw]">
-                <div aria-hidden="true" className="grid grid-cols-2 blur-[6px] md:hidden">
-                  {anteprimaTelefono.map((p) => (
-                    <div key={p.id} className="aspect-[4/5] bg-carta">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.immagine} alt="" loading="lazy" className="size-full object-cover" />
-                    </div>
-                  ))}
-                </div>
-                <div aria-hidden="true" className={`hidden blur-[6px] md:grid ${griglia}`}>
+            {instagram && altri.length > 0 && (
+              <a href={instagram.url} target="_blank" rel="noreferrer" className="group relative mt-1 block overflow-hidden md:mt-1.5">
+                <div aria-hidden="true" className="grid grid-cols-3 gap-1 md:gap-1.5">
                   {altri.map((p) => (
                     <div key={p.id} className="aspect-[4/5] bg-carta">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -126,9 +99,14 @@ export async function Instagram() {
                     </div>
                   ))}
                 </div>
-                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-navy/30 via-navy/75 to-notte" />
-                <span className="squadra absolute inset-x-0 bottom-6 text-center text-[15px] tracking-[.1em] text-white transition-colors group-hover:text-oro md:bottom-10 md:text-lg">
-                  Altri post su Instagram →
+                {/* la sfocatura cresce verso il basso: in alto i post si vedono, in fondo spariscono nel blu */}
+                <span aria-hidden="true" className="absolute inset-0 backdrop-blur-[10px] [mask-image:linear-gradient(180deg,transparent_0%,#000_55%)]" />
+                <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_0%,rgb(2_11_38/.55)_45%,#020b26_100%)]" />
+                <span className="absolute inset-x-0 bottom-5 flex flex-col items-center gap-3 md:bottom-10">
+                  <span className="squadra text-[17px] tracking-[.08em] text-white md:text-[22px]">Seguici su Instagram</span>
+                  <span className="flex h-11 items-center border border-oro px-5 text-[11px] font-bold uppercase tracking-[.14em] text-oro transition-colors group-hover:bg-oro group-hover:text-navy">
+                    {instagram.nome}
+                  </span>
                 </span>
               </a>
             )}

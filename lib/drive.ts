@@ -48,6 +48,7 @@ export async function galleriaPartita(p: Partita): Promise<{ foto: Foto[]; coper
       const foto: Foto[] = file.map((f, i) => ({
         src: urlDrive(f.id, 800),
         srcGrande: urlDrive(f.id, 2400),
+        scarica: `https://drive.google.com/uc?export=download&id=${f.id}`,
         alt: `${titolo}, foto ${i + 1}`,
         esterna: true,
       }));

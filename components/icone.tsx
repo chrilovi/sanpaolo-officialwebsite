@@ -37,3 +37,11 @@ export function IconaCalendario({ className = "" }: { className?: string }) {
     </svg>
   );
 }
+
+export function IconaScarica({ className = "" }: { className?: string }) {
+  return (
+    <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true" className={className}>
+      <path d="M9 1v12M3.5 8l5.5 5.5L14.5 8M1.5 18.5h15" fill="none" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
