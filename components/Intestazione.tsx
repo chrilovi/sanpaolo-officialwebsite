@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { VOCI } from "@/lib/navigazione";
+import { IconaFreccia } from "./icone";
 
 // la voce è attiva anche sulle sue sottopagine (es. il dettaglio di una partita sotto "Calendario")
 const attiva = (v: (typeof VOCI)[number], percorso: string) =>
@@ -26,14 +27,22 @@ export function Intestazione() {
       <header className="absolute inset-x-0 top-0 z-30">
         {/* Stemma e nome a sinistra (riportano alla home), voci a destra su PC, menu a destra da telefono */}
         <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-6 px-5 py-4 md:px-8 md:py-6">
-          <Link href="/" aria-label="ASD Atletico San Paolo, torna alla home" className="-ml-0.5 flex items-center gap-3 md:gap-3.5">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/stemmi/san-paolo.svg" alt="" className="h-11 w-auto md:h-14" />
-            <span className="squadra flex flex-col text-[13px] leading-[1.15] text-white md:text-[15px]">
-              <span className="text-[10px] text-white/70 md:text-[11px]">ASD</span>
-              Atletico San Paolo
-            </span>
-          </Link>
+          {percorso === "/" ? (
+            <Link href="/" aria-label="ASD Atletico San Paolo" className="-ml-0.5 flex items-center gap-3 md:gap-3.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/img/stemmi/san-paolo.svg" alt="" className="h-11 w-auto md:h-14" />
+              <span className="squadra flex flex-col text-[13px] leading-[1.15] text-white md:text-[15px]">
+                <span className="text-[10px] text-white/70 md:text-[11px]">ASD</span>
+                Atletico San Paolo
+              </span>
+            </Link>
+          ) : (
+            // fuori dalla home, al posto dello stemma una via diretta per tornarci
+            <Link href="/" className="-ml-1 flex h-11 items-center gap-2 px-1 text-[12px] font-semibold uppercase text-white transition-colors hover:text-oro md:h-14 md:text-[13px]">
+              <IconaFreccia verso="sinistra" />
+              Torna alla home
+            </Link>
+          )}
           <nav aria-label="Menu principale" className="squadra hidden gap-8 text-[14px] md:flex lg:gap-10 lg:text-[15px]">
             {VOCI.map((v) => {
               const qui = attiva(v, percorso);
