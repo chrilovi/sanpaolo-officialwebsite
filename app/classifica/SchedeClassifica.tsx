@@ -17,7 +17,7 @@ export function SchedeClassifica({ schede }: { schede: { nome: string; nota: str
             aria-selected={i === attiva}
             aria-current={i === attiva ? "page" : undefined}
             onClick={() => setAttiva(i)}
-            className={`voce-nav squadra h-[52px] text-[14px] tracking-[.1em] md:h-[60px] md:text-lg ${i === attiva ? "text-oro" : "text-white/70 hover:text-white"}`}
+            className={`voce-nav squadra h-[52px] text-[14px] md:h-[60px] md:text-lg ${i === attiva ? "text-oro" : "text-white/70 hover:text-white"}`}
           >
             {x.nome}
           </button>

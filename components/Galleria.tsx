@@ -107,7 +107,7 @@ export function Galleria({ foto }: { foto: Foto[] }) {
       </div>
       {!tutte && n > PRIME && (
         <div className="mt-8 flex justify-center md:mt-10">
-          <button type="button" onClick={() => setTutte(true)} className="voce-nav squadra text-[15px] tracking-[.1em] text-white hover:text-oro">
+          <button type="button" onClick={() => setTutte(true)} className="voce-nav squadra text-[15px] text-white hover:text-oro">
             Mostra tutte le {n} foto
           </button>
         </div>
@@ -133,7 +133,7 @@ export function Galleria({ foto }: { foto: Foto[] }) {
             type="button"
             onClick={() => salva(corrente, aperta)}
             disabled={salvando}
-            className="absolute left-4 top-4 flex h-11 items-center gap-2.5 px-1 text-[12px] font-semibold uppercase tracking-[.12em] text-white transition-colors hover:text-oro disabled:opacity-60"
+            className="absolute left-4 top-4 flex h-11 items-center gap-2.5 px-1 text-[12px] font-semibold uppercase text-white transition-colors hover:text-oro disabled:opacity-60"
           >
             <IconaScarica />
             {salvando ? "Un attimo…" : "Salva"}
@@ -148,7 +148,7 @@ export function Galleria({ foto }: { foto: Foto[] }) {
             <button type="button" onClick={() => vai(-1)} aria-label="Foto precedente" className="flex size-12 items-center justify-center">
               <IconaFreccia verso="sinistra" />
             </button>
-            <span className="text-sm font-light tracking-[.1em]">{aperta + 1} / {n}</span>
+            <span className="text-sm font-light">{aperta + 1} / {n}</span>
             <button type="button" onClick={() => vai(1)} aria-label="Foto successiva" className="flex size-12 items-center justify-center">
               <IconaFreccia />
             </button>

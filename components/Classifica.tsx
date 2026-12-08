@@ -12,7 +12,7 @@ export function Classifica({ completa = false, dati = classifica }: { completa?:
   return (
     <div className="flex flex-col gap-4">
       <div role="table" aria-label={`Classifica ${dati.girone}`} className="flex flex-col bg-notte/55 text-[13px] md:text-[15px]">
-        <div role="row" className={`grid ${colonne} gap-1.5 py-2.5 md:gap-2 pr-2.5 text-[11px] font-semibold tracking-[.1em] text-white/75 md:text-xs`}>
+        <div role="row" className={`grid ${colonne} gap-1.5 py-2.5 md:gap-2 pr-2.5 text-[11px] font-semibold text-white/75 md:text-xs`}>
           <span />
           <span role="columnheader">#</span>
           <span role="columnheader">SQUADRA</span>

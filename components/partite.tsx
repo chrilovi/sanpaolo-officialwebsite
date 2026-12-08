@@ -84,7 +84,7 @@ export function SchedaPartita({ p, className = "w-[260px] shrink-0 md:w-auto" }:
           <IconaPin className={`mt-0.5 shrink-0 ${s.pin}`} />
           <span className="text-pretty">{dove}</span>
         </span>
-        <span className={`pt-px text-[11px] font-bold uppercase leading-[1.5] tracking-[.12em] whitespace-nowrap md:text-xs ${s.azione}`}>{azione}</span>
+        <span className={`pt-px text-[11px] font-bold uppercase leading-[1.5] whitespace-nowrap md:text-xs ${s.azione}`}>{azione}</span>
       </span>
     </Link>
   );

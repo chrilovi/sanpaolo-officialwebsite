@@ -42,7 +42,7 @@ export default function PaginaPartner() {
               Sostieni il San Paolo
             </h2>
             <p className="text-[15px] font-normal leading-[1.7] text-white/90 md:text-lg">Il tuo marchio sulla maglia, nei post della settimana e allo Scatà. {contatto.invito}</p>
-            <a href={contatto.href} {...(contatto.esterno ? { target: "_blank", rel: "noreferrer" } : {})} className="link-oro normal-case tracking-[.04em] md:text-sm">
+            <a href={contatto.href} {...(contatto.esterno ? { target: "_blank", rel: "noreferrer" } : {})} className="link-oro normal-case md:text-sm">
               {contatto.testo}
             </a>
           </section>

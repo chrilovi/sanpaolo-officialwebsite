@@ -59,9 +59,9 @@ export default async function SchedaPartita({ params }: Props) {
           <div className="entra flex flex-col items-center gap-2.5 md:gap-3">
             <p className="occhiello font-semibold">{p.competizione ? `${p.competizione}${p.fase ? ` | ${p.fase}` : ""}` : `${p.giornata}ª giornata`}</p>
             <p className="flex flex-col gap-0.5 uppercase md:flex-row md:gap-3">
-              <span className="text-[13px] font-semibold tracking-[.08em] md:text-[15px] md:tracking-[.1em]">{fmt.giornoLungo(p.data)}</span>
+              <span className="text-[13px] font-semibold md:text-[15px]">{fmt.giornoLungo(p.data)}</span>
               <span aria-hidden="true" className="hidden md:inline">|</span>
-              <span className="text-[12px] font-normal tracking-[.08em] text-white/85 md:text-[15px] md:tracking-[.1em]">{p.campo.nome}</span>
+              <span className="text-[12px] font-normal text-white/85 md:text-[15px]">{p.campo.nome}</span>
             </p>
           </div>
           <div className="entra grid w-full max-w-[1040px] grid-cols-[1fr_auto_1fr] items-start gap-2 md:gap-8" style={{ "--r": 1 } as React.CSSProperties}>

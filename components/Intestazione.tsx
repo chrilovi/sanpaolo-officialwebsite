@@ -29,14 +29,14 @@ export function Intestazione() {
         <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-4 md:justify-center md:px-8 md:py-8">
           {/* da telefono, fuori dalla home, una via veloce per tornarci */}
           {percorso !== "/" ? (
-            <Link href="/" className="-ml-1 flex h-11 items-center gap-2 px-1 text-[12px] font-semibold uppercase tracking-[.12em] text-white md:hidden">
+            <Link href="/" className="-ml-1 flex h-11 items-center gap-2 px-1 text-[12px] font-semibold uppercase text-white md:hidden">
               <IconaFreccia verso="sinistra" />
               Torna alla home
             </Link>
           ) : (
             <span className="md:hidden" />
           )}
-          <nav aria-label="Menu principale" className="squadra hidden gap-10 text-[15px] tracking-[.12em] md:flex">
+          <nav aria-label="Menu principale" className="squadra hidden gap-10 text-[15px] md:flex">
             {VOCI.map((v) => {
               const qui = attiva(v, percorso);
               return (

@@ -19,7 +19,7 @@ export function CartaGiocatore({ g, className = "" }: { g: Giocatore; className?
         <span className="flex min-w-0 flex-col pb-px">
           {g.nome && <span className="truncate text-xs font-normal leading-tight text-white/85 md:text-sm">{g.nome}</span>}
           {/* i cognomi lunghi (Buonconsiglio) scendono di un punto per stare nella carta anche sugli schermi stretti */}
-          <span className={`font-semibold leading-tight uppercase md:text-[15px] md:tracking-[.06em] ${g.cognome.length > 11 ? "text-[10px]" : "text-[11.5px] tracking-[.03em]"}`}>{g.cognome}</span>
+          <span className={`font-semibold leading-tight uppercase md:text-[15px] ${g.cognome.length > 11 ? "text-[10px]" : "text-[11.5px]"}`}>{g.cognome}</span>
         </span>
       </span>
     </div>

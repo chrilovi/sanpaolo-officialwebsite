@@ -11,7 +11,7 @@ export function Stemma({ squadra, size = 26, className = "" }: { squadra: Squadr
   return (
     <span
       aria-hidden="true"
-      className={`flex shrink-0 items-center justify-center rounded-full border border-dashed border-white/35 font-bold tracking-wide text-white/70 ${className}`}
+      className={`flex shrink-0 items-center justify-center rounded-full border border-dashed border-white/35 font-bold text-white/70 ${className}`}
       style={{ width: size, height: size, fontSize: Math.max(9, size * 0.3) }}
     >
       {iniziali(squadra.breve)}

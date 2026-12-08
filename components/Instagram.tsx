@@ -71,7 +71,7 @@ export async function Instagram() {
           <TitoloSezione titolo="Instagram" />
           <p className="didascalia max-w-[340px]">Formazioni, risultati e dietro le quinte di ogni partita.</p>
           {instagram && altri.length === 0 && (
-            <a href={instagram.url} target="_blank" rel="noreferrer" className="link-oro normal-case tracking-[.06em] md:text-sm">
+            <a href={instagram.url} target="_blank" rel="noreferrer" className="link-oro normal-case md:text-sm">
               {instagram.nome} →
             </a>
           )}
@@ -105,8 +105,8 @@ export async function Instagram() {
               <a href={instagram.url} target="_blank" rel="noreferrer" className="group absolute inset-x-0 bottom-0 flex h-[54%] flex-col items-center justify-end gap-3 pb-6 md:pb-10">
                 <span aria-hidden="true" className="absolute inset-0 backdrop-blur-[12px] [mask-image:linear-gradient(180deg,transparent_0%,rgb(0_0_0/.7)_28%,#000_50%)]" />
                 <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_0%,rgb(2_11_38/.15)_22%,rgb(2_11_38/.6)_55%,rgb(2_11_38/.92)_85%,#020b26_100%)]" />
-                <span className="squadra relative text-[17px] tracking-[.08em] text-white md:text-[22px]">Seguici su Instagram</span>
-                <span className="relative flex h-11 items-center border border-oro px-5 text-[13px] font-semibold tracking-[.04em] text-oro transition-colors group-hover:bg-oro group-hover:text-navy">
+                <span className="squadra relative text-[17px] text-white md:text-[22px]">Seguici su Instagram</span>
+                <span className="relative flex h-11 items-center border border-oro px-5 text-[13px] font-semibold text-oro transition-colors group-hover:bg-oro group-hover:text-navy">
                   {instagram.nome.toLowerCase()}
                 </span>
               </a>

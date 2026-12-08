@@ -14,7 +14,7 @@ export function PiePagina() {
             <nav aria-label="Menu del sito" className="flex flex-col gap-2.5">
               <p className="etichetta mb-1">Sito</p>
               {VOCI.map((v) => (
-                <Link key={v.href} href={v.href} className="squadra text-sm tracking-[.1em] text-white hover:text-oro">
+                <Link key={v.href} href={v.href} className="squadra text-sm text-white hover:text-oro">
                   {v.nome}
                 </Link>
               ))}

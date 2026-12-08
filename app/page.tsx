@@ -72,8 +72,8 @@ export default async function Home() {
           <span className="velo-hero absolute inset-0" />
         </div>
         {prossima && casa && ospite && (
-          <Contenitore className="ombra-testo flex flex-col gap-4 pb-[calc(4.5rem+100lvh-100svh)] md:gap-7 md:pb-32">
-            <p className="occhiello entra font-semibold tracking-[.22em] md:tracking-[.3em]">Next match | {turno(prossima)}</p>
+          <Contenitore className="ombra-testo flex flex-col gap-4 pb-[calc(4.5rem+100lvh-100svh)] md:gap-7 md:pb-24">
+            <p className="occhiello entra font-semibold">Next match | {turno(prossima)}</p>
             <h1 className="flex flex-col gap-2.5 md:gap-4">
               {[casa, ospite].map((s, i) => (
                 <span key={s.id} className="entra flex items-center gap-3.5 md:gap-6" style={{ "--r": i + 1 } as React.CSSProperties}>
@@ -83,24 +83,30 @@ export default async function Home() {
               ))}
             </h1>
             <p className="entra flex flex-col gap-1 uppercase md:gap-1.5" style={{ "--r": 3 } as React.CSSProperties}>
-              <span className="text-[14px] font-semibold leading-snug tracking-[.08em] text-white md:text-[17px] md:tracking-[.1em]">
+              <span className="text-[14px] font-semibold leading-snug text-white md:text-[17px]">
                 {fmt.giornoLungo(prossima.data)} | {fmt.ora(prossima.data)}
               </span>
-              <span className="text-[12px] font-normal leading-snug tracking-[.08em] text-white/85 md:text-[14px] md:tracking-[.12em]">
+              <span className="text-[12px] font-normal leading-snug text-white/85 md:text-[14px]">
                 {prossima.campo.nome}, {prossima.campo.citta}
               </span>
             </p>
-            <div className="entra mt-2 md:mt-1" style={{ "--r": 4 } as React.CSSProperties}>
-              <ContoAllaRovescia data={prossima.data} />
-            </div>
           </Contenitore>
         )}
-        <FrecciaGiu href="#calendario" className="absolute bottom-[calc(0.25rem+100lvh-100svh)] left-1/2 -translate-x-1/2 md:bottom-6" />
+        <FrecciaGiu href={prossima ? "#conto" : "#calendario"} className="absolute bottom-[calc(0.25rem+100lvh-100svh)] left-1/2 -translate-x-1/2 md:bottom-6" />
       </section>
 
       {/* Calendario */}
-      {/* la hero lascia già spazio sotto il conto alla rovescia: qui ne serve meno, così la distanza è uguale alle altre sezioni */}
-      <section id="calendario" aria-label="Calendario" className="scroll-mt-4 pt-10 md:pt-20">
+      {/* Conto alla rovescia, subito dopo la hero: la hero resta su squadre, data e campo */}
+      {prossima && (
+        <section id="conto" aria-label="Conto alla rovescia" className="scroll-mt-4 pt-10 md:pt-14">
+          <Contenitore className="flex flex-col gap-4 md:gap-6">
+            <p className="etichetta">Al fischio d’inizio mancano</p>
+            <ContoAllaRovescia data={prossima.data} />
+          </Contenitore>
+        </section>
+      )}
+
+      <section id="calendario" aria-label="Calendario" className={`scroll-mt-4 ${prossima ? SPAZIO_SEZIONE : "pt-10 md:pt-20"}`}>
         <Contenitore>
           <TitoloSezione titolo="Calendario" link="Tutte" linkLungo="Tutte le partite" href="/calendario" className="mb-8 md:mb-10" />
         </Contenitore>
