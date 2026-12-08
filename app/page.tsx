@@ -6,21 +6,31 @@ import { CartaGiocatore } from "@/components/Giocatore";
 import { Instagram } from "@/components/Instagram";
 import { NastroPartner } from "@/components/Partner";
 import { SchedaPartita } from "@/components/partite";
-import { classifica, club, fmt, partner, perCalendario, prossima, rosa, squadra, ultimaConFoto } from "@/lib/dati";
+import { galleriaPartita } from "@/lib/drive";
+import { classifica, fmt, giocate, partner, perCalendario, prossima, rosa, squadra, ultimaConFoto } from "@/lib/dati";
 
 // Foto in alta risoluzione del fotografo (2560 px)
 const DIAPOSITIVE = ["/img/foto/hero-1.jpg", "/img/foto/hero-2.jpg", "/img/foto/hero-3.jpg", "/img/foto/hero-4.jpg", "/img/foto/hero-5.jpg"];
 
-export default function Home() {
+export default async function Home() {
   const casa = prossima ? squadra(prossima.casa) : null;
   const ospite = prossima ? squadra(prossima.ospite) : null;
   const inEvidenza = rosa.giocatori.filter((g) => g.foto).slice(0, 4);
-  const foto = ultimaConFoto?.galleria ?? [];
+  // Dal campo: quattro foto dell'ultima partita con foto, prese a distanza (inizio, metà, fine)
+  // se Drive non risponde, si ripiega sulla partita più recente con foto salvate nel sito
+  let conFoto = ultimaConFoto;
+  let tutte = conFoto ? (await galleriaPartita(conFoto)).foto : [];
+  if (tutte.length < 3) {
+    conFoto = giocate.slice().reverse().find((p) => (p.galleria?.length ?? 0) >= 3) ?? null;
+    tutte = conFoto?.galleria ?? [];
+  }
+  const passo = tutte.length > 8 ? Math.floor(tutte.length / 4) : 1;
+  const foto = [0, 1, 2, 3].map((i) => tutte[i * passo]).filter(Boolean);
 
   return (
     <>
       {/* Hero a tutto schermo: prossima partita su foto che si alternano */}
-      <section aria-label="Prossima partita" className="relative isolate flex h-[100svh] min-h-[600px] flex-col justify-end">
+      <section aria-label="Prossima partita" className="relative isolate flex h-[100lvh] min-h-[600px] flex-col justify-end">
         <div aria-hidden="true" className="absolute inset-0 -z-20 overflow-hidden">
           {DIAPOSITIVE.map((src, i) => (
             <div key={src} className="diapositiva absolute inset-0" style={{ animationDelay: `${i * 6}s` }}>
@@ -30,7 +40,7 @@ export default function Home() {
         </div>
         <span aria-hidden="true" className="velo absolute inset-0 -z-10 md:bg-[linear-gradient(90deg,rgb(4_18_58/.6),rgb(4_18_58/.15)_45%,transparent_70%),linear-gradient(180deg,rgb(2_11_38/.4),transparent_22%,transparent_60%,#04123a)]" />
         {prossima && casa && ospite && (
-          <Contenitore className="ombra-testo flex flex-col gap-5 pb-28 md:gap-7 md:pb-36">
+          <Contenitore className="ombra-testo flex flex-col gap-5 pb-[calc(7rem+100lvh-100svh)] md:gap-7 md:pb-36">
             <p className="occhiello entra">Next match</p>
             <h1 className="flex flex-col gap-1 md:gap-2">
               <span className="squadra entra text-[clamp(28px,8.2vw,40px)] md:text-[68px]" style={{ "--r": 1 } as React.CSSProperties}>{casa.nome}</span>
@@ -44,7 +54,7 @@ export default function Home() {
             </p>
           </Contenitore>
         )}
-        <a href="#calendario" aria-label="Scorri ai contenuti" className="freccia-giu absolute bottom-7 left-1/2 flex size-11 -translate-x-1/2 items-center justify-center text-white md:bottom-9">
+        <a href="#calendario" aria-label="Scorri ai contenuti" className="freccia-giu absolute bottom-[calc(1.75rem+100lvh-100svh)] left-1/2 flex size-11 -translate-x-1/2 items-center justify-center text-white md:bottom-9">
           <svg width="22" height="28" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 1v24M2 17l9 9 9-9" stroke="currentColor" strokeWidth="1.6" fill="none" /></svg>
         </a>
       </section>
@@ -79,7 +89,6 @@ export default function Home() {
         <Image src="/img/foto/club-squadra.jpg" alt="" fill quality={85} sizes="100vw" className="-z-20 object-cover object-[center_30%]" />
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#04123a_0%,rgb(4_18_58/.55)_22%,rgb(4_18_58/.35)_50%,rgb(4_18_58/.7)_80%,#04123a_100%)]" />
         <Contenitore>
-          <p data-rivela className="occhiello ombra-testo mb-4">{club.motto[0]} {club.motto[1]}</p>
           <TitoloSezione titolo="La squadra" link="Rosa" href="/squadra" className="mb-8 md:mb-12" />
         </Contenitore>
         <div className="scorrevole flex gap-3 md:mx-auto md:grid md:max-w-[1240px] md:grid-cols-4 md:gap-4">
@@ -92,22 +101,27 @@ export default function Home() {
       </section>
 
       {/* Dal campo: le foto dell'ultima partita */}
-      {ultimaConFoto && foto.length >= 3 && (
+      {conFoto && foto.length >= 3 && (
         <section aria-label="Dal campo" className={SPAZIO_SEZIONE}>
           <Contenitore>
-            <TitoloSezione titolo="Dal campo" link="Gallery" href={`/partite/${ultimaConFoto.slug}`} className="mb-8 md:mb-10" />
-            <Link data-rivela href={`/partite/${ultimaConFoto.slug}#galleria`} className="grid auto-rows-[120px] grid-cols-2 gap-1.5 md:auto-rows-[220px] md:grid-cols-4 md:gap-3">
+            <TitoloSezione titolo="Dal campo" link="Gallery" href={`/partite/${conFoto.slug}`} className="mb-8 md:mb-10" />
+            <Link data-rivela href={`/partite/${conFoto.slug}#galleria`} className="grid auto-rows-[120px] grid-cols-2 gap-1.5 md:auto-rows-[220px] md:grid-cols-4 md:gap-3">
               {foto.slice(0, 4).map((f, i) => (
                 <span key={f.src} className={`relative overflow-hidden ${i === 0 ? "col-span-2 row-span-2" : i === 3 ? "hidden md:col-span-2 md:block" : ""}`}>
-                  <Image src={f.src} alt={f.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition duration-500 hover:scale-[1.04]" />
+                  {f.esterna ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={i === 0 ? (f.srcGrande ?? f.src) : f.src} alt={f.alt} loading="lazy" className="absolute inset-0 size-full object-cover transition duration-500 hover:scale-[1.04]" />
+                  ) : (
+                    <Image src={f.src} alt={f.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover transition duration-500 hover:scale-[1.04]" />
+                  )}
                 </span>
               ))}
             </Link>
             <p className="mt-4 flex justify-between gap-4 text-xs font-light text-white/70 md:text-sm">
               <span>
-                {squadra(ultimaConFoto.casa).nome}-{squadra(ultimaConFoto.ospite).nome} {ultimaConFoto.gol?.join("-")}
+                {squadra(conFoto.casa).nome}-{squadra(conFoto.ospite).nome} {conFoto.gol?.join("-")}
               </span>
-              <span>Foto di {ultimaConFoto.fotografo}</span>
+              <span>Foto di {conFoto.fotografo}</span>
             </p>
           </Contenitore>
         </section>

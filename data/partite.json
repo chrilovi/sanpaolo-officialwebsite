@@ -84,7 +84,9 @@
     "campo": {
       "nome": "Stadio “Pippo Scatà”",
       "citta": "Solarino"
-    }
+    },
+    "drive": "1YynnyZ_P_bXMUXJti_gcleyXu6LzKmSi",
+    "fotografo": "[Nome fotografo]"
   },
   {
     "slug": "2026-11-22-floridia-san-paolo",
@@ -157,7 +159,8 @@
         "alt": "Il saluto ai tifosi",
         "largo": true
       }
-    ]
+    ],
+    "drive": "1zqXVOI9Ws7waXu5gezSaRzJBrEtmyYSD"
   },
   {
     "slug": "2026-11-29-san-paolo-carlentini",
@@ -172,7 +175,10 @@
     "campo": {
       "nome": "Stadio “Pippo Scatà”",
       "citta": "Solarino"
-    }
+    },
+    "drive": "1uTXN-n2UwPfyUa6ecaB1ZsMdHJDN_0cz",
+    "copertinaDrive": "ANT06473.JPG",
+    "fotografo": "[Nome fotografo]"
   },
   {
     "slug": "2026-12-05-belvedere-san-paolo",

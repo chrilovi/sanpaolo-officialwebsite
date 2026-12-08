@@ -8,7 +8,9 @@ import clubJson from "@/data/club.json";
 export const NOI = "atletico-san-paolo";
 
 export type Squadra = { id: string; nome: string; completo: string; breve: string; stemma: string | null };
-export type Foto = { src: string; alt: string; grande?: boolean; largo?: boolean };
+/** esterna = servita da Google Drive (niente ottimizzazione di Next); srcGrande = versione per la foto ingrandita */
+export type Foto = { src: string; alt: string; grande?: boolean; largo?: boolean; srcGrande?: string; esterna?: boolean };
+export type Video = { tipo: string; titolo?: string; youtube: string };
 export type Partita = {
   slug: string;
   giornata: number;
@@ -22,6 +24,12 @@ export type Partita = {
   copertina?: string;
   fotografo?: string;
   galleria?: Foto[];
+  /** id della cartella Google Drive con le foto della partita */
+  drive?: string;
+  /** nome del file Drive da usare come copertina (es. "ANT06473.JPG") */
+  copertinaDrive?: string;
+  /** video YouTube: highlights, interviste */
+  video?: Video[];
 };
 
 const squadre = squadreJson as Record<string, Omit<Squadra, "id">>;
@@ -42,7 +50,7 @@ export const prossima = partite.find((p) => p.gol === null) ?? null;
 export const daGiocare = partite.filter((p) => p.gol === null);
 /** Prossima partita in testa, poi i risultati dal più recente */
 export const perCalendario = [...(prossima ? [prossima] : []), ...giocate.slice().reverse()];
-export const ultimaConFoto = giocate.slice().reverse().find((p) => p.galleria?.length) ?? null;
+export const ultimaConFoto = giocate.slice().reverse().find((p) => p.drive || p.galleria?.length) ?? null;
 
 export function partita(slug: string) {
   return partite.find((p) => p.slug === slug) ?? null;
@@ -87,6 +95,7 @@ export const RUOLI: { id: Ruolo; titolo: string }[] = [
   { id: "attaccante", titolo: "Attaccanti" },
 ];
 
-export type Partner = { nome: string; logo: string; sfondo: string; url: string | null };
+export type Partner = { nome: string; logo: string; bianco: string; rapporto: number; sfondo: string; url: string | null };
 export const partner = partnerJson as Partner[];
 export const club = clubJson;
+

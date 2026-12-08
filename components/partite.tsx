@@ -19,7 +19,7 @@ function RigaSquadra({ id, gol, grande = false }: { id: string; gol: number | nu
 }
 
 function RigaCampo({ p }: { p: Partita }) {
-  const azione = p.gol ? (p.galleria?.length ? "Foto →" : "") : "Mappa →";
+  const azione = p.gol ? (p.video?.length ? "Video →" : p.drive || p.galleria?.length ? "Foto →" : "") : "Mappa →";
   return (
     <span className="flex items-center justify-between gap-2 border-t border-white/10 pt-3 text-[11px] font-light tracking-[.04em] text-white/80">
       <span className="flex min-w-0 items-center gap-1.5">

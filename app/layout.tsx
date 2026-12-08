@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   icons: { icon: "/img/stemmi/san-paolo.svg" },
 };
 
-export const viewport: Viewport = { themeColor: "#04123A", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#04123A", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

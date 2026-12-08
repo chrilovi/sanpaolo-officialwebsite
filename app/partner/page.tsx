@@ -12,18 +12,20 @@ export default function PaginaPartner() {
         <Sottotitolo>Le attività che credono nel San Paolo</Sottotitolo>
       </Banner>
       <Contenitore className="pt-14 md:pt-24">
-        <section aria-label="I nostri partner" className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-4 md:gap-x-4 md:gap-y-10">
+        <section aria-label="I nostri partner" className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4 md:gap-x-10 md:gap-y-16">
           {partner.map((p, i) => {
             const contenuto = (
               <>
-                <LogoPartner p={p} className="h-24 md:h-36" />
-                <span className="text-xs font-light leading-snug text-white/85 md:text-sm">{p.nome}</span>
+                <span className="flex h-28 items-center justify-center text-[13px] md:h-40 md:text-[19px]">
+                  <LogoPartner p={p} className="opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
+                </span>
+                <span className="text-center text-xs font-light leading-snug text-white/70 md:text-sm">{p.nome}</span>
               </>
             );
             return p.url ? (
-              <a key={p.nome} href={p.url} target="_blank" rel="noreferrer" data-rivela style={{ "--r": i % 4 } as React.CSSProperties} className="flex flex-col gap-2.5 hover:text-oro">{contenuto}</a>
+              <a key={p.nome} href={p.url} target="_blank" rel="noreferrer" data-rivela style={{ "--r": i % 4 } as React.CSSProperties} className="group flex flex-col gap-3 hover:text-oro">{contenuto}</a>
             ) : (
-              <div key={p.nome} data-rivela style={{ "--r": i % 4 } as React.CSSProperties} className="flex flex-col gap-2.5">{contenuto}</div>
+              <div key={p.nome} data-rivela style={{ "--r": i % 4 } as React.CSSProperties} className="group flex flex-col gap-3">{contenuto}</div>
             );
           })}
         </section>

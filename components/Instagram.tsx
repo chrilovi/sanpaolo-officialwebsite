@@ -66,7 +66,11 @@ export async function Instagram() {
   const tutti = feed.posts.filter((p) => p.immagine && p.link);
   const { colonne, quanti } = impagina(tutti.length);
   const posts = tutti.slice(0, quanti);
-  const pari = posts.length - (posts.length % 2);
+  // una riga in più, sfocata e sfumata, per far capire che i post continuano su Instagram
+  const altri = tutti.slice(quanti, quanti + colonne);
+  // da telefono al massimo 6 post (3 righe da 2); i successivi diventano la riga sfocata
+  const pari = Math.min(6, posts.length - (posts.length % 2));
+  const anteprimaTelefono = posts.length > pari ? posts.slice(pari, pari + 2) : altri.slice(0, 2);
   const griglia = colonne === 4 ? "md:grid-cols-4" : colonne === 3 ? "md:grid-cols-3" : "md:grid-cols-2";
 
   return (
@@ -74,39 +78,62 @@ export async function Instagram() {
       <Contenitore>
         <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 md:mb-12">
           <TitoloSezione titolo="Instagram" />
-          <a data-rivela href={instagram.url} target="_blank" rel="noreferrer" className="link-oro pb-1.5 md:text-xs">
+          <a data-rivela href={instagram.url} target="_blank" rel="noreferrer" className="link-oro pb-1.5 normal-case tracking-[.06em] md:text-sm">
             {instagram.nome} →
           </a>
         </div>
-      </Contenitore>
-      {posts.length > 0 ? (
-        /* Griglia a tutta larghezza, senza margini: cambia ritmo rispetto alle altre sezioni */
-        <div className={`grid grid-cols-2 gap-0.5 ${griglia}`}>
-          {posts.map((p, i) => (
-            <a
-              key={p.id}
-              href={p.link}
-              target="_blank"
-              rel="noreferrer"
-              data-rivela
-              style={{ "--r": i % colonne } as React.CSSProperties}
-              className={`group relative block aspect-[4/5] overflow-hidden bg-carta ${i >= pari ? "max-md:hidden" : ""}`}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.immagine} alt={p.didascalia.slice(0, 120) || "Post Instagram del San Paolo"} loading="lazy" className="size-full object-cover transition duration-700 group-hover:scale-[1.05]" />
-              <span aria-hidden="true" className="absolute inset-0 flex items-end bg-gradient-to-t from-navy/85 via-navy/10 to-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100">
-                <span className="line-clamp-3 text-xs font-light leading-relaxed text-white">{p.didascalia}</span>
-              </span>
-            </a>
-          ))}
-        </div>
-      ) : (
-        <Contenitore>
+        {posts.length > 0 ? (
+          <div className="relative">
+            <div className={`grid grid-cols-2 ${griglia}`}>
+              {posts.map((p, i) => (
+                <a
+                  key={p.id}
+                  href={p.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-rivela
+                  style={{ "--r": i % colonne } as React.CSSProperties}
+                  className={`group relative block aspect-[4/5] overflow-hidden bg-carta ${i >= pari ? "max-md:hidden" : ""}`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={p.immagine} alt={p.didascalia.slice(0, 120) || "Post Instagram del San Paolo"} loading="lazy" className="size-full object-cover transition duration-700 group-hover:scale-[1.05]" />
+                  <span aria-hidden="true" className="absolute inset-0 flex items-end bg-gradient-to-t from-navy/85 via-navy/10 to-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100">
+                    <span className="line-clamp-3 text-xs font-light leading-relaxed text-white">{p.didascalia}</span>
+                  </span>
+                </a>
+              ))}
+            </div>
+            {(altri.length > 0 || anteprimaTelefono.length > 0) && (
+              <a href={instagram.url} target="_blank" rel="noreferrer" aria-label={`Altri post su Instagram: ${instagram.nome}`} className="group relative block h-[38vw] max-h-[260px] overflow-hidden md:h-[16vw]">
+                <div aria-hidden="true" className="grid grid-cols-2 blur-[6px] md:hidden">
+                  {anteprimaTelefono.map((p) => (
+                    <div key={p.id} className="aspect-[4/5] bg-carta">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={p.immagine} alt="" loading="lazy" className="size-full object-cover" />
+                    </div>
+                  ))}
+                </div>
+                <div aria-hidden="true" className={`hidden blur-[6px] md:grid ${griglia}`}>
+                  {altri.map((p) => (
+                    <div key={p.id} className="aspect-[4/5] bg-carta">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={p.immagine} alt="" loading="lazy" className="size-full object-cover" />
+                    </div>
+                  ))}
+                </div>
+                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-navy/30 via-navy/75 to-notte" />
+                <span className="squadra absolute inset-x-0 bottom-6 text-center text-[15px] tracking-[.1em] text-white transition-colors group-hover:text-oro md:bottom-10 md:text-lg">
+                  Altri post su Instagram →
+                </span>
+              </a>
+            )}
+          </div>
+        ) : (
           <p data-rivela className="max-w-[520px] text-[15px] font-light leading-[1.8] text-white/85">
             Risultati, formazioni e dietro le quinte di ogni partita: seguici su Instagram.
           </p>
-        </Contenitore>
-      )}
+        )}
+      </Contenitore>
     </section>
   );
 }

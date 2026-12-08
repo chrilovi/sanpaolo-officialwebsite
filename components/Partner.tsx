@@ -1,11 +1,19 @@
 import type { Partner } from "@/lib/dati";
 
+/**
+ * Logo bianco, senza riquadro. La dimensione è "ottica": ogni logo occupa più o meno
+ * la stessa area, così quelli lunghi non sembrano enormi e quelli quadrati non spariscono.
+ * Le misure sono in em: il contenitore decide la scala (più piccola da telefono).
+ */
+function misure(rapporto: number, area = 26, altezzaMax = 4.6) {
+  const altezza = Math.min(altezzaMax, Math.sqrt(area / rapporto));
+  return { height: `${altezza.toFixed(2)}em`, width: `${(altezza * rapporto).toFixed(2)}em` };
+}
+
 export function LogoPartner({ p, className = "" }: { p: Partner; className?: string }) {
   return (
-    <span className={`flex items-center justify-center rounded-md p-2.5 md:p-4 ${className}`} style={{ background: p.sfondo }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={p.logo} alt={p.nome} loading="lazy" className="max-h-full max-w-full object-contain" />
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={p.bianco} alt={p.nome} loading="lazy" style={misure(p.rapporto)} className={`block max-w-none object-contain ${className}`} />
   );
 }
 
@@ -13,10 +21,10 @@ export function LogoPartner({ p, className = "" }: { p: Partner; className?: str
 export function NastroPartner({ partner }: { partner: Partner[] }) {
   const giro = [...partner, ...partner];
   return (
-    <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
-      <div className="nastro flex w-max gap-3 md:gap-4">
+    <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+      <div className="nastro flex w-max items-center gap-14 text-[11px] md:gap-24 md:text-[15px]">
         {giro.map((p, i) => (
-          <LogoPartner key={i} p={p} className="h-[84px] w-[150px] md:h-[120px] md:w-[220px]" />
+          <LogoPartner key={i} p={p} className="opacity-80 transition-opacity duration-300 hover:opacity-100" />
         ))}
       </div>
     </div>

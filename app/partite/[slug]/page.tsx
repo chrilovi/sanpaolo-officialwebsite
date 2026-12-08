@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { Contenitore } from "@/components/blocchi";
 import { Galleria } from "@/components/Galleria";
 import { Stemma } from "@/components/Stemma";
+import { VideoYouTube } from "@/components/VideoYouTube";
+import { galleriaPartita } from "@/lib/drive";
 import { classifica, fmt, giocate, partita, rosa, squadra, vicine } from "@/lib/dati";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -25,6 +27,8 @@ export default async function SchedaPartita({ params }: Props) {
   const casa = squadra(p.casa);
   const ospite = squadra(p.ospite);
   const { prima, dopo } = vicine(p.slug);
+  const { foto, copertina } = await galleriaPartita(p);
+  const esterna = copertina?.startsWith("https://");
   const info = [
     ["Competizione", classifica.girone],
     ["Campo", p.campo.nome],
@@ -35,7 +39,13 @@ export default async function SchedaPartita({ params }: Props) {
   return (
     <>
       <section aria-label="Risultato" className="relative isolate pb-12 pt-[124px] text-center md:pb-24 md:pt-48">
-        {p.copertina && <Image src={p.copertina} alt="" fill priority sizes="100vw" className="-z-20 object-cover object-[center_35%]" />}
+        {copertina &&
+          (esterna ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={copertina} alt="" className="absolute inset-0 -z-20 size-full object-cover object-[center_35%]" />
+          ) : (
+            <Image src={copertina} alt="" fill priority quality={85} sizes="100vw" className="-z-20 object-cover object-[center_35%]" />
+          ))}
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(4_18_58/.62),rgb(4_18_58/.5)_55%,#04123a)]" />
         <Contenitore className="flex flex-col items-center gap-7 md:gap-12">
           <p className="occhiello entra">{p.giornata}ª giornata</p>
@@ -101,14 +111,31 @@ export default async function SchedaPartita({ params }: Props) {
         </aside>
       </Contenitore>
 
-      {p.galleria && p.galleria.length > 0 && (
+      {p.video && p.video.length > 0 && (
+        <section id="video" aria-label="Video" className="scroll-mt-6 pt-16 md:pt-28">
+          <Contenitore>
+            <div data-rivela className="mb-6 md:mb-10">
+              <h2 className="titolo sfumato text-[46px] md:text-[72px]">Video</h2>
+            </div>
+            <div className={`grid gap-8 md:gap-6 ${p.video.length > 1 ? "md:grid-cols-2" : "md:max-w-[880px]"}`}>
+              {p.video.map((v, i) => (
+                <div key={i} data-rivela style={{ "--r": i } as React.CSSProperties}>
+                  <VideoYouTube v={v} />
+                </div>
+              ))}
+            </div>
+          </Contenitore>
+        </section>
+      )}
+
+      {foto.length > 0 && (
         <section id="galleria" aria-label="Galleria fotografica" className="scroll-mt-6 pt-16 md:pt-28">
           <Contenitore>
             <div data-rivela className="mb-6 flex items-end justify-between gap-3 md:mb-10">
               <h2 className="titolo sfumato text-[46px] md:text-[72px]">Galleria</h2>
-              <span className="etichetta">{p.galleria.length} foto</span>
+              <span className="etichetta">{foto.length} foto</span>
             </div>
-            <Galleria foto={p.galleria} />
+            <Galleria foto={foto} />
           </Contenitore>
         </section>
       )}
