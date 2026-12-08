@@ -27,7 +27,7 @@ export function Diapositive({ foto, intervallo = 6000, className = "absolute ins
   }, [attiva, foto]);
 
   return (
-    <div aria-hidden="true" className={`-z-20 overflow-hidden bg-navy ${className}`}>
+    <div aria-hidden="true" className={`overflow-hidden bg-navy ${className}`}>
       {foto.map((src, i) => {
         const qui = i === attiva;
         const classi = `absolute inset-0 size-full object-cover object-[center_35%] transition-[opacity,transform] ease-out ${qui ? "scale-100 opacity-100 duration-[1600ms,7000ms]" : "scale-[1.08] opacity-0 duration-[1600ms,0ms]"}`;

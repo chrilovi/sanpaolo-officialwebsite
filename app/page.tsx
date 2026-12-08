@@ -38,15 +38,17 @@ export default async function Home() {
     <>
       {/* Hero a tutto schermo: prossima partita su foto che si alternano.
           Da telefono la foto occupa la parte alta e sfuma nel blu: i soggetti restano sopra i testi, che stanno sul blu e non sulle maglie */}
-      <section aria-label="Prossima partita" className="relative isolate flex h-[100lvh] min-h-[600px] flex-col justify-end bg-navy">
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-20 h-[75%] overflow-hidden md:h-full">
-          {FOTO_HERO.map((src, i) => (
-            <div key={src} className="diapositiva absolute inset-0" style={{ animationDelay: `${i * 6}s` }}>
-              <Image src={src} alt="" fill priority={i === 0} quality={85} sizes="(min-width: 768px) 100vw, 150vw" className="object-cover object-[var(--fuoco)] md:object-[center_35%]" style={{ "--fuoco": FUOCO_HERO[src] ?? "center" } as React.CSSProperties} />
-            </div>
-          ))}
+      <section aria-label="Prossima partita" className="relative isolate flex h-[100lvh] min-h-[600px] flex-col justify-end">
+        <div aria-hidden="true" className="sfuma-giu absolute inset-0 -z-10 bg-navy">
+          <div className="absolute inset-x-0 top-0 h-[75%] overflow-hidden md:h-full">
+            {FOTO_HERO.map((src, i) => (
+              <div key={src} className="diapositiva absolute inset-0" style={{ animationDelay: `${i * 6}s` }}>
+                <Image src={src} alt="" fill priority={i === 0} quality={85} sizes="(min-width: 768px) 100vw, 150vw" className="object-cover object-[var(--fuoco)] md:object-[center_35%]" style={{ "--fuoco": FUOCO_HERO[src] ?? "center" } as React.CSSProperties} />
+              </div>
+            ))}
+          </div>
+          <span className="velo-hero absolute inset-0" />
         </div>
-        <span aria-hidden="true" className="velo-hero absolute inset-0 -z-10" />
         {prossima && casa && ospite && (
           <Contenitore className="ombra-testo flex flex-col gap-4 pb-[calc(4.5rem+100lvh-100svh)] md:gap-7 md:pb-32">
             <p className="occhiello entra font-semibold tracking-[.22em] md:tracking-[.3em]">Next match | {turno(prossima)}</p>
@@ -126,8 +128,10 @@ export default async function Home() {
       {/* La squadra: su foto a tutta larghezza, per cambiare ritmo rispetto alle altre sezioni */}
       {inEvidenza.length > 0 && (
       <section aria-label="La squadra" className="relative isolate mt-20 overflow-hidden py-20 md:mt-32 md:py-32">
-        <Image src="/img/foto/club-squadra.jpg" alt="" fill quality={85} sizes="100vw" className="-z-20 object-cover object-[center_30%]" />
-        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#04123a_0%,rgb(4_18_58/.55)_22%,rgb(4_18_58/.35)_50%,rgb(4_18_58/.7)_80%,#04123a_100%)]" />
+        <div aria-hidden="true" className="sfuma-su-giu absolute inset-0 -z-10">
+          <Image src="/img/foto/club-squadra.jpg" alt="" fill quality={85} sizes="100vw" className="object-cover object-[center_30%]" />
+          <span className="absolute inset-0 bg-[linear-gradient(180deg,rgb(4_18_58/.8)_0%,rgb(4_18_58/.55)_22%,rgb(4_18_58/.35)_50%,rgb(4_18_58/.7)_80%,rgb(4_18_58/.85)_100%)]" />
+        </div>
         <Contenitore>
           <TitoloSezione titolo="La squadra" link="Tutti" linkLungo="Tutta la rosa" href="/squadra" className="mb-8 md:mb-12" />
         </Contenitore>

@@ -47,9 +47,11 @@ export default async function SchedaPartita({ params }: Props) {
     <>
       {/* Hero a tutto schermo con le foto della partita. Il risultato sta in basso, sul blu:
           la foto resta libera e i marcatori non finiscono sopra maglie e facce */}
-      <section aria-label="Risultato" className="relative isolate flex h-[100lvh] min-h-[600px] flex-col justify-end bg-navy text-center">
-        {hero.length > 0 && <Diapositive foto={hero} className="absolute inset-x-0 top-0 h-[75%] md:h-full" />}
-        <span aria-hidden="true" className="velo-partita absolute inset-0 -z-10" />
+      <section aria-label="Risultato" className="relative isolate flex h-[100lvh] min-h-[600px] flex-col justify-end text-center">
+        <div aria-hidden="true" className="sfuma-giu absolute inset-0 -z-10 bg-navy">
+          {hero.length > 0 && <Diapositive foto={hero} className="absolute inset-x-0 top-0 h-[75%] md:h-full" />}
+          <span className="velo-partita absolute inset-0" />
+        </div>
         <h1 className="sr-only">
           {casa.nome} {p.gol[0]} – {p.gol[1]} {ospite.nome}
         </h1>
