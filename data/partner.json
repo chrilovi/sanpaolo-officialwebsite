@@ -6,7 +6,7 @@
     "url": null,
     "bianco": "/img/partner/bianco/angeloguardo.png",
     "colore": "/img/partner/colori/angeloguardo.webp",
-    "rapporto": 2.494
+    "rapporto": 2.51
   },
   {
     "nome": "Arrusti e Mancia da Sebastian",
@@ -24,7 +24,7 @@
     "url": null,
     "bianco": "/img/partner/bianco/sostebrevi.png",
     "colore": "/img/partner/colori/sostebrevi.webp",
-    "rapporto": 2.485
+    "rapporto": 2.486
   },
   {
     "nome": "Giuffrida Rifiuti",
@@ -141,7 +141,7 @@
     "url": null,
     "bianco": "/img/partner/bianco/russo.png",
     "colore": "/img/partner/colori/russo.webp",
-    "rapporto": 1.059
+    "rapporto": 1.05
   },
   {
     "nome": "I Borderi",
@@ -160,5 +160,50 @@
     "bianco": "/img/partner/colori/altereego.webp",
     "colore": "/img/partner/colori/altereego.webp",
     "rapporto": 2.047
+  },
+  {
+    "nome": "Compro Oro di Federico Aliffi",
+    "logo": "/img/partner/colori/comprooro.webp",
+    "sfondo": "#04123a",
+    "url": null,
+    "bianco": "/img/partner/colori/comprooro.webp",
+    "colore": "/img/partner/colori/comprooro.webp",
+    "rapporto": 1.218
+  },
+  {
+    "nome": "Creazioni d’Interni",
+    "logo": "/img/partner/colori/creazioni.webp",
+    "sfondo": "#04123a",
+    "url": null,
+    "bianco": "/img/partner/colori/creazioni.webp",
+    "colore": "/img/partner/colori/creazioni.webp",
+    "rapporto": 0.94
+  },
+  {
+    "nome": "Floridiana Asfalti",
+    "logo": "/img/partner/colori/floridiana.webp",
+    "sfondo": "#04123a",
+    "url": null,
+    "bianco": "/img/partner/colori/floridiana.webp",
+    "colore": "/img/partner/colori/floridiana.webp",
+    "rapporto": 1.291
+  },
+  {
+    "nome": "GDM Di Maria",
+    "logo": "/img/partner/colori/gdm.webp",
+    "sfondo": "#04123a",
+    "url": null,
+    "bianco": "/img/partner/colori/gdm.webp",
+    "colore": "/img/partner/colori/gdm.webp",
+    "rapporto": 4.207
+  },
+  {
+    "nome": "Muracel",
+    "logo": "/img/partner/colori/muracel.webp",
+    "sfondo": "#04123a",
+    "url": null,
+    "bianco": "/img/partner/colori/muracel.webp",
+    "colore": "/img/partner/colori/muracel.webp",
+    "rapporto": 3.142
   }
 ]
