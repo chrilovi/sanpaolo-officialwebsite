@@ -5,7 +5,7 @@ import type { Partner } from "@/lib/dati";
  * la stessa area, così quelli lunghi non sembrano enormi e quelli quadrati non spariscono.
  * Le misure sono in em: il contenitore decide la scala (più piccola da telefono).
  */
-function misure(rapporto: number, area = 36, altezzaMax = 5.6, larghezzaMax = 9) {
+function misure(rapporto: number, area = 42, altezzaMax = 6, larghezzaMax = 9) {
   // i loghi molto lunghi (solo scritta) si fermano a una larghezza massima, se no pesano più degli altri
   const altezza = Math.min(altezzaMax, Math.sqrt(area / rapporto), larghezzaMax / rapporto);
   return { height: `${altezza.toFixed(2)}em`, width: `${(altezza * rapporto).toFixed(2)}em` };
@@ -23,7 +23,7 @@ export function NastroPartner({ partner }: { partner: Partner[] }) {
   const giro = [...partner, ...partner];
   return (
     <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
-      <div className="nastro flex w-max items-center gap-16 text-[12px] md:gap-28 md:text-[16px]">
+      <div className="nastro flex w-max items-center gap-16 text-[15px] md:gap-28 md:text-[20px]">
         {giro.map((p, i) => (
           <LogoPartner key={i} p={p} className="opacity-95 transition-opacity duration-300 hover:opacity-100" />
         ))}
