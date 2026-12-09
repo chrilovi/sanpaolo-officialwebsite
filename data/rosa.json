@@ -23,18 +23,11 @@
       "foto": "/img/rosa/2-caccamo.webp"
     },
     {
-      "numero": 3,
-      "nome": "Salvo",
-      "cognome": "Amenta",
-      "ruolo": "difensore",
-      "foto": "/img/rosa/3-amenta.webp"
-    },
-    {
       "numero": 4,
       "nome": "Dario",
       "cognome": "Vasques",
       "ruolo": "difensore",
-      "foto": null
+      "foto": "/img/rosa/4-vasques.webp"
     },
     {
       "numero": 6,
@@ -93,13 +86,6 @@
       "foto": "/img/rosa/21-latina.webp"
     },
     {
-      "numero": 22,
-      "nome": "Giovanni",
-      "cognome": "Floriddia",
-      "ruolo": "centrocampista",
-      "foto": "/img/rosa/22-floriddia.webp"
-    },
-    {
       "numero": 27,
       "nome": "Paolo",
       "cognome": "Leone",
@@ -125,7 +111,7 @@
       "nome": "Giovanni",
       "cognome": "Guardo",
       "ruolo": "attaccante",
-      "foto": null
+      "foto": "/img/rosa/10-guardo.webp"
     },
     {
       "numero": 11,

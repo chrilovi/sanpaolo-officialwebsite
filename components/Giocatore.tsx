@@ -1,13 +1,10 @@
 import Image from "next/image";
 import type { Giocatore, MembroStaff } from "@/lib/dati";
 
-/** Carta del giocatore: ritratto scontornato (o stemma in filigrana), numero grande a contorno dietro la testa, nome e cognome */
+/** Carta del giocatore: il ritratto in studio così com'è, col suo fondo blu; numero, nome e cognome in basso */
 export function CartaGiocatore({ g, className = "" }: { g: Giocatore; className?: string }) {
   return (
-    <div className={`relative isolate block aspect-[3/4] overflow-hidden bg-[radial-gradient(110%_80%_at_50%_28%,#1a56e0_0%,#0c2f9a_42%,#061a55_78%,#04123a_100%)] ${className}`}>
-      {g.numero !== null && (
-        <span aria-hidden="true" className="cifra contorno absolute right-2.5 top-2.5 -z-10 text-[84px] md:right-4 md:top-4 md:text-[150px]">{g.numero}</span>
-      )}
+    <div className={`relative isolate block aspect-[4/5] overflow-hidden bg-[radial-gradient(110%_80%_at_50%_28%,#1a56e0_0%,#0c2f9a_42%,#061a55_78%,#04123a_100%)] ${className}`}>
       {g.foto ? (
         <Image src={g.foto} alt={`Ritratto di ${g.nome ? `${g.nome} ` : ""}${g.cognome}`} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover object-top" />
       ) : (

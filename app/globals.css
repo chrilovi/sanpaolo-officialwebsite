@@ -138,14 +138,11 @@ body {
   .link-oro:hover {
     color: #ffd84d;
   }
-  /* Titolo "vuoto": solo il bordo giallo, come COMUNICATO nei post */
-  .titolo-vuoto {
-    color: transparent;
-    -webkit-text-stroke: 1.5px var(--color-oro);
-    padding-right: 0.14em;
-  }
+  /* Titolo "vuoto" (components/TitoloVuoto): il filo è il doppio di quello visibile,
+     perché metà resta fuori dalla lettera e viene ritagliata. Visibile: 1.1px telefono, 1.4px PC */
+  .titolo-vuoto-filo { stroke-width: 2.2px; }
   @media (min-width: 768px) {
-    .titolo-vuoto { -webkit-text-stroke-width: 2px; }
+    .titolo-vuoto-filo { stroke-width: 2.8px; }
   }
   .contorno {
     color: transparent;

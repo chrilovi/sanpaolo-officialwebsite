@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Banner, Contenitore, Sottotitolo } from "@/components/blocchi";
 import { CartaGiocatore, CartaStaff } from "@/components/Giocatore";
+import TitoloVuoto from "@/components/TitoloVuoto";
 import { club, rosa, RUOLI } from "@/lib/dati";
 
 export const metadata: Metadata = { title: "La squadra", description: "La rosa, lo staff e l’organigramma dell’ASD Atletico San Paolo, stagione 2026/2027." };
@@ -17,7 +18,7 @@ export default function PaginaSquadra() {
         return (
           <section key={r.id} aria-label={r.titolo} className="pt-14 md:pt-24">
             <Contenitore className="flex flex-col gap-6 md:gap-10">
-              <h2 className="titolo titolo-vuoto text-[40px] md:text-[64px]">{r.titolo}</h2>
+              <TitoloVuoto className="text-[40px] md:text-[64px]">{r.titolo}</TitoloVuoto>
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
                 {giocatori.map((g, i) => (
                   <div key={i}>
@@ -33,7 +34,7 @@ export default function PaginaSquadra() {
       {rosa.staff.length > 0 && (
         <section id="staff" aria-label="Lo staff" className="scroll-mt-6 pt-14 md:pt-24">
           <Contenitore className="flex flex-col gap-6 md:gap-10">
-            <h2 className="titolo titolo-vuoto text-[40px] md:text-[64px]">Lo staff</h2>
+            <TitoloVuoto className="text-[40px] md:text-[64px]">Lo staff</TitoloVuoto>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
               {rosa.staff.map((m) => (
                 <CartaStaff key={m.nome} m={m} />
@@ -46,7 +47,7 @@ export default function PaginaSquadra() {
       <section id="organigramma" aria-label="Organigramma" className="scroll-mt-6 pb-20 pt-16 md:pb-32 md:pt-28">
         {club.organigramma.length > 0 && (
           <Contenitore className="flex flex-col gap-6 md:max-w-[1240px] md:gap-10">
-            <h2 className="titolo titolo-vuoto text-[40px] md:text-[64px]">Organigramma</h2>
+            <TitoloVuoto className="text-[40px] md:text-[64px]">Organigramma</TitoloVuoto>
             <div className="md:max-w-[640px]">
               {club.organigramma.map((r, i) => (
                 <div key={i} className="flex items-baseline justify-between gap-3 border-t border-white/10 py-4 last:border-b">
