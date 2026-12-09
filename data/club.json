@@ -14,7 +14,7 @@
     { "ruolo": "Direttore sportivo", "nome": "[Nome Cognome]" },
     { "ruolo": "Segretario", "nome": "[Nome Cognome]" }
   ],
-  "campo": { "nome": "Stadio “Pippo Scatà”", "indirizzo": "[Indirizzo]", "citta": "Solarino (SR)" },
+  "campo": { "nome": "Stadio “Pippo Scatà”", "indirizzo": "Via Magenta, 168", "citta": "Solarino (SR)" },
   "contatti": {
     "email": "[email del club]",
     "instagram": { "nome": "[@account]", "url": "#" },

@@ -6,8 +6,8 @@ export const SITO = "https://asdatleticosanpaolo.it";
 export const NOME = "ASD Atletico San Paolo";
 export const AUTORE = { nome: club.credito?.nome ?? "Christian Lo Vetere", url: club.credito?.url && club.credito.url !== "#" ? club.credito.url : undefined };
 
-/** Solarino (SR): coordinate del paese, per la SEO locale */
-export const LUOGO = { citta: "Solarino", provincia: "SR", regione: "Sicilia", cap: "96010", lat: 37.1006, lng: 15.1195 };
+/** Lo stadio di Solarino (SR), come sulla scheda Google del club: per la SEO locale */
+export const LUOGO = { citta: "Solarino", provincia: "SR", regione: "Sicilia", cap: "96010", via: "Via Magenta, 168", lat: 37.10505, lng: 15.12462 };
 
 /** Profili social compilati in data/club.json (servono a Google per collegare sito e pagine del club) */
 export const SOCIAL = [club.contatti.instagram.url, club.contatti.facebook.url].filter(Boolean) as string[];
@@ -37,7 +37,7 @@ const assoluto = (p: string) => (p.startsWith("http") ? p : `${SITO}${p}`);
 const stadio = {
   "@type": "StadiumOrArena",
   name: club.campo.nome.replace(/[“”"]/g, ""),
-  address: { "@type": "PostalAddress", addressLocality: LUOGO.citta, addressRegion: LUOGO.provincia, postalCode: LUOGO.cap, addressCountry: "IT" },
+  address: { "@type": "PostalAddress", streetAddress: LUOGO.via, addressLocality: LUOGO.citta, addressRegion: LUOGO.provincia, postalCode: LUOGO.cap, addressCountry: "IT" },
   geo: { "@type": "GeoCoordinates", latitude: LUOGO.lat, longitude: LUOGO.lng },
 };
 
