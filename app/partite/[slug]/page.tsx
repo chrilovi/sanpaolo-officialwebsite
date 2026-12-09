@@ -8,6 +8,7 @@ import { FrecciaGiu } from "@/components/FrecciaGiu";
 import { Stemma } from "@/components/Stemma";
 import { VideoYouTube } from "@/components/VideoYouTube";
 import { galleriaPartita, heroPartita } from "@/lib/drive";
+import { JsonLd, datiPartita, meta } from "@/lib/seo";
 import { FOTO_HERO, NOI, fmt, giocate, turno, partita, squadra, vicine, type Video } from "@/lib/dati";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -19,7 +20,20 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = partita((await params).slug);
   if (!p?.gol) return {};
-  return { title: `${squadra(p.casa).nome}-${squadra(p.ospite).nome} ${p.gol.join("-")}` };
+  const casa = squadra(p.casa).nome;
+  const ospite = squadra(p.ospite).nome;
+  const marcatori = (p.marcatori ?? []).filter((m) => (m.squadra === "casa" ? p.casa : p.ospite) === NOI).map((m) => m.nome);
+  const { foto, copertina } = await galleriaPartita(p);
+  // anteprima social: la copertina della partita (quelle di Drive a 1200 px), altrimenti la prima foto
+  const immagine = (copertina ?? foto[0]?.src)?.replace(/=w\d+$/, "=w1200");
+  return meta({
+    titolo: `${casa}-${ospite} ${p.gol.join("-")}`,
+    descrizione:
+      `${casa} ${p.gol[0]}-${p.gol[1]} ${ospite}, ${turno(p)} del ${fmt.giornoMese(p.data)}` +
+      `${marcatori.length ? `. In gol per il San Paolo: ${[...new Set(marcatori)].join(", ")}` : ""}. Risultato, marcatori, highlights e foto della partita.`,
+    percorso: `/partite/${p.slug}`,
+    immagine,
+  });
 }
 
 export default async function SchedaPartita({ params }: Props) {
@@ -45,6 +59,7 @@ export default async function SchedaPartita({ params }: Props) {
 
   return (
     <>
+      <JsonLd dati={datiPartita(p, copertina ?? foto[0]?.src ?? hero[0])} />
       {/* Hero a tutto schermo con le foto della partita. Il risultato sta in basso, sul blu:
           la foto resta libera e i marcatori non finiscono sopra maglie e facce */}
       <section aria-label="Risultato" className="relative isolate flex h-[100lvh] min-h-[600px] flex-col justify-end text-center">

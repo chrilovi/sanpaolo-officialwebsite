@@ -61,11 +61,16 @@ export function PiePagina() {
         </div>
         <div className="flex flex-wrap justify-between gap-3 border-t border-white/10 pt-5 text-xs font-normal text-white/70 md:text-[13px]">
           <span>© {new Date().getFullYear()} ASD Atletico San Paolo</span>
-          {credito && (
-            <a href={credito.url} className="text-white/80 hover:text-oro">
-              Sito di {credito.nome}
-            </a>
-          )}
+          {credito &&
+            (credito.url && credito.url !== "#" ? (
+              <a href={credito.url} target="_blank" rel="author noreferrer" className="text-white/80 hover:text-oro">
+                Sito sviluppato da <span className="text-white">{credito.nome}</span>
+              </a>
+            ) : (
+              <span>
+                Sito sviluppato da <span className="text-white">{credito.nome}</span>
+              </span>
+            ))}
         </div>
       </div>
     </footer>

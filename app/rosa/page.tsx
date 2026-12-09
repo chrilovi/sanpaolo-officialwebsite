@@ -3,12 +3,14 @@ import { Banner, Contenitore } from "@/components/blocchi";
 import { CartaGiocatore, CartaStaff } from "@/components/Giocatore";
 import TitoloVuoto from "@/components/TitoloVuoto";
 import { club, rosa, RUOLI } from "@/lib/dati";
+import { JsonLd, datiClub, meta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "La rosa", description: "La rosa, lo staff e l’organigramma dell’ASD Atletico San Paolo, stagione 2026/2027." };
+export const metadata: Metadata = meta({ titolo: "La rosa", descrizione: `La rosa 2026/2027 dell’ASD Atletico San Paolo di Solarino: giocatori, ruoli e numeri di maglia, lo staff tecnico guidato da mister ${rosa.allenatore}.`, percorso: "/rosa", immagine: "/img/foto/banner-squadra.jpg" });
 
 export default function PaginaRosa() {
   return (
     <>
+      <JsonLd dati={datiClub(true)} />
       <Banner foto="/img/foto/banner-squadra.jpg" occhiello="Stagione 2026/2027" titolo="La rosa" avanti={`#${RUOLI[0].id}`} />
       {RUOLI.map((r) => {
         const giocatori = rosa.giocatori.filter((g) => g.ruolo === r.id);

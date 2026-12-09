@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Banner, Contenitore, Sottotitolo } from "@/components/blocchi";
 import { LogoPartner } from "@/components/Partner";
 import { club, partner } from "@/lib/dati";
+import { meta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Partner", description: "Le attività che sostengono l’ASD Atletico San Paolo nella stagione 2026/2027." };
+export const metadata: Metadata = meta({ titolo: "Partner", descrizione: "Le aziende e le attività di Solarino e dintorni che sostengono l’ASD Atletico San Paolo nella stagione 2026/2027. Diventa partner del club.", percorso: "/partner" });
 
 export default function PaginaPartner() {
   const { email, instagram } = club.contatti;

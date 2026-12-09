@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Contenitore, Testata } from "@/components/blocchi";
 import { SchedaPartita } from "@/components/partite";
 import { partite } from "@/lib/dati";
+import { meta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Calendario", description: "Calendario e risultati dell’ASD Atletico San Paolo: Terza Categoria e Trofeo delle Province." };
+export const metadata: Metadata = meta({ titolo: "Calendario", descrizione: "Calendario e risultati dell’ASD Atletico San Paolo di Solarino: tutte le partite di Terza Categoria Siracusa Girone A e del Trofeo delle Province, con date, orari e campi.", percorso: "/calendario" });
 
 export default function PaginaCalendario() {
   return (

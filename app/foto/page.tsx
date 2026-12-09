@@ -4,8 +4,9 @@ import Link from "next/link";
 import { Contenitore, Testata } from "@/components/blocchi";
 import { galleriaPartita } from "@/lib/drive";
 import { fmt, giocate, squadra, turno } from "@/lib/dati";
+import { meta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Foto", description: "Le gallerie fotografiche delle partite dell’ASD Atletico San Paolo." };
+export const metadata: Metadata = meta({ titolo: "Foto", descrizione: "Le foto delle partite dell’ASD Atletico San Paolo allo Stadio Pippo Scatà di Solarino e in trasferta: tutte le gallerie della stagione 2026/2027.", percorso: "/foto" });
 
 /** Tutte le gallerie: una copertina per partita, dalla più recente */
 export default async function PaginaFoto() {

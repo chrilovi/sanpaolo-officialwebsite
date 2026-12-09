@@ -3,8 +3,9 @@ import { Contenitore, Testata } from "@/components/blocchi";
 import { Classifica } from "@/components/Classifica";
 import { classifica, classificaTrofeo, fmt, partite } from "@/lib/dati";
 import { SchedeClassifica } from "./SchedeClassifica";
+import { meta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Classifica", description: "Classifiche dell’ASD Atletico San Paolo: Terza Categoria Siracusa Girone A e Trofeo delle Province." };
+export const metadata: Metadata = meta({ titolo: "Classifica", descrizione: "Classifica aggiornata della Terza Categoria Siracusa Girone A e del Trofeo delle Province, con la posizione dell’ASD Atletico San Paolo di Solarino.", percorso: "/classifica" });
 
 export default function PaginaClassifica() {
   // se il Trofeo non è ancora iniziato, si dice quando parte
