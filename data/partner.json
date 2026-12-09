@@ -33,7 +33,7 @@
     "url": null,
     "bianco": "/img/partner/bianco/giuffrida.png",
     "colore": "/img/partner/colori/giuffrida.webp",
-    "rapporto": 2.506
+    "rapporto": 2.509
   },
   {
     "nome": "Point Way",
@@ -87,7 +87,7 @@
     "url": null,
     "bianco": "/img/partner/bianco/scdecorazioni.png",
     "colore": "/img/partner/colori/scdecorazioni.webp",
-    "rapporto": 2.017
+    "rapporto": 1.012
   },
   {
     "nome": "Acqua World",
@@ -96,7 +96,7 @@
     "url": null,
     "bianco": "/img/partner/bianco/acquaworld.png",
     "colore": "/img/partner/colori/acquaworld.webp",
-    "rapporto": 3.452
+    "rapporto": 3.488
   },
   {
     "nome": "Top Paint",
@@ -105,7 +105,7 @@
     "url": null,
     "bianco": "/img/partner/bianco/toppaint.png",
     "colore": "/img/partner/colori/toppaint.webp",
-    "rapporto": 1.481
+    "rapporto": 1.794
   },
   {
     "nome": "Studio Tecnico Di Caro",
@@ -114,7 +114,7 @@
     "url": null,
     "bianco": "/img/partner/bianco/dicaro.png",
     "colore": "/img/partner/colori/dicaro.webp",
-    "rapporto": 2.896
+    "rapporto": 4.321
   },
   {
     "nome": "Salumeria F.lli Pavano",
@@ -123,7 +123,7 @@
     "url": null,
     "bianco": "/img/partner/bianco/pavano.png",
     "colore": "/img/partner/colori/pavano.webp",
-    "rapporto": 1.986
+    "rapporto": 2.002
   },
   {
     "nome": "Ficostation",
@@ -142,5 +142,23 @@
     "bianco": "/img/partner/bianco/russo.png",
     "colore": "/img/partner/colori/russo.webp",
     "rapporto": 1.059
+  },
+  {
+    "nome": "I Borderi",
+    "logo": "/img/partner/colori/iborderi.webp",
+    "sfondo": "#04123a",
+    "url": null,
+    "bianco": "/img/partner/colori/iborderi.webp",
+    "colore": "/img/partner/colori/iborderi.webp",
+    "rapporto": 1.007
+  },
+  {
+    "nome": "AlterEgo Food & Drinks",
+    "logo": "/img/partner/colori/altereego.webp",
+    "sfondo": "#04123a",
+    "url": null,
+    "bianco": "/img/partner/colori/altereego.webp",
+    "colore": "/img/partner/colori/altereego.webp",
+    "rapporto": 2.047
   }
 ]

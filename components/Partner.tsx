@@ -5,8 +5,9 @@ import type { Partner } from "@/lib/dati";
  * la stessa area, così quelli lunghi non sembrano enormi e quelli quadrati non spariscono.
  * Le misure sono in em: il contenitore decide la scala (più piccola da telefono).
  */
-function misure(rapporto: number, area = 36, altezzaMax = 5.6) {
-  const altezza = Math.min(altezzaMax, Math.sqrt(area / rapporto));
+function misure(rapporto: number, area = 36, altezzaMax = 5.6, larghezzaMax = 9) {
+  // i loghi molto lunghi (solo scritta) si fermano a una larghezza massima, se no pesano più degli altri
+  const altezza = Math.min(altezzaMax, Math.sqrt(area / rapporto), larghezzaMax / rapporto);
   return { height: `${altezza.toFixed(2)}em`, width: `${(altezza * rapporto).toFixed(2)}em` };
 }
 
