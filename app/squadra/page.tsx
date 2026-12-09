@@ -30,7 +30,7 @@ export default function PaginaSquadra() {
           </section>
         );
       })}
-      {/* Staff: carte come quelle dei giocatori, a colori invertiti */}
+      {/* Staff: carte come quelle dei giocatori */}
       {rosa.staff.length > 0 && (
         <section id="staff" aria-label="Lo staff" className="scroll-mt-6 pt-14 md:pt-24">
           <Contenitore className="flex flex-col gap-6 md:gap-10">

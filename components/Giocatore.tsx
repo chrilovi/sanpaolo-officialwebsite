@@ -23,12 +23,11 @@ export function CartaGiocatore({ g, className = "" }: { g: Giocatore; className?
   );
 }
 
-/** Carta dello staff: fondo notte con un alone d'oro dietro la testa, così la polo blu si stacca;
-    il ruolo in oro dove i giocatori hanno il numero */
+/** Carta dello staff: stesso ritratto in studio dei giocatori; il ruolo in oro dove i giocatori hanno il numero */
 export function CartaStaff({ m, className = "" }: { m: MembroStaff; className?: string }) {
   const [nome, ...resto] = m.nome.split(" ");
   return (
-    <div className={`relative isolate block aspect-[3/4] overflow-hidden bg-[radial-gradient(70%_45%_at_62%_26%,rgb(255_196_0/.38)_0%,rgb(255_196_0/.12)_45%,transparent_75%),linear-gradient(180deg,#0a1d55_0%,#04123a_55%,#020b26_100%)] ${className}`}>
+    <div className={`relative isolate block aspect-[4/5] overflow-hidden bg-[radial-gradient(110%_80%_at_50%_28%,#1a56e0_0%,#0c2f9a_42%,#061a55_78%,#04123a_100%)] ${className}`}>
       {m.foto ? (
         <Image src={m.foto} alt={`Ritratto di ${m.nome}`} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover object-top" />
       ) : (
