@@ -20,7 +20,7 @@ const vanguard = localFont({ src: "./fonts/vanguard-xbi.otf", weight: "800", sty
 
 export const metadata: Metadata = {
   title: { default: "ASD Atletico San Paolo", template: "%s | ASD Atletico San Paolo" },
-  description: "Sito ufficiale dell’ASD Atletico San Paolo di Solarino: partite, risultati, classifica, squadra e partner.",
+  description: "Sito ufficiale dell’ASD Atletico San Paolo di Solarino: partite, risultati, classifica, rosa e partner.",
   icons: { icon: "/img/stemmi/san-paolo.svg" },
 };
 

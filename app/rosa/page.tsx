@@ -1,22 +1,20 @@
 import type { Metadata } from "next";
-import { Banner, Contenitore, Sottotitolo } from "@/components/blocchi";
+import { Banner, Contenitore } from "@/components/blocchi";
 import { CartaGiocatore, CartaStaff } from "@/components/Giocatore";
 import TitoloVuoto from "@/components/TitoloVuoto";
 import { club, rosa, RUOLI } from "@/lib/dati";
 
-export const metadata: Metadata = { title: "La squadra", description: "La rosa, lo staff e l’organigramma dell’ASD Atletico San Paolo, stagione 2026/2027." };
+export const metadata: Metadata = { title: "La rosa", description: "La rosa, lo staff e l’organigramma dell’ASD Atletico San Paolo, stagione 2026/2027." };
 
-export default function PaginaSquadra() {
+export default function PaginaRosa() {
   return (
     <>
-      <Banner foto="/img/foto/banner-squadra.jpg" occhiello="Stagione 2026/2027" titolo="La squadra">
-        <Sottotitolo>Allenatore {rosa.allenatore}</Sottotitolo>
-      </Banner>
+      <Banner foto="/img/foto/banner-squadra.jpg" occhiello="Stagione 2026/2027" titolo="La rosa" avanti={`#${RUOLI[0].id}`} />
       {RUOLI.map((r) => {
         const giocatori = rosa.giocatori.filter((g) => g.ruolo === r.id);
         if (!giocatori.length) return null;
         return (
-          <section key={r.id} aria-label={r.titolo} className="pt-14 md:pt-24">
+          <section key={r.id} id={r.id} aria-label={r.titolo} className="scroll-mt-6 pt-14 md:pt-24">
             <Contenitore className="flex flex-col gap-6 md:gap-10">
               <TitoloVuoto className="text-[40px] md:text-[64px]">{r.titolo}</TitoloVuoto>
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">

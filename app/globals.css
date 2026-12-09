@@ -156,8 +156,8 @@ body {
      PC: il blu sale da sinistra, dove stanno i testi, e la metà destra della foto resta com'è */
   .velo-hero {
     background:
-      linear-gradient(180deg, rgb(2 11 38 / 0.5) 0%, rgb(2 11 38 / 0.14) 11%, rgb(2 11 38 / 0) 20%),
-      linear-gradient(180deg, rgb(4 18 58 / 0) 27%, rgb(4 18 58 / 0.4) 39%, rgb(4 18 58 / 0.74) 50%, rgb(4 18 58 / 0.92) 62%, #04123a 75%);
+      linear-gradient(180deg, rgb(2 11 38 / 0.68) 0%, rgb(2 11 38 / 0.34) 8%, rgb(2 11 38 / 0.1) 15%, rgb(2 11 38 / 0) 21%),
+      linear-gradient(180deg, rgb(4 18 58 / 0) 33%, rgb(4 18 58 / 0.3) 44%, rgb(4 18 58 / 0.66) 54%, rgb(4 18 58 / 0.9) 64%, #04123a 75%);
   }
   @media (min-width: 768px) {
     .velo-hero {
@@ -170,28 +170,29 @@ body {
   /* Velo della hero nella scheda partita: il risultato è centrato e sta in basso, quindi il blu sale solo dal basso */
   .velo-partita {
     background:
-      linear-gradient(180deg, rgb(2 11 38 / 0.5) 0%, rgb(2 11 38 / 0.14) 11%, rgb(2 11 38 / 0) 20%),
+      linear-gradient(180deg, rgb(2 11 38 / 0.68) 0%, rgb(2 11 38 / 0.34) 8%, rgb(2 11 38 / 0.1) 15%, rgb(2 11 38 / 0) 21%),
       linear-gradient(180deg, rgb(4 18 58 / 0) 27%, rgb(4 18 58 / 0.4) 39%, rgb(4 18 58 / 0.74) 50%, rgb(4 18 58 / 0.92) 62%, #04123a 75%);
   }
   @media (min-width: 768px) {
     .velo-partita {
       background:
-        linear-gradient(180deg, rgb(2 11 38 / 0.6) 0%, rgb(2 11 38 / 0.16) 14%, rgb(2 11 38 / 0) 26%),
-        linear-gradient(180deg, rgb(4 18 58 / 0) 26%, rgb(4 18 58 / 0.4) 44%, rgb(4 18 58 / 0.78) 62%, rgb(4 18 58 / 0.94) 82%, #04123a 100%);
+        linear-gradient(180deg, rgb(2 11 38 / 0.72) 0%, rgb(2 11 38 / 0.32) 9%, rgb(2 11 38 / 0.08) 17%, rgb(2 11 38 / 0) 24%),
+        linear-gradient(180deg, rgb(4 18 58 / 0) 36%, rgb(4 18 58 / 0.36) 52%, rgb(4 18 58 / 0.76) 68%, rgb(4 18 58 / 0.94) 84%, #04123a 100%);
     }
   }
-  /* Velo delle testate con foto (Squadra, Partner): stesso principio della hero */
+  /* Velo delle testate con foto (Rosa, Partner), a tutto schermo come la hero: scuro sotto la navbar,
+     libero dove la foto non ha testi, blu solo in basso dove stanno occhiello e titolo */
   .velo-testata {
     background:
-      linear-gradient(180deg, rgb(2 11 38 / 0.5) 0%, rgb(2 11 38 / 0.12) 16%, rgb(2 11 38 / 0) 28%),
-      linear-gradient(180deg, rgb(4 18 58 / 0) 34%, rgb(4 18 58 / 0.34) 46%, rgb(4 18 58 / 0.78) 57%, #04123a 66%, #04123a 80%, rgb(4 18 58 / 0) 100%);
+      linear-gradient(180deg, rgb(2 11 38 / 0.68) 0%, rgb(2 11 38 / 0.34) 8%, rgb(2 11 38 / 0.1) 15%, rgb(2 11 38 / 0) 21%),
+      linear-gradient(180deg, rgb(4 18 58 / 0) 42%, rgb(4 18 58 / 0.34) 52%, rgb(4 18 58 / 0.72) 61%, rgb(4 18 58 / 0.92) 69%, #04123a 75%);
   }
   @media (min-width: 768px) {
     .velo-testata {
       background:
-        linear-gradient(180deg, rgb(2 11 38 / 0.6) 0%, rgb(2 11 38 / 0.16) 18%, rgb(2 11 38 / 0) 32%),
-        linear-gradient(90deg, rgb(4 18 58 / 0.82) 0%, rgb(4 18 58 / 0.6) 30%, rgb(4 18 58 / 0.2) 52%, rgb(4 18 58 / 0) 66%),
-        linear-gradient(180deg, rgb(4 18 58 / 0) 45%, rgb(4 18 58 / 0.7) 80%, #04123a 100%);
+        linear-gradient(180deg, rgb(2 11 38 / 0.72) 0%, rgb(2 11 38 / 0.32) 9%, rgb(2 11 38 / 0.08) 17%, rgb(2 11 38 / 0) 24%),
+        radial-gradient(70% 62% at 0% 100%, rgb(4 18 58 / 0.78) 0%, rgb(4 18 58 / 0.5) 42%, rgb(4 18 58 / 0) 78%),
+        linear-gradient(180deg, rgb(4 18 58 / 0) 58%, rgb(4 18 58 / 0.55) 84%, #04123a 100%);
     }
   }
   /* Il fondo di hero e testate (blu, foto e velo insieme) si dissolve in basso nello sfondo della pagina,

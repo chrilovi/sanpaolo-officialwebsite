@@ -14,11 +14,11 @@ export default function PaginaPartner() {
       : null;
   return (
     <>
-      <Banner foto="/img/foto/banner-partner.jpg" occhiello="Stagione 2026/2027" titolo="Partner">
+      <Banner foto="/img/foto/banner-partner.jpg" occhiello="Stagione 2026/2027" titolo="Partner" avanti="#elenco">
         <Sottotitolo>Le attività che credono nel San Paolo</Sottotitolo>
       </Banner>
       <Contenitore className="pb-20 pt-14 md:pb-32 md:pt-24">
-        <section aria-label="I nostri partner" className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4 md:gap-x-10 md:gap-y-16">
+        <section id="elenco" aria-label="I nostri partner" className="scroll-mt-20 md:scroll-mt-28 grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4 md:gap-x-10 md:gap-y-16">
           {partner.map((p) => {
             const contenuto = (
               <>

@@ -17,7 +17,7 @@ import { FOTO_HERO, FUOCO_HERO, RUOLI, classifica, fmt, giocate, partner, perCal
 export default async function Home() {
   const casa = prossima ? squadra(prossima.casa) : null;
   const ospite = prossima ? squadra(prossima.ospite) : null;
-  // La squadra in home: tutta la rosa in ordine di ruolo (portieri, difensori, centrocampisti, attaccanti), poi di numero
+  // La rosa in home: tutta la rosa in ordine di ruolo (portieri, difensori, centrocampisti, attaccanti), poi di numero
   const inEvidenza = RUOLI.flatMap((r) =>
     rosa.giocatori
       .filter((g) => g.ruolo === r.id)
@@ -126,22 +126,22 @@ export default async function Home() {
         </section>
       )}
 
-      {/* La squadra: su foto a tutta larghezza, per cambiare ritmo rispetto alle altre sezioni */}
+      {/* La rosa: su foto a tutta larghezza, per cambiare ritmo rispetto alle altre sezioni */}
       {inEvidenza.length > 0 && (
-      <section aria-label="La squadra" className="relative isolate mt-28 overflow-hidden py-24 md:mt-40 md:py-36">
+      <section aria-label="La rosa" className="relative isolate mt-28 overflow-hidden py-24 md:mt-40 md:py-36">
         <div aria-hidden="true" className="sfuma-su-giu absolute inset-0 -z-10">
           <Image src="/img/foto/club-squadra.jpg" alt="" fill quality={85} sizes="100vw" className="object-cover object-[center_30%]" />
           <span className="absolute inset-0 bg-[linear-gradient(180deg,rgb(4_18_58/.8)_0%,rgb(4_18_58/.55)_22%,rgb(4_18_58/.35)_50%,rgb(4_18_58/.7)_80%,rgb(4_18_58/.85)_100%)]" />
         </div>
         <Contenitore>
-          <TitoloSezione titolo="La squadra" link="Tutti" linkLungo="Tutta la rosa" href="/squadra" className="mb-8 md:mb-12" />
+          <TitoloSezione titolo="La rosa" link="Tutti" linkLungo="Giocatori e staff" href="/rosa" className="mb-8 md:mb-12" />
         </Contenitore>
         <Fila etichetta="La rosa" className="gap-3 md:gap-4">
           {inEvidenza.map(({ g, ruolo }, i) => (
             <div key={i} className={`flex w-[200px] flex-col gap-3 md:w-[260px] ${ruolo && i > 0 ? "ml-4 md:ml-6" : ""}`}>
               {/* il nome del ruolo sopra il primo giocatore di ogni reparto */}
               <span className={`etichetta h-4 ${ruolo ? "!text-oro" : ""}`}>{ruolo ?? ""}</span>
-              <Link href="/squadra" className="shadow-[0_20px_50px_rgb(2_11_38/.45)]">
+              <Link href="/rosa" className="shadow-[0_20px_50px_rgb(2_11_38/.45)]">
                 <CartaGiocatore g={g} />
               </Link>
             </div>
